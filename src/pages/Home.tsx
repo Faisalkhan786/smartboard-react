@@ -181,19 +181,39 @@ export default function Home() {
 
       {/* ===== Dashboard ===== */}
       <div className="home">
-        <div className="home-dash">
+        <div className={`home-dash${!ready ? ' is-empty' : ''}`}>
           {!ready ? (
-            <div className="home-emptystate">
-              <span className="home-emptystate-badge">{selectedClass ? '2' : '1'}</span>
-              <div>
-                <div className="home-emptystate-title">
-                  {selectedClass ? 'Now pick a subject' : 'Start by picking a class'}
+            <div className="home-empty">
+              <div className="home-empty-card">
+                <div className="home-empty-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.6" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.6" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.6" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.6" />
+                  </svg>
                 </div>
-                <div className="home-emptystate-sub">
+
+                <div className="home-empty-steps">
+                  <span className={`hes${selectedClass ? ' done' : ' active'}`}>
+                    <i>1</i> Class
+                  </span>
+                  <svg className="hes-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                  <span className={`hes${selectedClass ? ' active' : ''}`}>
+                    <i>2</i> Subject
+                  </span>
+                </div>
+
+                <h2 className="home-empty-title">
+                  {selectedClass ? 'Now pick a subject' : 'Pick a class to begin'}
+                </h2>
+                <p className="home-empty-sub">
                   {selectedClass
-                    ? 'The Subject dropdown in the header is now enabled.'
-                    : 'Use the Class dropdown in the header above.'}
-                </div>
+                    ? 'Choose a subject from the dropdown in the header to see its chapters and decks.'
+                    : 'Use the Class dropdown in the header above, then pick a subject to start building.'}
+                </p>
               </div>
             </div>
           ) : (

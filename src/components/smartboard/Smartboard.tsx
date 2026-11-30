@@ -3,6 +3,7 @@ import type { Format } from '../../config/formats'
 import { SlideProvider } from '../slide/SlideContext'
 import SafeZone from './SafeZone'
 import ImageLayer from './ImageLayer'
+import UploadingOverlay from '../slide/UploadingOverlay'
 import type { SlideImage } from './imageStore'
 import type { PenSettings } from './usePenEngine'
 import './smartboard.css'
@@ -26,6 +27,8 @@ interface Props {
   imageEditing: boolean
   cropEditing: boolean
   onImageChange: (d: SlideImage) => void
+  /** a cloud upload is in progress — show a spinner over the image box */
+  uploading?: boolean
 }
 
 export default function Smartboard({
@@ -45,6 +48,7 @@ export default function Smartboard({
   imageEditing,
   cropEditing,
   onImageChange,
+  uploading,
 }: Props) {
   const { boardW, boardH, safe } = format
   const landscape = format.id === 'landscape'
@@ -118,7 +122,7 @@ export default function Smartboard({
           style={{ width: boardW, height: boardH, transform: `scale(${scale})` }}
         >
           <div className="slides-root">
-            <SlideProvider value={{ solved, image, imageSlot }}>
+            <SlideProvider value={{ solved, image, imageSlot, uploading }}>
               <div
                 key={slideKey}
                 className={'slide active' + (solved ? ' solved' : '') + (landscape ? ' landscape' : '')}
@@ -145,6 +149,9 @@ export default function Smartboard({
               onChange={onImageChange}
             />
           )}
+
+          {/* Free-overlay / blank slide upload (no layout slot) → centre over the board */}
+          {uploading && !imageSlot && <UploadingOverlay />}
 
           <canvas
             ref={inkRef}

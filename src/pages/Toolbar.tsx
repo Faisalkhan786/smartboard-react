@@ -304,64 +304,36 @@ export default function Toolbar(p: ToolbarProps) {
             <button className={'img-mode-btn' + (p.imageMode === 'full' ? ' active' : '')} onClick={() => p.onImageMode?.('full')}>Full</button>
           </div>
         )}
-        {p.isSlotSlide ? (
-          <div className="slot-fit">
-            <div className="slot-fit-top">
-              <button className="ui-btn icon-btn slot-ibtn" data-tip="Upload / Replace image" onClick={() => fileRef.current?.click()}>
-                <Icon name="image" size={17} />
-              </button>
-              <button className="ui-btn icon-btn slot-ibtn" data-tip="Remove image" onClick={p.onRemoveImage}>
-                <Icon name="trash" size={17} />
-              </button>
-              {p.hasImage && (
-                <div className="img-mode-row slot-fit-toggle">
-                  <span className="img-mode-lab">Fit</span>
-                  <button className={'img-mode-btn' + (p.fit !== 'contain' ? ' active' : '')} onClick={() => p.onFit?.('cover')}>Fill</button>
-                  <button className={'img-mode-btn' + (p.fit === 'contain' ? ' active' : '')} onClick={() => p.onFit?.('contain')}>Fit</button>
-                </div>
-              )}
-            </div>
-            {p.hasImage && p.fit !== 'contain' && (
-              <div style={{ marginTop: 6 }}>
-                <div className="slider-row">
-                  <span style={{ fontSize: 10, minWidth: 12 }}>X</span>
-                  <input aria-label="Reposition horizontal" type="range" min={0} max={100} value={p.posX ?? 50} onChange={(e) => p.onPos?.(Number(e.target.value), p.posY ?? 50)} />
-                </div>
-                <div className="slider-row">
-                  <span style={{ fontSize: 10, minWidth: 12 }}>Y</span>
-                  <input aria-label="Reposition vertical" type="range" min={0} max={100} value={p.posY ?? 50} onChange={(e) => p.onPos?.(p.posX ?? 50, Number(e.target.value))} />
-                </div>
+        {/* Unified image controls — SAME on every slide (box or free overlay) */}
+        <div className="slot-fit">
+          <div className="slot-fit-top">
+            <button className="ui-btn icon-btn slot-ibtn" data-tip="Upload / Replace image" onClick={() => fileRef.current?.click()}>
+              <Icon name="image" size={17} />
+            </button>
+            <button className="ui-btn icon-btn slot-ibtn" data-tip="Remove image" onClick={p.onRemoveImage}>
+              <Icon name="trash" size={17} />
+            </button>
+            {p.hasImage && (
+              <div className="img-mode-row slot-fit-toggle">
+                <span className="img-mode-lab">Fit</span>
+                <button className={'img-mode-btn' + (p.fit !== 'contain' ? ' active' : '')} onClick={() => p.onFit?.('cover')}>Fill</button>
+                <button className={'img-mode-btn' + (p.fit === 'contain' ? ' active' : '')} onClick={() => p.onFit?.('contain')}>Fit</button>
               </div>
             )}
           </div>
-        ) : (
-          <div className="icon-row img-icon-row">
-            <button className="ui-btn icon-btn" data-tip="Upload / Replace image" onClick={() => fileRef.current?.click()}>
-              <Icon name="image" size={19} />
-            </button>
-            <button className={'ui-btn icon-btn' + (p.imageEditing ? ' active' : '')} data-tip="Move / Resize image" onClick={p.onToggleImageEdit}>
-              <Icon name="move" size={19} />
-            </button>
-            <button className={'ui-btn icon-btn' + (p.ratioLocked ? ' active' : '')} data-tip={p.ratioLocked ? 'Unlock aspect ratio' : 'Lock aspect ratio'} onClick={p.onToggleRatioLock} aria-label="Toggle aspect ratio lock"><Icon name={p.ratioLocked ? 'lock' : 'unlock'} size={18} /></button>
-            <button className={'ui-btn icon-btn' + (p.cropEditing ? ' active' : '')} data-tip="Crop: drag image inside its frame" onClick={p.onToggleCrop} aria-label="Toggle crop mode"><Icon name="crop" size={18} /></button>
-            <button className="ui-btn icon-btn" data-tip="Remove image" onClick={p.onRemoveImage}>
-              <Icon name="trash" size={19} />
-            </button>
-          </div>
-        )}
-        {!p.isSlotSlide && p.cropped && (
-          <div style={{ marginTop: 8, padding: '8px 10px', borderRadius: 9, background: 'rgba(148,163,184,.08)', border: '1px solid rgba(148,163,184,.14)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 10, color: 'var(--text-muted)' }}>
-              <span>{p.cropEditing ? 'Drag image inside frame' : 'Crop applied'}</span>
-              <button className="ui-btn" style={{ padding: '3px 7px', fontSize: 9 }} onClick={p.onResetCrop}>Reset</button>
+          {p.hasImage && p.fit !== 'contain' && (
+            <div style={{ marginTop: 6 }}>
+              <div className="slider-row">
+                <span style={{ fontSize: 10, minWidth: 12 }}>X</span>
+                <input aria-label="Reposition horizontal" type="range" min={0} max={100} value={p.posX ?? 50} onChange={(e) => p.onPos?.(Number(e.target.value), p.posY ?? 50)} />
+              </div>
+              <div className="slider-row">
+                <span style={{ fontSize: 10, minWidth: 12 }}>Y</span>
+                <input aria-label="Reposition vertical" type="range" min={0} max={100} value={p.posY ?? 50} onChange={(e) => p.onPos?.(p.posX ?? 50, Number(e.target.value))} />
+              </div>
             </div>
-            <div className="slider-row" style={{ marginTop: 7 }}>
-              <span style={{ fontSize: 10, whiteSpace: 'nowrap' }}>Zoom</span>
-              <input aria-label="Crop zoom" type="range" min={1} max={3} step={0.05} value={p.cropZoom} onChange={(e) => p.onCropZoom(Number(e.target.value))} />
-              <span style={{ fontSize: 9, minWidth: 30 }}>{p.cropZoom.toFixed(1)}×</span>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
         <input
           ref={fileRef}
           type="file"

@@ -7,6 +7,8 @@ export interface SlideCtx {
   image?: SlideImage
   /** which slot (if any) the uploaded image fills */
   imageSlot?: 'diagram' | 'top' | 'full'
+  /** a cloud upload is in progress for this slide's image */
+  uploading?: boolean
 }
 
 const Ctx = createContext<SlideCtx>({ solved: false })

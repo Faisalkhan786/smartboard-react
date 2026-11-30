@@ -235,14 +235,55 @@
 }
 
 /* ===== Diagram card ===== */
-.diagram-card { padding: 14px 12px 13px; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--card-glass); }
-/* image-slot: uploaded image/GIF fills the diagram box edge-to-edge, clipped to the card */
-.diagram-card--media { padding: 0; overflow: hidden; }
+.diagram-card { position: relative; padding: 14px 12px 13px; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--card-glass); }
+/* image-slot: the BOX is 16:9; the media fills it absolutely (object-fit crops,
+   object-position pans). This keeps the image inside the box — no overflow clip. */
+.diagram-card--media { position: relative; padding: 0; overflow: hidden; aspect-ratio: 16 / 9; }
 .slide.landscape .diagram-card--media { padding: 0; }
-.diagram-card-media { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
+.diagram-card-media { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+/* 'Fit' mode: box + media natural shape le le — poori image dikhe, kuch cut nahi */
+.diagram-card--media.media-fit-box { aspect-ratio: auto; }
+.diagram-card-media.media-fit { position: static; width: 100%; height: auto; }
 
 /* blank-slide image placements (Phase 2) */
-.user-full { flex: 1 1 auto; min-height: 0; display: flex; border-radius: 16px; overflow: hidden; }
+.user-full { position: relative; flex: 1 1 auto; min-height: 0; display: flex; border-radius: 16px; overflow: hidden; }
+
+/* ---- Cloud-upload spinner, centred inside the image box ---- */
+.slot-uploading {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: inherit;
+  background: rgba(6, 9, 17, 0.6);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.slot-uploading-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 4px solid rgba(56, 189, 248, 0.2);
+  border-top-color: var(--accent-cyan);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
+  animation: slot-spin 0.7s linear infinite;
+}
+.slot-uploading-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+@keyframes slot-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .slot-uploading-ring { animation-duration: 1.6s; }
+}
 .user-full-media { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 /* in landscape a portrait 'Fit' image hugs the left (keeps the right free) instead
    of floating centred with empty space on both sides; 'Fill' still follows sliders */

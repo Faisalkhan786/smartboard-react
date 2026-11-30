@@ -103,6 +103,70 @@ export async function saveImages(images: Store): Promise<void> {
 
 export const imgKey = (topicId: string, slideKey: string) => `${topicId}:${slideKey}`
 
+/** Natural pixel size of an image OR video src — for initial box sizing. */
+export function mediaNaturalSize(src: string): Promise<{ w: number; h: number }> {
+  const isVideo = /\.(mp4|webm|mov)(\?|#|$)/i.test(src)
+  return new Promise((resolve) => {
+    if (isVideo) {
+      const v = document.createElement('video')
+      v.onloadedmetadata = () => resolve({ w: v.videoWidth || 16, h: v.videoHeight || 9 })
+      v.onerror = () => resolve({ w: 16, h: 9 })
+      v.src = src
+    } else {
+      const img = new Image()
+      img.onload = () => resolve({ w: img.width || 16, h: img.height || 9 })
+      img.onerror = () => resolve({ w: 16, h: 9 })
+      img.src = src
+    }
+  })
+}
+
+/**
+ * Resize + WebP-encode a still image into a compact File for cloud upload.
+ * `max` keeps it resolution-safe: big enough to stay sharp on a 16:9 fullscreen
+ * board, small enough to upload fast and cost little on S3. GIFs are returned
+ * untouched — a canvas re-encode captures only the first frame and kills the
+ * animation, so animated files must stay raw.
+ */
+export function compressImageFile(file: File, max = 1920): Promise<File> {
+  if (file.type === 'image/gif') return Promise.resolve(file)
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = reject
+    reader.onload = (ev) => {
+      const img = new Image()
+      img.onload = () => {
+        let w = img.width
+        let h = img.height
+        if (w > max || h > max) {
+          const s = Math.min(max / w, max / h)
+          w = Math.round(w * s)
+          h = Math.round(h * s)
+        }
+        const c = document.createElement('canvas')
+        c.width = w
+        c.height = h
+        c.getContext('2d')!.drawImage(img, 0, 0, w, h)
+        c.toBlob(
+          (blob) => {
+            if (!blob) {
+              reject(new Error('Image compress failed'))
+              return
+            }
+            const name = file.name.replace(/\.[^.]+$/, '') + '.webp'
+            resolve(new File([blob], name, { type: 'image/webp' }))
+          },
+          'image/webp',
+          0.82,
+        )
+      }
+      img.onerror = reject
+      img.src = ev.target!.result as string
+    }
+    reader.readAsDataURL(file)
+  })
+}
+
 /** Downscale and encode an uploaded image efficiently before storing it. */
 export function fileToDataURL(file: File, max = 1400): Promise<string> {
   return new Promise((resolve, reject) => {

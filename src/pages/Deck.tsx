@@ -18,9 +18,12 @@ import {
   saveImages,
   imgKey,
   fileToDataURL,
+  compressImageFile,
+  mediaNaturalSize,
   type SlideImage,
 } from '../components/smartboard/imageStore'
 import { IMAGE_MANIFEST } from '../content/imageManifest'
+import { uploadImage, deleteImage } from '../lib/api'
 import {
   loadLayout,
   saveLayout,
@@ -53,6 +56,7 @@ function DeckView({ topic }: { topic: Topic }) {
   const [formatId, setFormatId] = useState<FormatId>(DEFAULT_FORMAT)
   const [images, setImages] = useState<Record<string, SlideImage>>({})
   const [imagesLoaded, setImagesLoaded] = useState(false)
+  const [uploading, setUploading] = useState(false)
   const [layout, setLayout] = useState<DeckLayout>(() =>
     topic ? loadLayout(topic.id, topic.slides.length) : { order: [], users: {} },
   )
@@ -212,26 +216,43 @@ function DeckView({ topic }: { topic: Topic }) {
       setImages(existingImages)
       setImagesLoaded(true)
     }
-    const src = await fileToDataURL(file)
+    // Pehle still image ko resize+WebP se chhota karo (GIF raw rehti hai), phir
+    // cloud (S3) pe upload — src ek public URL ban jaata hai, git push nahi.
+    // Backend down/offline ho to local data-URL pe gir jaate hain (kuch tootega nahi).
+    let src: string
+    setUploading(true)
+    try {
+      const toUpload = await compressImageFile(file)
+      src = await uploadImage(toUpload)
+    } catch (err) {
+      console.warn('[image] cloud upload fail, local fallback:', err)
+      src = await fileToDataURL(file)
+    } finally {
+      setUploading(false)
+    }
     const prevRaw = existingImages[imgK]
     const prev = prevRaw && !prevRaw.deleted ? prevRaw : undefined
-    const img = new Image()
-    img.onload = () => writeImages({
+    // Replace ho rahi hai aur purani image cloud pe thi → use S3 se hata do (orphan)
+    if (prev?.src && prev.src !== src) void deleteImage(prev.src)
+    // src ab image bhi ho sakti hai aur (converted GIF) video bhi — dono ka size le lo
+    const { w, h } = await mediaNaturalSize(src)
+    writeImages({
       ...existingImages,
       [imgK]: {
         src,
         leftPct: prev?.leftPct ?? 22,
         topPct: prev?.topPct ?? 30,
         widthPct: prev?.widthPct ?? 55,
-        heightPct: prev?.heightPct ?? Math.min(90, (prev?.widthPct ?? 55) * img.height * format.boardW / (img.width * format.boardH)),
+        heightPct: prev?.heightPct ?? Math.min(90, (prev?.widthPct ?? 55) * h * format.boardW / (w * format.boardH)),
         ratioLocked: prev?.ratioLocked ?? true,
+        // default 'Fit' (contain) → poori image dikhe, cut na ho
+        fit: prev?.fit ?? 'contain',
         cropX: prev?.cropX ?? 50,
         cropY: prev?.cropY ?? 50,
         cropZoom: prev?.cropZoom ?? 1,
         cropped: prev?.cropped ?? false,
       },
     })
-    img.src = src
   }
 
   const onImageChange = useCallback(
@@ -248,6 +269,8 @@ function DeckView({ topic }: { topic: Topic }) {
   const onRemoveImage = () => {
     const existing = images[imgK]
     if (!existing || existing.deleted) return
+    // Cloud (S3) image delete ho rahi → bucket se bhi hata do (orphan cleanup)
+    if (existing.src) void deleteImage(existing.src)
     const next = { ...images }
     if (IMAGE_MANIFEST[imgK]) {
       // committed image → leave a tombstone so the deletion can be saved to the repo
@@ -478,6 +501,7 @@ function DeckView({ topic }: { topic: Topic }) {
         imageEditing={imageEditing}
         cropEditing={cropEditing}
         onImageChange={onImageChange}
+        uploading={uploading}
       >
         {composed[safeSlide]?.render()}
       </Smartboard>

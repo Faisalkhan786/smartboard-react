@@ -94,14 +94,26 @@
   pointer-events: none;
   overflow: hidden;
 }
-.user-image img {
+/* Free-overlay image renders in a box just like a diagram slot:
+   16:9 box in Fill (crop + X/Y pan), natural shape in Fit (whole image). */
+.uimg-box {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   border-radius: 10px;
 }
-.user-image img.cropped { object-fit: cover; }
+.uimg-box.fit { aspect-ratio: auto; }
+.uimg-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.uimg-media.fit { position: static; width: 100%; height: auto; }
 .user-image.editing {
   pointer-events: auto;
   outline: 2px dashed var(--accent-cyan);

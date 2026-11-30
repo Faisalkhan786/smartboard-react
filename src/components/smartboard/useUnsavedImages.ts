@@ -27,6 +27,9 @@ function countUnsaved(store: Record<string, SlideImage>): number {
     const committed = IMAGE_MANIFEST[key]
     if (local.deleted) {
       if (committed) n++ // a committed image was deleted — deletion not saved yet
+    } else if (/^https?:/.test(local.src)) {
+      // cloud-hosted (S3) image — already persistent, no repo save / git push needed
+      continue
     } else if (!committed) n++ // never committed
     else if (local.src.startsWith('data:')) n++ // raw bytes not yet in /decks/ (new or replaced)
     else if (placement(local) !== placement(committed)) n++ // moved/cropped

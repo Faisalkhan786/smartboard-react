@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { useSlide } from './SlideContext'
+import UploadingOverlay from './UploadingOverlay'
+import SlideMedia from './SlideMedia'
 import './slide.css'
 
 type KwColor = 'cyan' | 'yellow' | 'coral' | 'emerald'
@@ -107,24 +109,32 @@ export const DiagramCard = ({
   children: ReactNode
   style?: CSSProperties
 }) => {
-  const { image, imageSlot } = useSlide()
+  const { image, imageSlot, uploading } = useSlide()
+  const showUploading = Boolean(uploading) && imageSlot === 'diagram'
   // When this slide is an image slot and an image is uploaded, the image fills
   // the diagram box (and reflows with it across formats); otherwise the authored
   // diagram shows as usual.
   if (imageSlot === 'diagram' && image?.src && !image.deleted) {
+    const fit = image.fit ?? 'cover'
     const media: CSSProperties = {
-      objectFit: image.fit ?? 'cover',
+      objectFit: fit,
       objectPosition: `${image.cropX ?? 50}% ${image.cropY ?? 50}%`,
     }
     return (
-      <div className="diagram-card diagram-card--media" style={style}>
-        <img className="diagram-card-media" src={image.src} alt="" style={media} />
+      <div className={'diagram-card diagram-card--media' + (fit === 'contain' ? ' media-fit-box' : '')} style={style}>
+        <SlideMedia
+          className={'diagram-card-media' + (fit === 'contain' ? ' media-fit' : '')}
+          src={image.src}
+          style={media}
+        />
+        {showUploading && <UploadingOverlay />}
       </div>
     )
   }
   return (
     <div className="diagram-card" style={style}>
       {children}
+      {showUploading && <UploadingOverlay />}
     </div>
   )
 }

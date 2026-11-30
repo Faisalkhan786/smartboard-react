@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react'
 import { useSlide } from './SlideContext'
 import { SlideSplit, SplitMain, SplitAside } from './primitives'
+import UploadingOverlay from './UploadingOverlay'
+import SlideMedia from './SlideMedia'
 
 /**
  * Body for a user-inserted (blank) slide that has an image placement chosen:
@@ -11,7 +13,7 @@ import { SlideSplit, SplitMain, SplitAside } from './primitives'
  * The image/GIF is read from slide context. With none uploaded yet, a hint shows.
  */
 export default function UserImageSlide({ mode }: { mode: 'full' | 'top' }) {
-  const { image } = useSlide()
+  const { image, uploading } = useSlide()
   const src = image?.src && !image.deleted ? image.src : null
   const fit = image?.fit ?? 'cover'
   // 'cover' follows the reposition sliders; 'contain' is positioned via CSS so it
@@ -27,10 +29,11 @@ export default function UserImageSlide({ mode }: { mode: 'full' | 'top' }) {
     return (
       <div className={'user-full' + (src ? '' : ' empty')}>
         {src ? (
-          <img className="user-full-media" src={src} alt="" style={media} />
+          <SlideMedia className="user-full-media" src={src} style={media} />
         ) : (
           <div className="user-slot-hint">Full-slide image — upload with the 🖼️ button</div>
         )}
+        {uploading && <UploadingOverlay />}
       </div>
     )
   }
@@ -39,12 +42,17 @@ export default function UserImageSlide({ mode }: { mode: 'full' | 'top' }) {
   return (
     <SlideSplit>
       <SplitMain>
-        <div className={'diagram-card diagram-card--media user-top' + (src ? '' : ' empty')}>
+        <div className={'diagram-card diagram-card--media user-top' + (src ? '' : ' empty') + (src && fit === 'contain' ? ' media-fit-box' : '')}>
           {src ? (
-            <img className="diagram-card-media" src={src} alt="" style={media} />
+            <SlideMedia
+              className={'diagram-card-media' + (fit === 'contain' ? ' media-fit' : '')}
+              src={src}
+              style={media}
+            />
           ) : (
             <div className="user-slot-hint">Top image — upload with the 🖼️ button</div>
           )}
+          {uploading && <UploadingOverlay />}
         </div>
       </SplitMain>
       <SplitAside>{null}</SplitAside>
