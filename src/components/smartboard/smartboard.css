@@ -94,16 +94,16 @@
   pointer-events: none;
   overflow: hidden;
 }
-/* Free-overlay image renders in a box just like a diagram slot:
-   16:9 box in Fill (crop + X/Y pan), natural shape in Fit (whole image). */
+/* Free-overlay image renders in a box just like a diagram slot — same 4:3
+   frame: Fill (cover) crops + X/Y pans, Fit (contain) letterboxes the whole image. */
 .uimg-box {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--diagram-ratio);
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--radius-inner);
+  background: rgba(148, 163, 184, 0.05);
 }
-.uimg-box.fit { aspect-ratio: auto; }
 .uimg-media {
   position: absolute;
   inset: 0;
@@ -113,7 +113,6 @@
   object-fit: cover;
   object-position: center;
 }
-.uimg-media.fit { position: static; width: 100%; height: auto; }
 .user-image.editing {
   pointer-events: auto;
   outline: 2px dashed var(--accent-cyan);

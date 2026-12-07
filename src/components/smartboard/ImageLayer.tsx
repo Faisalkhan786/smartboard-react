@@ -28,12 +28,8 @@ export default function ImageLayer({ data }: Props) {
       className="user-image"
       style={{ left: `${data.leftPct}%`, top: `${data.topPct}%`, width: `${data.widthPct}%` }}
     >
-      <div className={'uimg-box' + (fit === 'contain' ? ' fit' : '')}>
-        <SlideMedia
-          className={'uimg-media' + (fit === 'contain' ? ' fit' : '')}
-          src={data.src}
-          style={media}
-        />
+      <div className="uimg-box">
+        <SlideMedia className="uimg-media" src={data.src} style={media} />
       </div>
     </div>
   )

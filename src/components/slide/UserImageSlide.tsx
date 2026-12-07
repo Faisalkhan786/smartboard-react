@@ -42,13 +42,9 @@ export default function UserImageSlide({ mode }: { mode: 'full' | 'top' }) {
   return (
     <SlideSplit>
       <SplitMain>
-        <div className={'diagram-card diagram-card--media user-top' + (src ? '' : ' empty') + (src && fit === 'contain' ? ' media-fit-box' : '')}>
+        <div className={'diagram-card diagram-card--media user-top' + (src ? '' : ' empty')}>
           {src ? (
-            <SlideMedia
-              className={'diagram-card-media' + (fit === 'contain' ? ' media-fit' : '')}
-              src={src}
-              style={media}
-            />
+            <SlideMedia className="diagram-card-media" src={src} style={media} />
           ) : (
             <div className="user-slot-hint">Top image — upload with the 🖼️ button</div>
           )}

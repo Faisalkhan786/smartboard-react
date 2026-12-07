@@ -6,6 +6,7 @@ import type { SlideImage } from '../components/smartboard/imageStore'
  * the matching files in /public/decks/.
  */
 export const IMAGE_MANIFEST: Record<string, SlideImage> = {
+  "conservation-energy:s0": {"src":"https://studio-topic-images.s3.ap-south-1.amazonaws.com/uploads/9d8d2f1f-f0e0-4322-a53e-02505670ca24.webp","leftPct":22,"topPct":30,"widthPct":55,"heightPct":15.938036634230109,"ratioLocked":true,"fit":"contain","cropX":45,"cropY":46,"cropZoom":1,"cropped":false},
   "height-and-distance:s0": {"src":"/decks/height-and-distance__s0.webp","leftPct":9.451924472551168,"topPct":12.581963671257476,"widthPct":74.631676761987,"heightPct":23.19731025256102,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
   "height-and-distance:s1": {"src":"/decks/height-and-distance__s1.webp","leftPct":8.642384163224872,"topPct":12.750455709595885,"widthPct":76.25072649865632,"heightPct":23.108905209735575,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
   "height-and-distance:s3": {"src":"/decks/height-and-distance__s3.webp","leftPct":8.23761400856172,"topPct":12.695807471717865,"widthPct":76.25080370361448,"heightPct":22.905952667713652,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
@@ -23,10 +24,8 @@ export const IMAGE_MANIFEST: Record<string, SlideImage> = {
   "movable-pulley:s2": {"src":"/decks/movable-pulley__s2.webp","leftPct":10.200599791734023,"topPct":32.001683257304634,"widthPct":73.72920599934628,"heightPct":41.47267837463228,"ratioLocked":true,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
   "movable-pulley:s3": {"src":"/decks/movable-pulley__s3.webp","leftPct":10.949757171869445,"topPct":29.587519036480423,"widthPct":72.60545563988204,"heightPct":40.84056879743365,"ratioLocked":true,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
   "pulley:u-mvfgrgwh2ph": {"src":"/decks/pulley__u-mvfgrgwh2ph.png","leftPct":0.35033202338616576,"topPct":0.10868968461562645,"widthPct":100},
-  "work-energy-theorem:s0": {"src":"/decks/work-energy-theorem__s0.gif","leftPct":9.265719931252669,"topPct":15.573042835450147,"widthPct":75.80531806587922,"heightPct":20.88993863592986,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false,"fit":"contain"},
-  "work-energy-theorem:s1": {"src":"/decks/work-energy-theorem__s1.gif","leftPct":9.265719931252669,"topPct":12.647294582082807,"widthPct":75.6259510229997,"heightPct":21.93827811372554,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
   "work-energy-theorem:s2": {"src":"/decks/work-energy-theorem__s2.webp","leftPct":9.445100657916342,"topPct":12.647292657800394,"widthPct":74.90853758661835,"heightPct":18.724935642099833,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
-  "work:s0": {"src":"/decks/work__s0.webp","leftPct":9.803752640970345,"topPct":12.748177011814171,"widthPct":74.72918422752302,"heightPct":21.162661856198405,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
-  "work:s2": {"src":"/decks/work__s2.webp","leftPct":9.983133367634018,"topPct":12.849072911522416,"widthPct":74.37046382554817,"heightPct":20.693746440352434,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
-  "work:s3": {"src":"/decks/work__s3.webp","leftPct":9.265719931252669,"topPct":12.849072911522413,"widthPct":74.37047750933235,"heightPct":21.526764342380552,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
+  "work:s0": {"src":"/decks/work__s0.webp","leftPct":22,"topPct":30,"widthPct":55,"heightPct":16.153794642857143,"ratioLocked":true,"fit":"cover","cropX":50,"cropY":50,"cropZoom":1,"cropped":false},
+  "work:s2": {"src":"/decks/work__s2.webp","leftPct":22,"topPct":30,"widthPct":55,"heightPct":16.153794642857143,"ratioLocked":true,"fit":"cover","cropX":97,"cropY":57,"cropZoom":1,"cropped":false},
+  "work:s3": {"src":"/decks/work__s3.webp","leftPct":9.265719931252669,"topPct":12.849072911522413,"widthPct":74.37047750933235,"heightPct":21.526764342380552,"ratioLocked":false,"cropX":50,"cropY":50,"cropZoom":1,"cropped":false,"fit":"cover"},
 }

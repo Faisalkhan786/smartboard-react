@@ -1,13 +1,11 @@
 import type { Topic } from '../types'
 import {
-  Header,
   Hero,
   SectionHead,
   DiagramCard,
   DiagramCaption,
   Dot,
   TakeawayCard,
-  Footnote,
   FormulaCard,
   Fraction,
   WorkedExample,
@@ -21,6 +19,7 @@ import {
   CompareArrow,
   Kw,
 } from '../../components/slide/primitives'
+import { FullStackSlide } from '../../components/slide/templates'
 import { DirectLift, FixedMovable, LabeledMovablePulley } from '../../components/diagrams/diagrams'
 
 export const simpleMachine: Topic = {
@@ -35,8 +34,12 @@ export const simpleMachine: Topic = {
     {
       navTitle: 'Why a Machine?',
       render: () => (
-        <>
-          <Header kicker="Class 9 Physics · Work & Energy" title="SIMPLE MACHINES" part="PART 01" />
+        <FullStackSlide
+          kicker="Class 9 Physics · Work & Energy"
+          title="SIMPLE MACHINES"
+          part="PART 01"
+          footnote="Ideal example · ignore friction · two rope sections support the load"
+        >
           <Hero eyebrow="WHY USE A MACHINE?">
             A machine can make a task <Kw c="emerald">easier</Kw> by changing the size or direction
             of the force.
@@ -63,16 +66,19 @@ export const simpleMachine: Topic = {
             With an ideal movable pulley, <Kw c="cyan">less force</Kw> lifts the load — but you pull{' '}
             <Kw c="yellow">more rope</Kw>.
           </TakeawayCard>
-          <Footnote>Ideal example · ignore friction · two rope sections support the load</Footnote>
-        </>
+        </FullStackSlide>
       ),
     },
     {
       navTitle: 'Load & Effort',
       imageSlot: 'diagram',
       render: () => (
-        <>
-          <Header kicker="Class 9 Physics · Core Terms" title="LOAD & EFFORT" part="PART 02" />
+        <FullStackSlide
+          kicker="Class 9 Physics · Core Terms"
+          title="LOAD & EFFORT"
+          part="PART 02"
+          footnote="Load and effort are both forces, so both are measured in newtons."
+        >
           <Hero eyebrow="LET'S READ THE PULLEY" compact>
             The load is what we lift. Effort is the force we apply.
           </Hero>
@@ -111,15 +117,18 @@ export const simpleMachine: Topic = {
               The force applied to make the machine work.
             </DefinitionCard>
           </DefinitionStack>
-          <Footnote>Load and effort are both forces, so both are measured in newtons.</Footnote>
-        </>
+        </FullStackSlide>
       ),
     },
     {
       navTitle: 'Mechanical Advantage',
       render: () => (
-        <>
-          <Header kicker="Class 9 Physics · Formula" title="MECHANICAL ADVANTAGE" part="PART 03" />
+        <FullStackSlide
+          kicker="Class 9 Physics · Formula"
+          title="MECHANICAL ADVANTAGE"
+          part="PART 03"
+          footnote="Ideal pulley example · real machines have friction, so actual MA may be lower."
+        >
           <Hero eyebrow="HOW MUCH DOES THE MACHINE HELP?" compact>
             Mechanical Advantage compares the load with the effort.
           </Hero>
@@ -139,8 +148,7 @@ export const simpleMachine: Topic = {
             The load is <Kw c="coral">2 times</Kw> the effort: an ideal pulley lifts{' '}
             <Kw c="coral">100 N</Kw> with <Kw c="cyan">50 N</Kw>.
           </TakeawayCard>
-          <Footnote>Ideal pulley example · real machines have friction, so actual MA may be lower.</Footnote>
-        </>
+        </FullStackSlide>
       ),
     },
   ],

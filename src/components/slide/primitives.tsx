@@ -121,12 +121,8 @@ export const DiagramCard = ({
       objectPosition: `${image.cropX ?? 50}% ${image.cropY ?? 50}%`,
     }
     return (
-      <div className={'diagram-card diagram-card--media' + (fit === 'contain' ? ' media-fit-box' : '')} style={style}>
-        <SlideMedia
-          className={'diagram-card-media' + (fit === 'contain' ? ' media-fit' : '')}
-          src={image.src}
-          style={media}
-        />
+      <div className="diagram-card diagram-card--media" style={style}>
+        <SlideMedia className="diagram-card-media" src={image.src} style={media} />
         {showUploading && <UploadingOverlay />}
       </div>
     )

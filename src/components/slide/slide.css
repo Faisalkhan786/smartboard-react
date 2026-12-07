@@ -37,12 +37,11 @@
 .slide.landscape .lesson-hero { padding: 14px 16px 15px; }
 .slide.landscape .hero-copy { font-size: 17px; }
 .slide.landscape .compact-hero .hero-copy { font-size: 16px; }
-.slide.landscape .labeled-pulley { height: 210px; }
 .slide.landscape .takeaway-copy { font-size: 15px; }
 .slide.landscape .takeaway-card { padding: 13px 15px; }
 .slide.landscape .definition-text { font-size: 14.5px; }
 .slide.landscape .formula-display { font-size: 26px; margin: 10px 0 8px; }
-.slide.landscape .diagram-card { padding: 10px 10px 9px; }
+.slide.landscape .diagram-card { padding: 0; }
 
 /* ===== Practice-time divider slide (concept → numericals) ===== */
 .practice-marker {
@@ -86,7 +85,7 @@
 .write-pad {
   position: relative;
   border: 2px dashed #334155;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: rgba(15, 23, 42, 0.3);
 }
 .write-pad-label {
@@ -154,7 +153,7 @@
   position: relative;
   padding: 20px 20px 22px 26px;
   border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(12, 18, 34, 0.88));
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
@@ -208,17 +207,18 @@
   padding: 14px 8px 16px;
   text-align: center;
   border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--card-glass);
 }
 .compare-label { font-size: 11px; font-weight: 900; letter-spacing: 0.55px; color: #cbd5e1; }
-.compare-svg { display: block; width: 100%; height: 190px; margin: 4px auto 0; }
+/* SVG diagrams fill the 16:9 card (absolute); bottom strip left free for caption */
+.labeled-pulley, .compare-svg { position: absolute; top: 10px; left: 10px; right: 10px; bottom: 30px; width: auto !important; height: auto !important; display: block; }
 .compare-force { display: flex; flex-direction: column; gap: 2px; font-size: 20px; font-weight: 900; }
 .compare-force small { color: var(--text-muted); font-size: 11px; font-weight: 700; }
 .compare-arrow { text-align: center; color: #64748b; font-size: 22px; font-weight: 900; }
 
 /* ===== Takeaway ===== */
-.takeaway-card { padding: 17px 18px; border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 15px; background: rgba(6, 78, 59, 0.18); }
+.takeaway-card { padding: 17px 18px; border: 1px solid rgba(52, 211, 153, 0.32); border-radius: var(--radius-card); background: rgba(6, 78, 59, 0.18); }
 .takeaway-title { color: var(--accent-emerald); font-size: 11px; font-weight: 900; letter-spacing: 0.8px; }
 .takeaway-copy { margin-top: 7px; color: #e2e8f0; font-size: 17px; font-weight: 750; line-height: 1.42; }
 .ma-takeaway { border-color: rgba(56, 189, 248, 0.32); background: rgba(8, 47, 73, 0.22); }
@@ -235,18 +235,18 @@
 }
 
 /* ===== Diagram card ===== */
-.diagram-card { position: relative; padding: 14px 12px 13px; border: 1px solid var(--border-subtle); border-radius: 16px; background: var(--card-glass); }
-/* image-slot: the BOX is 16:9; the media fills it absolutely (object-fit crops,
-   object-position pans). This keeps the image inside the box — no overflow clip. */
-.diagram-card--media { position: relative; padding: 0; overflow: hidden; aspect-ratio: 16 / 9; }
+/* Authored diagram card = SAME bare 16:9 box as an uploaded image → no jump.
+   The SVG fills the box (absolute); the caption overlays a clean bottom strip. */
+.diagram-card { position: relative; flex: 0 0 auto; aspect-ratio: var(--diagram-ratio); padding: 0; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); }
+/* image-slot: EVERY image box is a consistent 16:9 frame. The media fills it
+   absolutely — Fill (cover) crops + X/Y pans, Fit (contain) letterboxes the whole
+   image inside the same 16:9 frame. Same ratio on every slide. */
+.diagram-card--media { position: relative; padding: 0; overflow: hidden; aspect-ratio: var(--diagram-ratio); background: rgba(148, 163, 184, 0.05); }
 .slide.landscape .diagram-card--media { padding: 0; }
 .diagram-card-media { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-/* 'Fit' mode: box + media natural shape le le — poori image dikhe, kuch cut nahi */
-.diagram-card--media.media-fit-box { aspect-ratio: auto; }
-.diagram-card-media.media-fit { position: static; width: 100%; height: auto; }
 
 /* blank-slide image placements (Phase 2) */
-.user-full { position: relative; flex: 1 1 auto; min-height: 0; display: flex; border-radius: 16px; overflow: hidden; }
+.user-full { position: relative; flex: 1 1 auto; min-height: 0; display: flex; border-radius: var(--radius-card); overflow: hidden; }
 
 /* ---- Cloud-upload spinner, centred inside the image box ---- */
 .slot-uploading {
@@ -292,8 +292,9 @@
 .diagram-card--media.user-top.empty { min-height: 180px; display: flex; }
 .user-top.empty { padding: 0; }
 .user-slot-hint { margin: auto; max-width: 70%; text-align: center; color: var(--text-muted); font-size: 14px; font-weight: 700; line-height: 1.5; padding: 20px; }
-.labeled-pulley { display: block; width: 100%; height: 275px; }
 .diagram-caption { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 13px; font-weight: 900; }
+/* caption overlays the clean bottom strip of the 16:9 card (like a baked-in caption) */
+.diagram-card > .diagram-caption { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; padding: 0 8px; }
 .caption-dot { color: #64748b; }
 
 /* ===== Definitions ===== */
@@ -301,8 +302,8 @@
 .class-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .slide.landscape .class-grid { grid-template-columns: repeat(3, 1fr); align-items: start; }
 /* portrait: compact horizontal card (diagram left, text right) so all 3 fit the 9:16 frame */
-.class-card { display: flex; align-items: center; gap: 13px; padding: 11px 13px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--card-glass); }
-.class-diagram { flex: 0 0 188px; background: rgba(2, 6, 16, 0.4); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 6px 8px; }
+.class-card { display: flex; align-items: center; gap: 13px; padding: 11px 13px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); }
+.class-diagram { flex: 0 0 188px; background: rgba(2, 6, 16, 0.4); border: 1px solid var(--border-subtle); border-radius: var(--radius-inner); padding: 6px 8px; }
 .class-body { flex: 1 1 auto; min-width: 0; }
 .class-svg { display: block; width: 100%; height: auto; }
 .class-desc { margin-top: 5px; color: #d7dfea; font-size: 14px; font-weight: 600; line-height: 1.4; }
@@ -311,7 +312,7 @@
 .slide.landscape .class-card { display: block; }
 .slide.landscape .class-diagram { flex: none; margin-bottom: 11px; }
 .slide.landscape .class-desc { font-size: 13px; }
-.definition-card { position: relative; padding: 13px 15px 13px 19px; border: 1px solid var(--border-subtle); border-radius: 13px; background: var(--card-glass); }
+.definition-card { position: relative; padding: 13px 15px 13px 19px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); }
 /* floating rounded accent bar — inset from top/bottom so it reads as "designed", not an alert stripe */
 .definition-card::before {
   content: '';
@@ -331,7 +332,7 @@
 .definition-unit b { color: var(--text-white); font-size: 12px; }
 
 /* ===== Formula ===== */
-.formula-card { padding: 21px 18px 18px; border: 1px solid rgba(56, 189, 248, 0.33); border-radius: 17px; text-align: center; background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(10, 18, 34, 0.92)); }
+.formula-card { padding: 21px 18px 18px; border: 1px solid rgba(56, 189, 248, 0.33); border-radius: var(--radius-card); text-align: center; background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(10, 18, 34, 0.92)); }
 .formula-display { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 15px 0 12px; color: #fff; font-size: 30px; font-weight: 900; }
 .fraction { display: inline-flex; flex-direction: column; font-size: 20px; line-height: 1.25; }
 .fraction span:first-child { padding: 0 9px 5px; border-bottom: 2px solid var(--accent-cyan); }
@@ -339,7 +340,7 @@
 .formula-note { color: var(--text-muted); font-size: 12px; font-weight: 700; }
 
 /* ===== Worked example / reveal ===== */
-.worked-example { padding: 20px 22px; border: 1px solid var(--border-subtle); border-radius: 15px; background: var(--card-glass); }
+.worked-example { padding: 20px 22px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); }
 .given-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 18px; font-weight: 850; }
 .worked-divider { height: 1px; margin: 11px 0; background: #334155; }
 .calculation { text-align: center; color: var(--text-white); font-size: 28px; font-weight: 900; }

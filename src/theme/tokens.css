@@ -17,4 +17,13 @@
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+
+  /* ---- Consistency scale (use these, don't hand-pick values) ---- */
+  --radius-card: 14px;   /* every content/explanation card */
+  --radius-inner: 10px;  /* nested box inside a card (image, mini-diagram) */
+  --radius-pill: 999px;  /* pills / chips */
+
+  /* Diagram / image box aspect ratio — 16:9 (compact, fits stacked content on
+     9:16 Shorts, matches the diagram drawings). Change here to retune everywhere. */
+  --diagram-ratio: 16 / 9;
 }

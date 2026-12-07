@@ -1,19 +1,12 @@
 import type { Topic } from '../types'
 import {
-  Header,
   Hero,
   SectionHead,
-  SlideSplit,
-  SplitMain,
-  SplitAside,
   WritePad,
   PracticeMarker,
   ClassGrid,
   ClassCard,
-  DiagramCard,
-  DiagramCaption,
   Dot,
-  Footnote,
   FormulaCard,
   Fraction,
   WorkedExample,
@@ -25,6 +18,7 @@ import {
   DefinitionCard,
   Kw,
 } from '../../components/slide/primitives'
+import { DiagramSlide, FullStackSlide, SplitSlide } from '../../components/slide/templates'
 import { Lever, LeverClassDiagram } from '../../components/diagrams/diagrams'
 
 export const lever: Topic = {
@@ -40,75 +34,73 @@ export const lever: Topic = {
       navTitle: 'What is a Lever?',
       imageSlot: 'diagram',
       render: () => (
-        <>
-          <Header kicker="Class 9 Physics · Simple Machines" title="LEVER" part="PART 01" />
-          <SlideSplit>
-            <SplitMain>
-              <DiagramCard>
-                <Lever />
-                <DiagramCaption>
-                  <Kw c="coral">Load arm</Kw>
-                  <Dot />
-                  <Kw c="yellow">Fulcrum</Kw>
-                  <Dot />
-                  <Kw c="cyan">Effort arm</Kw>
-                </DiagramCaption>
-              </DiagramCard>
-            </SplitMain>
-            <SplitAside>
-              <Hero eyebrow="WHAT IS A LEVER?" compact>
-                A <Kw c="yellow">rigid bar</Kw> that turns about a fixed point — the{' '}
-                <Kw c="yellow">fulcrum</Kw>. We apply <Kw c="cyan">effort</Kw> to move a{' '}
-                <Kw c="coral">load</Kw>.
-              </Hero>
-              <DefinitionStack>
-                <DefinitionCard index="1" variant="effort" title={<Kw c="cyan">EFFORT ARM</Kw>}>
-                  Distance from the <b>fulcrum</b> to the <b>effort</b>.
-                </DefinitionCard>
-                <DefinitionCard index="2" variant="load" title={<Kw c="coral">LOAD ARM</Kw>}>
-                  Distance from the <b>fulcrum</b> to the <b>load</b>.
-                </DefinitionCard>
-              </DefinitionStack>
-            </SplitAside>
-          </SlideSplit>
-          <Footnote>Three parts — fulcrum, effort, load · examples: seesaw · scissors · crowbar</Footnote>
-        </>
+        <DiagramSlide
+          kicker="Class 9 Physics · Simple Machines"
+          title="LEVER"
+          part="PART 01"
+          diagram={<Lever />}
+          caption={
+            <>
+              <Kw c="coral">Load arm</Kw>
+              <Dot />
+              <Kw c="yellow">Fulcrum</Kw>
+              <Dot />
+              <Kw c="cyan">Effort arm</Kw>
+            </>
+          }
+          footnote="Three parts — fulcrum, effort, load · examples: seesaw · scissors · crowbar"
+        >
+          <Hero eyebrow="WHAT IS A LEVER?" compact>
+            A <Kw c="yellow">rigid bar</Kw> that turns about a fixed point — the{' '}
+            <Kw c="yellow">fulcrum</Kw>. We apply <Kw c="cyan">effort</Kw> to move a{' '}
+            <Kw c="coral">load</Kw>.
+          </Hero>
+          <DefinitionStack>
+            <DefinitionCard index="1" variant="effort" title={<Kw c="cyan">EFFORT ARM</Kw>}>
+              Distance from the <b>fulcrum</b> to the <b>effort</b>.
+            </DefinitionCard>
+            <DefinitionCard index="2" variant="load" title={<Kw c="coral">LOAD ARM</Kw>}>
+              Distance from the <b>fulcrum</b> to the <b>load</b>.
+            </DefinitionCard>
+          </DefinitionStack>
+        </DiagramSlide>
       ),
     },
     {
       navTitle: 'Law of the Lever',
       imageSlot: 'diagram',
       render: () => (
-        <>
-          <Header kicker="Class 9 Physics · Principle of Moments" title="LAW OF THE LEVER" part="PART 02" />
-          <SlideSplit>
-            <SplitMain>
-              <DiagramCard>
-                <Lever />
-                <DiagramCaption>
-                  <Kw c="coral">Load × Load arm</Kw>
-                  <Dot />
-                  <Kw c="cyan">Effort × Effort arm</Kw>
-                </DiagramCaption>
-              </DiagramCard>
-            </SplitMain>
-            <SplitAside>
-              <Hero eyebrow="WHEN THE LEVER BALANCES" compact>
-                The turning effects are equal: <Kw c="coral">moment of load</Kw> ={' '}
-                <Kw c="cyan">moment of effort</Kw>.
-              </Hero>
-              <WritePad label="Derivation" className="lever-derivation-pad" />
-            </SplitAside>
-          </SlideSplit>
-          <Footnote>Moment = force × distance from the fulcrum · ideal (frictionless) lever</Footnote>
-        </>
+        <DiagramSlide
+          kicker="Class 9 Physics · Principle of Moments"
+          title="LAW OF THE LEVER"
+          part="PART 02"
+          diagram={<Lever />}
+          caption={
+            <>
+              <Kw c="coral">Load × Load arm</Kw>
+              <Dot />
+              <Kw c="cyan">Effort × Effort arm</Kw>
+            </>
+          }
+          footnote="Moment = force × distance from the fulcrum · ideal (frictionless) lever"
+        >
+          <Hero eyebrow="WHEN THE LEVER BALANCES" compact>
+            The turning effects are equal: <Kw c="coral">moment of load</Kw> ={' '}
+            <Kw c="cyan">moment of effort</Kw>.
+          </Hero>
+          <WritePad label="Derivation" className="lever-derivation-pad" />
+        </DiagramSlide>
       ),
     },
     {
       navTitle: 'Three Classes of Levers',
       render: () => (
-        <>
-          <Header kicker="Class 9 Physics · Lever" title="THREE CLASSES" part="PART 03" />
+        <FullStackSlide
+          kicker="Class 9 Physics · Lever"
+          title="THREE CLASSES"
+          part="PART 03"
+          footnote={<>Class 2 always makes work easier · Class 3 trades force for speed &amp; reach</>}
+        >
           <Hero eyebrow="SORTED BY WHAT SITS IN THE MIDDLE" compact>
             Levers are grouped by the order of <Kw c="yellow">fulcrum</Kw>,{' '}
             <Kw c="coral">load</Kw> and <Kw c="cyan">effort</Kw>.
@@ -139,8 +131,7 @@ export const lever: Topic = {
               <b>Effort</b> in the middle — between fulcrum and load.
             </ClassCard>
           </ClassGrid>
-          <Footnote>Class 2 always makes work easier · Class 3 trades force for speed &amp; reach</Footnote>
-        </>
+        </FullStackSlide>
       ),
     },
     {
@@ -152,15 +143,17 @@ export const lever: Topic = {
     {
       navTitle: 'Formula & Numerical',
       render: () => (
-        <>
-          <Header kicker="Class 9 Physics · Solve It" title="MA & NUMERICAL" part="PART 04" />
-          <SlideSplit>
-            <SplitMain>
-              <FormulaCard note="Also, Effort = Load × Load arm ÷ Effort arm">
-                MA = <Fraction num="Effort arm" den="Load arm" />
-              </FormulaCard>
-            </SplitMain>
-            <SplitAside>
+        <SplitSlide
+          kicker="Class 9 Physics · Solve It"
+          title="MA & NUMERICAL"
+          part="PART 04"
+          main={
+            <FormulaCard note="Also, Effort = Load × Load arm ÷ Effort arm">
+              MA = <Fraction num="Effort arm" den="Load arm" />
+            </FormulaCard>
+          }
+          aside={
+            <>
               <SectionHead num="01" title="Try It · Crowbar" />
               <WorkedExample>
                 <GivenRow label={<Kw c="coral">Load (L)</Kw>} value="200 N" />
@@ -176,10 +169,10 @@ export const lever: Topic = {
                   </Calculation>
                 </RevealPad>
               </WorkedExample>
-            </SplitAside>
-          </SlideSplit>
-          <Footnote>Tap ✨ Reveal / Hide Solution to show the answer · ideal (frictionless) lever</Footnote>
-        </>
+            </>
+          }
+          footnote="Tap ✨ Reveal / Hide Solution to show the answer · ideal (frictionless) lever"
+        />
       ),
     },
   ],
