@@ -39,7 +39,12 @@
   color: #fff;
   background: linear-gradient(135deg, #1d4ed8, #38bdf8);
   box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.6);
+  transition: box-shadow 0.15s ease;
 }
+/* logo = Home — make the click affordance clear */
+.appbar-logo { transition: opacity 0.15s ease; }
+.appbar-logo:hover { opacity: 0.9; }
+.appbar-logo:hover .mk { box-shadow: 0 6px 20px -3px rgba(56, 189, 248, 0.8); }
 .appbar-divider { width: 1px; height: 24px; background: var(--border-subtle); margin: 0 2px; }
 
 /* back affordance (chapter → studio) */

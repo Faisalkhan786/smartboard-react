@@ -25,8 +25,13 @@
 
 /* ---- centered hero (same style as studio "Pick a chapter") ---- */
 .ch-hero { text-align: center; margin-bottom: 22px; }
-.ch-hero-crumb { font-size: 12.5px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.02em; }
-.ch-hero-crumb b { color: var(--accent-cyan); font-weight: 700; }
+.ch-hero-crumb { display: flex; justify-content: center; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.ch-hero-crumb .crumb-home { color: var(--accent-cyan); text-decoration: none; font-weight: 700; }
+.ch-hero-crumb .crumb-home:hover { text-decoration: underline; }
+.ch-hero-crumb .crumb-sep { color: #475569; }
+.ch-hero-crumb .crumb-cur { color: var(--text-muted); }
+.ch-hero-crumb .crumb-link { color: var(--text-muted); text-decoration: none; }
+.ch-hero-crumb .crumb-link:hover { color: #fff; text-decoration: underline; }
 .ch-hero-title {
   font-size: clamp(30px, 5vw, 44px);
   font-weight: 900; letter-spacing: -1px; line-height: 1.05; margin-top: 10px; text-wrap: balance;

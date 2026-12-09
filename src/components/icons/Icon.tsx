@@ -3,6 +3,12 @@ import type { ReactNode } from 'react'
 /** Consistent line-icon set (24×24, inherits currentColor). */
 const ICONS: Record<string, ReactNode> = {
   bolt: <path d="M13 2 L5 13 h6 l-1 9 l8-12 h-6 z" />,
+  home: (
+    <>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9.5V20h5v-6h4v6h5V9.5" />
+    </>
+  ),
   gear: (
     <>
       <circle cx="12" cy="12" r="3" />

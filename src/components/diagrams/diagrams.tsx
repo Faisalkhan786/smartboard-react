@@ -727,3 +727,47 @@ export const PendulumSwing = () => (
     <text x="130" y="178" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="900">KE max</text>
   </svg>
 )
+
+/* A simple electric circuit (NCERT Fig 11.1 style): a cell drives current
+   clockwise through a bulb, an ammeter (A) and a plug key, with the
+   conventional current direction (I) marked. Reused across the Electricity deck. */
+export const ElectricCircuit = () => (
+  <svg className="labeled-pulley" style={{ height: 185 }} viewBox="0 0 300 210" role="img" aria-label="A simple electric circuit: a cell drives current through a bulb, an ammeter and a plug key">
+    {/* wire loop (grey), with gaps for the components */}
+    <line x1="45" y1="45" x2="128" y2="45" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="172" y1="45" x2="255" y2="45" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="45" y1="45" x2="45" y2="165" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="255" y1="45" x2="255" y2="90" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="255" y1="120" x2="255" y2="165" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="255" y1="165" x2="216" y2="165" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="184" y1="165" x2="136" y2="165" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="104" y1="165" x2="45" y2="165" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+
+    {/* bulb (top) */}
+    <circle cx="150" cy="45" r="18" fill="#0f172a" stroke="#facc15" strokeWidth="4" />
+    <path d="M141 45 L147 36 L153 54 L159 45" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="18" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">BULB</text>
+
+    {/* ammeter (right) */}
+    <circle cx="255" cy="105" r="15" fill="#0f172a" stroke="#38bdf8" strokeWidth="4" />
+    <text x="255" y="110" textAnchor="middle" fill="#38bdf8" fontSize="14" fontWeight="900">A</text>
+
+    {/* cell (bottom) — long thin line is +, short thick line is − */}
+    <line x1="112" y1="151" x2="112" y2="179" stroke="#e2e8f0" strokeWidth="3" />
+    <line x1="128" y1="157" x2="128" y2="173" stroke="#e2e8f0" strokeWidth="8" />
+    <text x="103" y="147" textAnchor="middle" fill="#94a3b8" fontSize="13" fontWeight="900">+</text>
+    <text x="137" y="150" textAnchor="middle" fill="#94a3b8" fontSize="14" fontWeight="900">−</text>
+    <text x="120" y="200" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontWeight="900">CELL</text>
+
+    {/* plug key / switch (closed) */}
+    <circle cx="200" cy="165" r="9" fill="#0f172a" stroke="#94a3b8" strokeWidth="2.5" />
+    <circle cx="200" cy="165" r="3" fill="#94a3b8" />
+    <text x="200" y="193" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="900">KEY</text>
+
+    {/* conventional current direction (clockwise) */}
+    <path d="M39 112 L45 100 L51 112" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="28" y="92" textAnchor="middle" fill="#38bdf8" fontSize="14" fontWeight="900">I</text>
+    <path d="M92 39 L104 45 L92 51" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M249 128 L255 140 L261 128" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)

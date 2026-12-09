@@ -64,7 +64,17 @@ export const CHAPTERS: Chapter[] = [
     icon: 'incline',
     accent: '#a78bfa',
   },
-  // ---------------- Class 10 Physics (coming soon) ----------------
+  // ---------------- Class 10 Physics ----------------
+  {
+    id: 'electricity',
+    classId: 'class-10',
+    subjectId: 'physics',
+    title: 'Electricity',
+    subtitle: "Current, potential difference, Ohm's law & circuits",
+    kicker: 'Class 10 Physics',
+    icon: 'bolt',
+    accent: '#facc15',
+  },
 ]
 
 export const chaptersInClass = (classId: string, subjectId?: string) =>

@@ -108,9 +108,14 @@ export default function Toolbar(p: ToolbarProps) {
       )}
       <div>
         <div className="deck-back-row">
-          <Link to={p.backTo} className="deck-back">
-            ← {p.backLabel}
-          </Link>
+          <div className="deck-nav-left">
+            <Link to="/" className="deck-home" data-tip="Home" aria-label="Home">
+              <Icon name="home" size={16} />
+            </Link>
+            <Link to={p.backTo} className="deck-back">
+              ← {p.backLabel}
+            </Link>
+          </div>
           <SaveImagesIndicator />
         </div>
         <div className="deck-topic-head">

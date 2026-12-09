@@ -30,7 +30,9 @@
   border-bottom: 1px solid var(--l-border-soft);
 }
 .l-nav-in { display: flex; align-items: center; gap: 16px; height: 66px; }
-.l-brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -0.4px; font-size: 17px; }
+.l-brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -0.4px; font-size: 17px; color: inherit; text-decoration: none; }
+a.l-brand { cursor: pointer; }
+a.l-brand:hover .l-brand-mark { box-shadow: 0 6px 20px -3px rgba(56, 189, 248, 0.75); }
 .l-brand-mark {
   width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
   background: linear-gradient(135deg, var(--l-blue-deep), var(--accent-cyan));
@@ -87,16 +89,15 @@
   position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--l-border);
   background: linear-gradient(170deg, #0a1324, #070b16);
   box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  aspect-ratio: 4 / 3;
 }
 .l-board-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--l-border-soft); background: rgba(6, 9, 17, 0.5); }
 .l-d { width: 10px; height: 10px; border-radius: 50%; }
 .l-d.l-a { background: var(--accent-coral); } .l-d.l-b { background: var(--accent-yellow); } .l-d.l-c { background: var(--accent-emerald); }
 .l-board-ttl { margin-left: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--l-muted-dim); }
-.l-board-face {
-  position: relative; height: calc(100% - 42px);
-  background-image: radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px); background-size: 24px 24px;
-}
+.l-board-face { position: relative; }
+/* real read-only slide scaled into the window (16:9) */
+.board-preview { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+.board-preview .smartboard { position: absolute; top: 0; left: 0; }
 .l-board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .l-ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .l-traj {

@@ -35,4 +35,6 @@ export const TOPICS_META: TopicMeta[] = [
   { id: 'lever', chapterId: 'work-energy', title: 'Lever', tagline: 'Turns about a fulcrum', formula: 'M = F·d', kicker: 'Class 9 Physics · Work & Energy', icon: 'lever', accent: '#a78bfa', slideCount: 5 },
   { id: 'movable-pulley', chapterId: 'work-energy', title: 'Movable Pulley', tagline: 'Effort is half the load', formula: 'E = L / 2', kicker: 'Class 9 Physics · Work & Energy', icon: 'pulley', accent: '#f472b6', slideCount: 6 },
   { id: 'height-and-distance', chapterId: 'height-and-distance', title: 'Height and Distance', tagline: 'Angles of elevation & depression', formula: 'tan θ = h / d', kicker: 'Class 9 Math · Height and Distance', icon: 'incline', accent: '#a78bfa', slideCount: 6 },
+  // ---------------- Class 10 Physics · Electricity ----------------
+  { id: 'electric-current', chapterId: 'electricity', title: 'Electric Current & Circuit', tagline: 'Flow of charge through a conductor', formula: 'I = Q/t', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#facc15', slideCount: 7 },
 ]

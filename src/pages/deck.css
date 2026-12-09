@@ -188,6 +188,15 @@
 }
 .deck-back:hover { color: #fff; border-color: var(--topic-accent, var(--accent-cyan)); }
 
+.deck-nav-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.deck-home {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 26px; flex: none;
+  background: #162033; border: 1px solid #263552; color: #cbd5e1;
+  border-radius: 9px; transition: all 0.15s ease;
+}
+.deck-home:hover { color: #fff; border-color: var(--topic-accent, var(--accent-cyan)); }
+
 /* compact the save indicator inside the tight sidebar row */
 .deck-back-row .save-indicator { font-size: 10px; padding: 5px 9px; }
 

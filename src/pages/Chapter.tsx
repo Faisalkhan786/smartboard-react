@@ -4,6 +4,8 @@ import { CHAPTERS, chaptersInClass } from '../content/chapters'
 import { topicsInChapter } from '../content/topics'
 import { quizzesInChapter } from '../content/quizzes'
 import { getChapterProgress, isTopicDone } from '../content/progress'
+import { SUBJECTS } from '../content/subjects'
+import { CLASSES } from '../content/classes'
 import Icon from '../components/icons/Icon'
 import AppBar from '../components/AppBar'
 import './chapter.css'
@@ -20,6 +22,15 @@ export default function Chapter() {
     ? chaptersInClass(chapter.classId, chapter.subjectId).findIndex((c) => c.id === chapter.id)
     : -1
   const chapterNo = idxInClass >= 0 ? String(idxInClass + 1).padStart(2, '0') : '—'
+  const subject = SUBJECTS.find((s) => s.id === chapter?.subjectId)
+  const cls = CLASSES.find((c) => c.id === chapter?.classId)
+  // clicking Subject/Class in the breadcrumb returns to the studio's chapter list
+  const setStudioCtx = () => {
+    if (chapter) {
+      localStorage.setItem('smartboard:class', chapter.classId)
+      localStorage.setItem('smartboard:subject', chapter.subjectId)
+    }
+  }
 
   const accentStyle = { '--chapter-accent': chapter?.accent ?? '#38bdf8' } as CSSProperties
 
@@ -44,9 +55,15 @@ export default function Chapter() {
       <div className="ch-content">
         {/* centered hero — matches studio "Pick a chapter" */}
         <header className="ch-hero">
-          <div className="ch-hero-crumb">
-            <b>Chapter {chapterNo}</b>
-          </div>
+          <nav className="ch-hero-crumb" aria-label="Breadcrumb">
+            <Link to="/" className="crumb-home">Home</Link>
+            <span className="crumb-sep">/</span>
+            <Link to="/studio" className="crumb-link" onClick={setStudioCtx}>{subject?.title ?? 'Physics'}</Link>
+            <span className="crumb-sep">/</span>
+            <Link to="/studio" className="crumb-link" onClick={setStudioCtx}>{cls?.title ?? ''}</Link>
+            <span className="crumb-sep">/</span>
+            <span className="crumb-cur">{chapter?.title ?? 'Chapter'}</span>
+          </nav>
           <h1 className="ch-hero-title">{chapter?.title ?? 'Chapter'}</h1>
           <p className="ch-hero-sub">
             {chapter?.subtitle ?? ''}

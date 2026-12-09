@@ -18,35 +18,29 @@ interface NavOption {
 }
 
 interface NavDropdownProps {
-  stepNo: number
   label: string
   options: NavOption[]
   selectedId: string | null
   placeholder: string
   disabled?: boolean
-  highlight?: boolean
   open: boolean
   onToggle: () => void
   onSelect: (id: string) => void
 }
 
 function NavDropdown({
-  stepNo,
   label,
   options,
   selectedId,
   placeholder,
   disabled = false,
-  highlight = false,
   open,
   onToggle,
   onSelect,
 }: NavDropdownProps) {
   const selected = options.find((o) => o.id === selectedId)
   return (
-    <div className={`nav-step${highlight ? ' pulse' : ''}`}>
-      <span className="nav-stepno">{stepNo}</span>
-      <div className={`nav-dd${open ? ' open' : ''}`}>
+    <div className={`nav-dd${open ? ' open' : ''}`}>
         <button
           type="button"
           className={`nav-pill${disabled ? ' locked' : ''}`}
@@ -91,7 +85,6 @@ function NavDropdown({
           ))}
         </div>
       </div>
-    </div>
   )
 }
 
@@ -130,49 +123,40 @@ export default function Home() {
   const selectedSubject = SUBJECTS.find((s) => s.id === activeSubject) ?? null
   const ready = Boolean(selectedClass && selectedSubject)
   const chapters = ready ? chaptersInClass(selectedClass!.id, selectedSubject!.id) : []
+  const chaptersWithTopics = chapters.map((ch, i) => ({
+    ch,
+    no: String(i + 1).padStart(2, '0'),
+    topics: topicsInChapter(ch.id),
+  }))
+  const liveChapters = chaptersWithTopics.filter((c) => c.topics.length > 0)
+  const soonChapters = chaptersWithTopics.filter((c) => c.topics.length === 0)
 
   return (
     <>
       {/* ===== Shared full-width header: logo → home + Class ▾ → Subject ▾ ===== */}
       <AppBar>
-        <Link to="/" className="appbar-logo">
+        <Link to="/" className="appbar-logo" data-tip="Home" aria-label="Smartboard Studio — Home">
           <span className="mk"><Icon name="bolt" size={16} /></span>
           <span className="appbar-logo-name">Smartboard Studio</span>
         </Link>
         <div className="appbar-divider" />
 
         <NavDropdown
-          stepNo={1}
           label=""
           options={CLASSES}
           selectedId={activeClass}
-          placeholder="Select…"
-          highlight={!selectedClass}
+          placeholder="Class…"
           open={openDD === 'class'}
           onToggle={() => setOpenDD((v) => (v === 'class' ? null : 'class'))}
           onSelect={selectClass}
         />
 
-        <svg
-          className="nav-flow"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2.2}
-        >
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-
         <NavDropdown
-          stepNo={2}
           label="Subject"
           options={SUBJECTS}
           selectedId={activeSubject}
-          placeholder={selectedClass ? 'Select…' : 'Select class first'}
+          placeholder={selectedClass ? 'Select…' : 'Pick a class first'}
           disabled={!selectedClass}
-          highlight={Boolean(selectedClass) && !selectedSubject}
           open={openDD === 'subject'}
           onToggle={() => setOpenDD((v) => (v === 'subject' ? null : 'subject'))}
           onSelect={selectSubject}
@@ -218,12 +202,16 @@ export default function Home() {
             </div>
           ) : (
             <>
-              <div className="home-pagehead dash-pagehead">
-                <div className="home-crumb">
-                  <b>{selectedSubject!.title}</b> · {selectedClass!.title} · Chapters
-                </div>
-                <h1 className="home-title">Pick a chapter</h1>
-                <p className="home-sub">Choose a chapter to see its topics and decks.</p>
+              <div className="dash-head">
+                <nav className="dash-crumb" aria-label="Breadcrumb">
+                  <Link to="/" className="crumb-home">Home</Link>
+                  <span className="crumb-sep">/</span>
+                  <span className="crumb-cur">{selectedSubject!.title}</span>
+                  <span className="crumb-sep">/</span>
+                  <span className="crumb-cur">{selectedClass!.title}</span>
+                </nav>
+                <h1 className="dash-title">Pick a chapter</h1>
+                <p className="dash-lead">Choose a chapter to see its topics and decks.</p>
               </div>
 
               {chapters.length === 0 ? (
@@ -231,57 +219,56 @@ export default function Home() {
                   No {selectedSubject!.title} chapters in this class yet — coming soon.
                 </div>
               ) : (
-                <div className="dash-chaps">
-                  {chapters.map((ch, i) => {
-                    const topics = topicsInChapter(ch.id)
-                    const live = topics.length > 0
-                    const prog = getChapterProgress(topics.map((t) => t.id))
-                    const no = String(i + 1).padStart(2, '0')
-                    const status = !live
-                      ? 'Soon'
-                      : prog.percent === 100
-                        ? 'Complete'
-                        : prog.doneTopics > 0
-                          ? 'In progress'
-                          : 'Ready'
-                    const body = (
-                      <>
-                        <div className="dchap-top">
-                          <span className="dchap-no">{no}</span>
-                          <span className="dchap-ico"><Icon name={ch.icon} size={20} /></span>
-                          <span className="dchap-status">{status}</span>
-                        </div>
-                        <h3>{ch.title}</h3>
-                        <div className="dchap-sub">{ch.subtitle}</div>
-                        <div className="dchap-foot">
-                          <div className="dbar"><i style={{ width: `${prog.percent}%` }} /></div>
-                          <div className="dfl">
-                            {live ? (
-                              <>
+                <>
+                  {liveChapters.length > 0 && (
+                    <div className="dash-live">
+                      {liveChapters.map(({ ch, no, topics }) => {
+                        const prog = getChapterProgress(topics.map((t) => t.id))
+                        const status =
+                          prog.percent === 100
+                            ? 'Complete'
+                            : prog.doneTopics > 0
+                              ? 'In progress'
+                              : 'Ready'
+                        return (
+                          <Link key={ch.id} to={`/chapter/${ch.id}`} className="dchap live">
+                            <div className="dchap-top">
+                              <span className="dchap-no">{no}</span>
+                              <span className="dchap-ico"><Icon name={ch.icon} size={20} /></span>
+                              <span className="dchap-status">{status}</span>
+                            </div>
+                            <h3>{ch.title}</h3>
+                            <div className="dchap-sub">{ch.subtitle}</div>
+                            <div className="dchap-foot">
+                              <div className="dbar"><i style={{ width: `${prog.percent}%` }} /></div>
+                              <div className="dfl">
                                 <span className="on">{topics.length} topics</span>
                                 <span>{prog.doneTopics}/{prog.totalTopics} done</span>
-                              </>
-                            ) : (
-                              <>
-                                <span>Planned</span>
-                                <span>—</span>
-                              </>
-                            )}
+                              </div>
+                            </div>
+                          </Link>
+                        )
+                      })}
+                    </div>
+                  )}
+
+                  {soonChapters.length > 0 && (
+                    <div className="dash-soon-wrap">
+                      <div className="dash-soon-head">Coming soon</div>
+                      <div className="dash-soon">
+                        {soonChapters.map(({ ch }) => (
+                          <div key={ch.id} className="dchap-mini">
+                            <span className="dchap-mini-ico"><Icon name={ch.icon} size={16} /></span>
+                            <div className="dchap-mini-body">
+                              <h4>{ch.title}</h4>
+                              <div className="dchap-mini-sub">{ch.subtitle}</div>
+                            </div>
                           </div>
-                        </div>
-                      </>
-                    )
-                    return live ? (
-                      <Link key={ch.id} to={`/chapter/${ch.id}`} className="dchap live">
-                        {body}
-                      </Link>
-                    ) : (
-                      <div key={ch.id} className="dchap soon">
-                        {body}
+                        ))}
                       </div>
-                    )
-                  })}
-                </div>
+                    </div>
+                  )}
+                </>
               )}
             </>
           )}

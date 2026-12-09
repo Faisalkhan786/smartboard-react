@@ -121,8 +121,15 @@
 /* body */
 .home-body { width: 100%; max-width: 860px; display: flex; flex-direction: column; align-items: center; }
 .home-pagehead { text-align: center; margin-bottom: 22px; }
-.home-crumb { font-size: 12.5px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.02em; }
-.home-crumb b { color: var(--accent-cyan); font-weight: 700; }
+/* ---- Dashboard head: centered breadcrumb + big title (kept the Home crumb) ---- */
+.dash-head { width: 100%; text-align: center; margin-bottom: 26px; }
+.dash-crumb { display: flex; justify-content: center; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.crumb-home { color: var(--accent-cyan); text-decoration: none; font-weight: 700; }
+.crumb-home:hover { text-decoration: underline; }
+.crumb-sep { color: #475569; }
+.crumb-cur { color: var(--text-muted); }
+.dash-title { margin-top: 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 900; letter-spacing: -1px; color: var(--text-white); line-height: 1.05; }
+.dash-lead { margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--text-muted); }
 
 /* ===================== EMPTY / WELCOME STATE ===================== */
 /* Picker adhoora ho to welcome card ko poori jagah me vertically center karo */
@@ -220,6 +227,34 @@
 .dbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-cyan), #818cf8); border-radius: 999px; }
 .dfl { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #5b6b85; }
 .dfl .on { color: var(--accent-cyan); }
+
+/* ---- Live chapters (prominent) — left-aligned, comfortable width ---- */
+.dash-live { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 360px)); gap: 14px; }
+
+/* ---- Coming soon (quiet, doesn't dominate the page) ---- */
+.dash-soon-wrap { margin-top: 34px; }
+.dash-soon-head {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: #5b6b85; margin-bottom: 14px;
+}
+.dash-soon-head::after { content: ''; flex: 1; height: 1px; background: var(--border-subtle); }
+.dash-soon { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.dchap-mini {
+  display: flex; align-items: center; gap: 11px; padding: 11px 13px;
+  border-radius: var(--radius-card); border: 1px solid var(--border-subtle);
+  background: rgba(148, 163, 184, 0.03); opacity: 0.72;
+}
+.dchap-mini-ico {
+  flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  color: #64748b; background: rgba(148, 163, 184, 0.06); border: 1px solid var(--border-subtle);
+}
+.dchap-mini-body { min-width: 0; }
+.dchap-mini h4 { font-size: 13.5px; font-weight: 700; color: #cbd5e1; margin: 0; }
+.dchap-mini-sub {
+  font-size: 11px; color: #5b6b85; line-height: 1.35; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 
 @media (max-width: 820px) {
   .dash-chaps { grid-template-columns: 1fr 1fr; }

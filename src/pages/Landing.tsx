@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { CSSProperties } from 'react'
 import Icon from '../components/icons/Icon'
+import BoardPreview from '../components/BoardPreview'
 import './landing.css'
 
 /** Student destination (reserved) — currently falls through to the studio. */
@@ -42,12 +43,12 @@ export default function Landing() {
       {/* ===== NAV ===== */}
       <nav>
         <div className="l-wrap l-nav-in">
-          <div className="l-brand">
+          <Link to="/" className="l-brand" aria-label="Smartboard Studio — Home">
             <span className="l-brand-mark">
               <Icon name="bolt" size={19} />
             </span>
             Smartboard Studio
-          </div>
+          </Link>
           <div className="l-nav-spacer" />
           <a className="l-nav-link l-hide" href="#subjects">Subjects</a>
           <a className="l-nav-link l-hide" href="#watch">Watch</a>
@@ -88,16 +89,7 @@ export default function Landing() {
               <span className="l-board-ttl">physics · work-&amp;-energy · kinetic-energy.deck</span>
             </div>
             <div className="l-board-face">
-              <svg viewBox="0 0 450 300" preserveAspectRatio="xMidYMid meet">
-                <path className="l-ink l-axis" d="M46 250 H410" />
-                <path className="l-ink l-axis" d="M46 250 V40" />
-                <path className="l-ink l-traj" d="M46 250 Q210 36 404 250" />
-                <path className="l-ink l-vec" d="M46 250 L96 206" />
-                <path className="l-ink l-vec" d="M96 206 L84 210 M96 206 L90 220" />
-                <path className="l-ink l-axis" d="M404 250 v10 M225 250 v6" />
-                <circle className="l-ball" r="7" />
-              </svg>
-              <div className="l-formula">KE = <b>½ m v²</b></div>
+              <BoardPreview />
               <div className="l-tag-float">LIVE PREVIEW</div>
             </div>
           </div>
