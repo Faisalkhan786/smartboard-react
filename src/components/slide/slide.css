@@ -237,7 +237,17 @@
 /* ===== Diagram card ===== */
 /* Authored diagram card = SAME bare 16:9 box as an uploaded image → no jump.
    The SVG fills the box (absolute); the caption overlays a clean bottom strip. */
-.diagram-card { position: relative; flex: 0 0 auto; aspect-ratio: var(--diagram-ratio); padding: 0; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); }
+.diagram-card { position: relative; flex: 0 0 auto; aspect-ratio: var(--diagram-ratio); padding: 0; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); display: flex; flex-direction: column; }
+/* The diagram box is a column: the SVG fills the top and auto-centres
+   (preserveAspectRatio), the caption takes its OWN row below. This guarantees
+   every diagram — in any topic — stays centred and never overlaps its caption,
+   instead of each SVG being hand-positioned. */
+.diagram-card > .labeled-pulley,
+.diagram-card > .compare-svg {
+  position: static; inset: auto;
+  flex: 1 1 0%; min-height: 0; min-width: 0;
+  box-sizing: border-box; padding: 12px 12px 4px;
+}
 /* image-slot: EVERY image box is a consistent 16:9 frame. The media fills it
    absolutely — Fill (cover) crops + X/Y pans, Fit (contain) letterboxes the whole
    image inside the same 16:9 frame. Same ratio on every slide. */
@@ -293,8 +303,8 @@
 .user-top.empty { padding: 0; }
 .user-slot-hint { margin: auto; max-width: 70%; text-align: center; color: var(--text-muted); font-size: 14px; font-weight: 700; line-height: 1.5; padding: 20px; }
 .diagram-caption { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 13px; font-weight: 900; }
-/* caption overlays the clean bottom strip of the 16:9 card (like a baked-in caption) */
-.diagram-card > .diagram-caption { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; padding: 0 8px; }
+/* caption sits in its own row below the diagram (never overlaps it) */
+.diagram-card > .diagram-caption { position: static; flex: 0 0 auto; margin: 0; padding: 2px 10px 10px; }
 .caption-dot { color: #64748b; }
 
 /* ===== Definitions ===== */
