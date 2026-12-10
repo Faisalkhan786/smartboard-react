@@ -210,9 +210,9 @@ export default function Home() {
                   <span className="crumb-sep crumb-dot">·</span>
                   <Link to="/" className="crumb-home">Home</Link>
                   <span className="crumb-sep">/</span>
-                  <span className="crumb-cur">{selectedSubject!.title}</span>
-                  <span className="crumb-sep">/</span>
                   <span className="crumb-cur">{selectedClass!.title}</span>
+                  <span className="crumb-sep">/</span>
+                  <span className="crumb-cur">{selectedSubject!.title}</span>
                 </nav>
                 <h1 className="dash-title">Pick a chapter</h1>
                 <p className="dash-lead">Choose a chapter to see its topics and decks.</p>

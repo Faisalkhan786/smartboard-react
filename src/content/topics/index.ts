@@ -24,6 +24,8 @@ const LOADERS: Record<string, () => Promise<Topic>> = {
   'potential-difference': () => import('./potentialDifference').then((m) => m.potentialDifference),
   'ohms-law': () => import('./ohmsLaw').then((m) => m.ohmsLaw),
   'resistance': () => import('./resistance').then((m) => m.resistance),
+  'series-resistors': () => import('./seriesResistors').then((m) => m.seriesResistors),
+  'parallel-resistors': () => import('./parallelResistors').then((m) => m.parallelResistors),
 }
 
 /** Fetch a topic's full content on demand (returns null if the id is unknown). */

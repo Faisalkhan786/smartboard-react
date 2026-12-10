@@ -40,4 +40,6 @@ export const TOPICS_META: TopicMeta[] = [
   { id: 'potential-difference', chapterId: 'electricity', title: 'Potential Difference', tagline: 'What makes charge flow', formula: 'V = W/Q', kicker: 'Class 10 Physics · Electricity', icon: 'force', accent: '#a78bfa', slideCount: 6 },
   { id: 'ohms-law', chapterId: 'electricity', title: "Ohm's Law", tagline: 'Voltage, current & resistance', formula: 'V = IR', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#38bdf8', slideCount: 5 },
   { id: 'resistance', chapterId: 'electricity', title: 'Resistance & Resistivity', tagline: 'What resistance depends on', formula: 'R = ρl/A', kicker: 'Class 10 Physics · Electricity', icon: 'force', accent: '#fb7185', slideCount: 6 },
+  { id: 'series-resistors', chapterId: 'electricity', title: 'Resistors in Series', tagline: 'End to end · same current', formula: 'Rₛ = R₁+R₂+R₃', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#38bdf8', slideCount: 5 },
+  { id: 'parallel-resistors', chapterId: 'electricity', title: 'Resistors in Parallel', tagline: 'Same voltage · current splits', formula: '1/Rₚ = Σ 1/R', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#2dd4bf', slideCount: 6 },
 ]

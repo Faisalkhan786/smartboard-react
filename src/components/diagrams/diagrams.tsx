@@ -862,3 +862,91 @@ export const ResistanceFactors = () => (
     <text x="150" y="140" textAnchor="middle" fill="#94a3b8" fontSize="11" fontWeight="900">R ∝ length ÷ area</text>
   </svg>
 )
+
+/* What resistance IS: electrons drifting through a conductor keep colliding with
+   its atoms — that opposition to the flow of charge is resistance. */
+export const ResistanceConcept = () => (
+  <svg className="labeled-pulley" style={{ height: 140 }} viewBox="0 0 300 140" role="img" aria-label="Electrons drifting through a conductor are slowed by collisions with its atoms — this opposition is resistance">
+    {/* conductor channel */}
+    <rect x="28" y="46" width="244" height="52" rx="7" fill="rgba(56,189,248,0.06)" stroke="#64748b" strokeWidth="3" />
+    {/* atoms (fixed lattice) */}
+    <circle cx="80" cy="62" r="9" fill="#475569" />
+    <circle cx="128" cy="83" r="9" fill="#475569" />
+    <circle cx="178" cy="60" r="9" fill="#475569" />
+    <circle cx="222" cy="83" r="9" fill="#475569" />
+    {/* electron weaving path — slowed by collisions */}
+    <path d="M34 72 Q60 52 88 74 T142 72 Q170 52 198 74 T258 72" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 5" />
+    <circle cx="34" cy="72" r="5" fill="#38bdf8" />
+    <path d="M250 66 L260 72 L250 78" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    {/* labels */}
+    <text x="150" y="30" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">electrons drift →</text>
+    <text x="150" y="124" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontWeight="900">atoms slow them = resistance</text>
+  </svg>
+)
+
+/* Three resistors R1, R2, R3 joined end to end (series) with a cell — one path,
+   so the same current flows through every resistor. */
+export const SeriesCircuit = () => (
+  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="Three resistors in series with a cell: one path, same current through each">
+    {/* top wires between the resistors */}
+    <line x1="30" y1="45" x2="54" y2="45" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="96" y1="45" x2="129" y2="45" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="171" y1="45" x2="204" y2="45" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="246" y1="45" x2="270" y2="45" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    {/* resistors (zigzag) */}
+    <path d="M54 45 l5 -9 l8 18 l8 -18 l8 18 l8 -18 l5 9" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M129 45 l5 -9 l8 18 l8 -18 l8 18 l8 -18 l5 9" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M204 45 l5 -9 l8 18 l8 -18 l8 18 l8 -18 l5 9" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="75" y="28" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">R₁</text>
+    <text x="150" y="28" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">R₂</text>
+    <text x="225" y="28" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">R₃</text>
+    {/* side + bottom wires */}
+    <line x1="30" y1="45" x2="30" y2="115" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="270" y1="45" x2="270" y2="115" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="30" y1="115" x2="140" y2="115" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="160" y1="115" x2="270" y2="115" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    {/* cell */}
+    <line x1="144" y1="104" x2="144" y2="126" stroke="#e2e8f0" strokeWidth="3" />
+    <line x1="156" y1="110" x2="156" y2="120" stroke="#e2e8f0" strokeWidth="8" />
+    {/* current (same everywhere) */}
+    <path d="M24 86 L30 74 L36 86" fill="none" stroke="#facc15" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="16" y="70" textAnchor="middle" fill="#facc15" fontSize="12" fontWeight="900">I</text>
+    <text x="150" y="141" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="900">same current I everywhere</text>
+  </svg>
+)
+
+/* Three resistors R1, R2, R3 across the same two points (parallel) with a cell —
+   each gets the full voltage, the current divides between the branches. */
+export const ParallelCircuit = () => (
+  <svg className="labeled-pulley" style={{ height: 160 }} viewBox="0 0 300 160" role="img" aria-label="Three resistors in parallel between two points with a cell: same voltage, current splits">
+    {/* left & right bus bars */}
+    <line x1="80" y1="40" x2="80" y2="96" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="220" y1="40" x2="220" y2="96" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    {/* branch 1 */}
+    <line x1="80" y1="40" x2="128" y2="40" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+    <line x1="170" y1="40" x2="220" y2="40" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+    <path d="M128 40 l5 -8 l8 16 l8 -16 l8 16 l8 -16 l5 8" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="26" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="900">R₁</text>
+    {/* branch 2 */}
+    <line x1="80" y1="68" x2="128" y2="68" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+    <line x1="170" y1="68" x2="220" y2="68" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+    <path d="M128 68 l5 -8 l8 16 l8 -16 l8 16 l8 -16 l5 8" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="113" y="64" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="900">R₂</text>
+    {/* branch 3 */}
+    <line x1="80" y1="96" x2="128" y2="96" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+    <line x1="170" y1="96" x2="220" y2="96" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+    <path d="M128 96 l5 -8 l8 16 l8 -16 l8 16 l8 -16 l5 8" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="118" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="900">R₃</text>
+    {/* outer loop to the cell */}
+    <line x1="80" y1="96" x2="80" y2="134" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="80" y1="134" x2="140" y2="134" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="160" y1="134" x2="220" y2="134" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="220" y1="96" x2="220" y2="134" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    {/* cell */}
+    <line x1="144" y1="123" x2="144" y2="145" stroke="#e2e8f0" strokeWidth="3" />
+    <line x1="156" y1="129" x2="156" y2="139" stroke="#e2e8f0" strokeWidth="8" />
+    {/* current */}
+    <path d="M74 118 L80 106 L86 118" fill="none" stroke="#facc15" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="66" y="104" textAnchor="middle" fill="#facc15" fontSize="12" fontWeight="900">I</text>
+  </svg>
+)

@@ -17,7 +17,7 @@ import {
   Kw,
 } from '../../components/slide/primitives'
 import { DiagramSlide, SplitSlide } from '../../components/slide/templates'
-import { ResistanceFactors } from '../../components/diagrams/diagrams'
+import { ResistanceFactors, ResistanceConcept } from '../../components/diagrams/diagrams'
 
 export const resistance: Topic = {
   id: 'resistance',
@@ -29,35 +29,30 @@ export const resistance: Topic = {
   accent: '#fb7185',
   slides: [
     {
-      navTitle: 'Easy or Hard Path?',
+      navTitle: 'What is Resistance?',
+      imageSlot: 'diagram',
       render: () => (
-        <SplitSlide
+        <DiagramSlide
           kicker="Class 10 Physics · Electricity"
-          title="EASY OR HARD PATH?"
+          title="WHAT IS RESISTANCE?"
           part="PART 01"
-          main={
-            <FormulaCard note="Lower resistance = easier flow">
-              low R → good conductor
-            </FormulaCard>
-          }
-          aside={
-            <>
-              <Hero eyebrow="WHY CURRENTS DIFFER" compact>
-                Some materials give charge an <Kw c="cyan">easy path</Kw>; others{' '}
-                <Kw c="coral">resist</Kw> it. That's why the same source gives different currents.
-              </Hero>
-              <DefinitionStack>
-                <DefinitionCard index="1" variant="effort" title={<Kw c="cyan">CONDUCTOR vs RESISTOR</Kw>}>
-                  Low resistance = <b>good conductor</b>; appreciable resistance = <b>resistor</b>.
-                </DefinitionCard>
-                <DefinitionCard index="2" variant="load" title={<Kw c="coral">INSULATOR</Kw>}>
-                  Very high resistance = <b>insulator</b> (barely any current).
-                </DefinitionCard>
-              </DefinitionStack>
-            </>
-          }
-          footnote="Electrons are slowed by the atoms of the conductor — that opposition is its resistance"
-        />
+          diagram={<ResistanceConcept />}
+          caption={<><Kw c="cyan">electrons drift</Kw><Dot /><Kw c="coral">atoms slow them</Kw></>}
+          footnote="Low resistance = good conductor · very high resistance = insulator (rubber, glass)"
+        >
+          <Hero eyebrow="OPPOSITION TO FLOW" compact>
+            As electrons move through a conductor they keep <Kw c="coral">colliding with its atoms</Kw>.
+            This opposition to the flow of charge is called <Kw c="yellow">resistance</Kw>.
+          </Hero>
+          <DefinitionStack>
+            <DefinitionCard index="1" variant="effort" title={<Kw c="cyan">WHY CURRENTS DIFFER</Kw>}>
+              Some materials give an <b>easy path</b> (good conductor); others <b>resist</b> more (resistor).
+            </DefinitionCard>
+            <DefinitionCard index="2" variant="load" title={<Kw c="coral">INSULATOR</Kw>}>
+              Very high resistance → almost <b>no current</b> flows.
+            </DefinitionCard>
+          </DefinitionStack>
+        </DiagramSlide>
       ),
     },
     {

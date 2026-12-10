@@ -59,9 +59,9 @@ export default function Chapter() {
             <span className="crumb-sep crumb-dot">·</span>
             <Link to="/" className="crumb-home">Home</Link>
             <span className="crumb-sep">/</span>
-            <Link to="/studio" className="crumb-link" onClick={setStudioCtx}>{subject?.title ?? 'Physics'}</Link>
-            <span className="crumb-sep">/</span>
             <Link to="/studio" className="crumb-link" onClick={setStudioCtx}>{cls?.title ?? ''}</Link>
+            <span className="crumb-sep">/</span>
+            <Link to="/studio" className="crumb-link" onClick={setStudioCtx}>{subject?.title ?? 'Physics'}</Link>
             <span className="crumb-sep">/</span>
             <span className="crumb-cur">{chapter?.title ?? 'Chapter'}</span>
           </nav>
