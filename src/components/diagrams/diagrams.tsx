@@ -770,3 +770,95 @@ export const ElectricCircuit = () => (
     <path d="M244 106 L250 118 L256 106" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
+
+/* Water analogy: water flows from a HIGH level to a LOW level through a pipe,
+   just as charge is driven by a potential difference. */
+export const WaterAnalogy = () => (
+  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 145" role="img" aria-label="Water flows from a high tank to a low tank through a pipe — like charge driven by a potential difference">
+    {/* left tank — high water level */}
+    <rect x="42" y="24" width="54" height="96" rx="3" fill="none" stroke="#64748b" strokeWidth="3" />
+    <rect x="45" y="42" width="48" height="75" fill="#38bdf8" opacity="0.4" />
+    <text x="69" y="16" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">HIGH</text>
+    {/* right tank — low water level */}
+    <rect x="204" y="70" width="54" height="50" rx="3" fill="none" stroke="#64748b" strokeWidth="3" />
+    <rect x="207" y="98" width="48" height="19" fill="#38bdf8" opacity="0.4" />
+    <text x="231" y="62" textAnchor="middle" fill="#64748b" fontSize="11" fontWeight="900">LOW</text>
+    {/* connecting pipe */}
+    <rect x="93" y="108" width="111" height="13" fill="#1e293b" stroke="#64748b" strokeWidth="2.5" />
+    {/* flow arrow */}
+    <path d="M135 114.5 L166 114.5 M158 108 L168 114.5 L158 121" fill="none" stroke="#facc15" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="100" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">FLOW</text>
+  </svg>
+)
+
+/* A voltmeter (V) connected in PARALLEL across the bulb, to measure the
+   potential difference. (An ammeter, by contrast, goes in series.) */
+export const CircuitVoltmeter = () => (
+  <svg className="labeled-pulley" style={{ height: 160 }} viewBox="0 0 300 158" role="img" aria-label="A voltmeter connected in parallel across a bulb to measure the potential difference">
+    {/* main loop */}
+    <line x1="50" y1="42" x2="120" y2="42" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="180" y1="42" x2="250" y2="42" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="50" y1="42" x2="50" y2="132" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="250" y1="42" x2="250" y2="132" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="250" y1="132" x2="168" y2="132" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="132" y1="132" x2="50" y2="132" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+
+    {/* bulb (top centre) */}
+    <circle cx="150" cy="42" r="16" fill="#0f172a" stroke="#facc15" strokeWidth="4" />
+    <path d="M142 42 L147 34 L153 50 L158 42" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="20" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">BULB</text>
+
+    {/* cell (bottom centre) */}
+    <line x1="144" y1="120" x2="144" y2="144" stroke="#e2e8f0" strokeWidth="3" />
+    <line x1="156" y1="126" x2="156" y2="138" stroke="#e2e8f0" strokeWidth="8" />
+
+    {/* voltmeter branch — tapped in parallel across the bulb */}
+    <line x1="120" y1="42" x2="120" y2="100" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+    <line x1="180" y1="42" x2="180" y2="100" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+    <line x1="120" y1="100" x2="136" y2="100" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+    <line x1="164" y1="100" x2="180" y2="100" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="150" cy="100" r="14" fill="#0f172a" stroke="#a78bfa" strokeWidth="4" />
+    <text x="150" y="105" textAnchor="middle" fill="#a78bfa" fontSize="14" fontWeight="900">V</text>
+    <text x="210" y="104" textAnchor="middle" fill="#a78bfa" fontSize="10" fontWeight="900">parallel</text>
+  </svg>
+)
+
+/* V–I graph (NCERT Fig 11.3): potential difference vs current is a straight
+   line through the origin — its slope equals the resistance. */
+export const VIGraph = () => (
+  <svg className="labeled-pulley" style={{ height: 160 }} viewBox="0 0 300 165" role="img" aria-label="A V-I graph: a straight line through the origin whose slope is the resistance">
+    {/* axes */}
+    <line x1="52" y1="22" x2="52" y2="140" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+    <line x1="52" y1="140" x2="272" y2="140" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+    <path d="M47 30 L52 20 L57 30" fill="none" stroke="#64748b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M264 135 L274 140 L264 145" fill="none" stroke="#64748b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    {/* straight line through origin */}
+    <line x1="52" y1="140" x2="248" y2="34" stroke="#38bdf8" strokeWidth="4" strokeLinecap="round" />
+    {/* data points */}
+    <circle cx="101" cy="114" r="4" fill="#facc15" />
+    <circle cx="150" cy="87" r="4" fill="#facc15" />
+    <circle cx="199" cy="61" r="4" fill="#facc15" />
+    {/* axis + slope labels */}
+    <text x="40" y="18" textAnchor="middle" fill="#38bdf8" fontSize="13" fontWeight="900">V</text>
+    <text x="280" y="156" textAnchor="middle" fill="#38bdf8" fontSize="13" fontWeight="900">I</text>
+    <text x="43" y="154" textAnchor="middle" fill="#94a3b8" fontSize="11" fontWeight="900">O</text>
+    <text x="214" y="40" textAnchor="start" fill="#facc15" fontSize="10.5" fontWeight="900">slope = R</text>
+  </svg>
+)
+
+/* Resistance factors: a long thin wire has more resistance, a short thick
+   wire has less — R ∝ length ÷ area. */
+export const ResistanceFactors = () => (
+  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="A long thin wire has more resistance; a short thick wire has less resistance">
+    {/* long thin wire → more resistance */}
+    <rect x="40" y="44" width="200" height="8" rx="4" fill="#fb7185" opacity="0.85" />
+    <text x="140" y="33" textAnchor="middle" fill="#fb7185" fontSize="11" fontWeight="900">LONG · THIN</text>
+    <text x="250" y="52" textAnchor="start" fill="#fb7185" fontSize="11" fontWeight="900">more R</text>
+    {/* short thick wire → less resistance */}
+    <rect x="40" y="94" width="108" height="20" rx="6" fill="#34d399" opacity="0.9" />
+    <text x="94" y="83" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="900">SHORT · THICK</text>
+    <text x="164" y="109" textAnchor="start" fill="#34d399" fontSize="11" fontWeight="900">less R</text>
+    {/* relation */}
+    <text x="150" y="140" textAnchor="middle" fill="#94a3b8" fontSize="11" fontWeight="900">R ∝ length ÷ area</text>
+  </svg>
+)

@@ -204,6 +204,10 @@ export default function Home() {
             <>
               <div className="dash-head">
                 <nav className="dash-crumb" aria-label="Breadcrumb">
+                  <Link to="/" className="crumb-back" aria-label="Back to home">
+                    <span className="crumb-chev" aria-hidden="true">‹</span> Back
+                  </Link>
+                  <span className="crumb-sep crumb-dot">·</span>
                   <Link to="/" className="crumb-home">Home</Link>
                   <span className="crumb-sep">/</span>
                   <span className="crumb-cur">{selectedSubject!.title}</span>

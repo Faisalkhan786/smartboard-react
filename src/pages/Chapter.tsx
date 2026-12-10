@@ -37,9 +37,6 @@ export default function Chapter() {
   return (
     <div className="ch-page" style={accentStyle}>
       <AppBar>
-        <Link to="/studio" className="appbar-back" aria-label="Back to all chapters" title="All chapters">
-          <Icon name="back" size={18} />
-        </Link>
         <nav className="appbar-crumb" aria-label="Breadcrumb">
           <Link to="/" className="appbar-logo">
             <span className="mk"><Icon name="bolt" size={16} /></span>
@@ -56,6 +53,10 @@ export default function Chapter() {
         {/* centered hero — matches studio "Pick a chapter" */}
         <header className="ch-hero">
           <nav className="ch-hero-crumb" aria-label="Breadcrumb">
+            <Link to="/studio" className="crumb-back" onClick={setStudioCtx} aria-label="Back to all chapters">
+              <span className="crumb-chev" aria-hidden="true">‹</span> Back
+            </Link>
+            <span className="crumb-sep crumb-dot">·</span>
             <Link to="/" className="crumb-home">Home</Link>
             <span className="crumb-sep">/</span>
             <Link to="/studio" className="crumb-link" onClick={setStudioCtx}>{subject?.title ?? 'Physics'}</Link>

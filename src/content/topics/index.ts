@@ -21,6 +21,9 @@ const LOADERS: Record<string, () => Promise<Topic>> = {
   'movable-pulley': () => import('./movablePulley').then((m) => m.movablePulley),
   'height-and-distance': () => import('./heightAndDistance').then((m) => m.heightAndDistance),
   'electric-current': () => import('./electricCurrent').then((m) => m.electricCurrent),
+  'potential-difference': () => import('./potentialDifference').then((m) => m.potentialDifference),
+  'ohms-law': () => import('./ohmsLaw').then((m) => m.ohmsLaw),
+  'resistance': () => import('./resistance').then((m) => m.resistance),
 }
 
 /** Fetch a topic's full content on demand (returns null if the id is unknown). */

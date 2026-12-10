@@ -29,6 +29,14 @@
 .ch-hero-crumb .crumb-home { color: var(--accent-cyan); text-decoration: none; font-weight: 700; }
 .ch-hero-crumb .crumb-home:hover { text-decoration: underline; }
 .ch-hero-crumb .crumb-sep { color: #475569; }
+.ch-hero-crumb .crumb-dot { font-weight: 700; }
+.ch-hero-crumb .crumb-back {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--accent-cyan); text-decoration: none; font-weight: 700;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.ch-hero-crumb .crumb-back:hover { color: #fff; transform: translateX(-2px); }
+.ch-hero-crumb .crumb-chev { font-size: 1.25em; line-height: 1; }
 .ch-hero-crumb .crumb-cur { color: var(--text-muted); }
 .ch-hero-crumb .crumb-link { color: var(--text-muted); text-decoration: none; }
 .ch-hero-crumb .crumb-link:hover { color: #fff; text-decoration: underline; }
