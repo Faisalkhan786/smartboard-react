@@ -81,6 +81,55 @@
 }
 .slide.landscape .practice-title { font-size: 46px; }
 
+/* ===== Divider / section cards (OneShot structural slides) ===== */
+.divider-slide {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 10px 6%;
+}
+.divider-kicker {
+  font-family: var(--font-mono);
+  font-size: 13px; font-weight: 800; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent-cyan);
+}
+.divider-number {
+  font-family: var(--font-mono);
+  font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -2px;
+  color: color-mix(in srgb, var(--accent-cyan) 80%, #ffffff);
+}
+.divider-title {
+  font-size: 56px; font-weight: 900; letter-spacing: -1.5px;
+  color: #fff; line-height: 1.05; text-wrap: balance;
+}
+.divider-sub {
+  font-size: 18px; font-weight: 600; color: #cbd5e1;
+  max-width: 80%; line-height: 1.45;
+}
+.divider-formula {
+  font-family: var(--font-mono);
+  font-size: 22px; font-weight: 800; color: var(--accent-yellow);
+  background: color-mix(in srgb, var(--accent-yellow) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-yellow) 36%, transparent);
+  padding: 8px 20px; border-radius: 12px;
+}
+.divider-items {
+  list-style: none; margin: 6px 0 0; padding: 0;
+  display: flex; flex-direction: column; gap: 10px; max-width: 84%;
+}
+.divider-items li { font-size: 16px; font-weight: 650; color: #e2e8f0; line-height: 1.4; }
+.divider-intro .divider-title { font-size: 60px; }
+
+/* landscape (16:9) sizing */
+.slide.landscape .divider-title { font-size: 46px; }
+.slide.landscape .divider-intro .divider-title { font-size: 50px; }
+.slide.landscape .divider-number { font-size: 54px; }
+.slide.landscape .divider-sub { font-size: 17px; }
+
 /* ===== Write pad (blank space to derive/annotate live) ===== */
 .write-pad {
   position: relative;

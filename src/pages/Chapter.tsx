@@ -119,6 +119,20 @@ export default function Chapter() {
           </div>
         )}
 
+        {/* OneShot — whole chapter in one recording-ready deck */}
+        {topics.length > 0 && (
+          <Link to={`/oneshot/${chapterId}`} className="ch-oneshot" aria-label={`${chapter?.title ?? 'Chapter'} — One Shot`}>
+            <div className="ch-oneshot-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            </div>
+            <div className="ch-oneshot-body">
+              <div className="ch-oneshot-title">{chapter?.title ?? 'Chapter'} — One Shot</div>
+              <div className="ch-oneshot-tag">Whole chapter in one deck · recording-ready</div>
+            </div>
+            <span className="ch-oneshot-meta">One Shot</span>
+          </Link>
+        )}
+
         {/* practice */}
         {quizzes.length > 0 && (
           <div className="ch-practice">

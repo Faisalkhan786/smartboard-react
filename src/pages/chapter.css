@@ -162,6 +162,34 @@
 
 .ch-empty { padding: 20px 2px; color: var(--text-muted); font-weight: 600; }
 
+/* ---- OneShot card (whole chapter in one deck) — distinct from topic cards ---- */
+.ch-oneshot {
+  display: flex; align-items: center; gap: 15px;
+  margin-top: 24px;
+  background: linear-gradient(120deg, rgba(168, 85, 247, 0.15), rgba(56, 189, 248, 0.1), var(--card-glass));
+  border: 1px solid color-mix(in srgb, #a78bfa 36%, transparent);
+  border-radius: 16px; padding: 17px 18px;
+  text-decoration: none; color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ch-oneshot:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -18px rgba(168, 85, 247, 0.5); }
+.ch-oneshot:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; }
+.ch-oneshot-ico {
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 13px;
+  display: grid; place-items: center; color: #0b1120;
+  background: linear-gradient(135deg, #a78bfa, #38bdf8);
+}
+.ch-oneshot-body { flex: 1; min-width: 0; }
+.ch-oneshot-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+.ch-oneshot-tag { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+.ch-oneshot-meta {
+  flex: 0 0 auto;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  color: #c4b5fd; background: color-mix(in srgb, #a78bfa 16%, transparent);
+  border: 1px solid color-mix(in srgb, #a78bfa 32%, transparent);
+  padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+}
+
 .ch-card:focus-visible,
 .ch-pcard:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
 

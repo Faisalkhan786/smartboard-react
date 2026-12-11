@@ -139,3 +139,43 @@ export function HeroSplitSlide({ kicker, title, part, hero, main, aside, footnot
     </>
   )
 }
+
+interface DividerSlideProps {
+  /** intro = chapter title card · section = per-topic break · recap = end/summary */
+  kind: 'intro' | 'section' | 'recap'
+  /** small mono label above (e.g. "CLASS 10 · ELECTRICITY" or "SECTION") */
+  kicker?: string
+  /** big number for a section break, e.g. "01" */
+  number?: string
+  title: string
+  subtitle?: ReactNode
+  /** formula chip (section cards) */
+  formula?: ReactNode
+  /** bullet list (intro = topics, recap = key formulas) */
+  items?: ReactNode[]
+}
+
+/**
+ * **DividerSlide** — the OneShot structural card: a full-slide centred title used
+ * to open the chapter (`intro`), break between topics (`section`) or close
+ * (`recap`). Works in both portrait and landscape; topic content keeps its own
+ * templates — this is only the connective tissue between them.
+ */
+export function DividerSlide({ kind, kicker, number, title, subtitle, formula, items }: DividerSlideProps) {
+  return (
+    <div className={`divider-slide divider-${kind}`}>
+      {kicker && <div className="divider-kicker">{kicker}</div>}
+      {number && <div className="divider-number">{number}</div>}
+      <h1 className="divider-title">{title}</h1>
+      {subtitle && <div className="divider-sub">{subtitle}</div>}
+      {formula && <div className="divider-formula">{formula}</div>}
+      {items && items.length > 0 && (
+        <ul className="divider-items">
+          {items.map((it, i) => (
+            <li key={i}>{it}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
