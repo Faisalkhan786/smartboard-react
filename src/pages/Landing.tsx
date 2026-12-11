@@ -173,7 +173,7 @@ export default function Landing() {
                 </>
               )
               return c.live ? (
-                <Link key={c.title} to={STUDIO} className="l-chap live">{inner}</Link>
+                <Link key={c.title} to={LEARN} className="l-chap live">{inner}</Link>
               ) : (
                 <div key={c.title} className="l-chap soon">{inner}</div>
               )

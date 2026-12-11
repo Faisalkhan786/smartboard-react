@@ -24,6 +24,7 @@ import {
 } from '../components/smartboard/imageStore'
 import { IMAGE_MANIFEST } from '../content/imageManifest'
 import { uploadImage, deleteImage } from '../lib/api'
+import { loadCloudImages, queueCloudPush } from '../components/smartboard/imageCloud'
 import {
   loadLayout,
   saveLayout,
@@ -75,9 +76,13 @@ function DeckView({ topic }: { topic: Topic }) {
 
   useEffect(() => {
     let active = true
-    loadImages().then((stored) => {
-      // Committed manifest = cross-device default; local IndexedDB overrides it.
-      if (active) setImages({ ...IMAGE_MANIFEST, ...stored })
+    // manifest (repo) < cloud (content.json, shared across devices) < local IndexedDB (freshest)
+    Promise.all([loadImages(), loadCloudImages()]).then(([stored, cloud]) => {
+      if (!active) return
+      const merged = { ...IMAGE_MANIFEST, ...cloud, ...stored }
+      setImages(merged)
+      // push any local-only S3 uploads up so other devices (students) get them too
+      queueCloudPush(merged)
     }).catch(() => {
       if (active) alert('Could not load saved images from browser storage.')
     }).finally(() => {
@@ -208,6 +213,7 @@ function DeckView({ topic }: { topic: Topic }) {
   const writeImages = (next: Record<string, SlideImage>) => {
     setImages(next)
     void saveImages(next).catch(() => alert('Could not save the image. Browser storage may be full.'))
+    queueCloudPush(next)
   }
 
   const onImageFile = async (file: File) => {
@@ -260,6 +266,7 @@ function DeckView({ topic }: { topic: Topic }) {
       setImages((prev) => {
         const updated = { ...prev, [imgK]: next }
         void saveImages(updated).catch(() => alert('Could not save the image. Browser storage may be full.'))
+        queueCloudPush(updated)
         return updated
       })
     },

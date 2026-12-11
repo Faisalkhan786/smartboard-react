@@ -88,7 +88,8 @@ function NavDropdown({
   )
 }
 
-export default function Home() {
+export default function Home({ student = false }: { student?: boolean }) {
+  const chapterBase = student ? '/learn/chapter' : '/chapter'
   const [activeClass, setActiveClass] = useState<string | null>(
     () => localStorage.getItem(CLASS_KEY),
   )
@@ -137,7 +138,7 @@ export default function Home() {
       <AppBar>
         <Link to="/" className="appbar-logo" data-tip="Home" aria-label="Smartboard Studio — Home">
           <span className="mk"><Icon name="bolt" size={16} /></span>
-          <span className="appbar-logo-name">Smartboard Studio</span>
+          <span className="appbar-logo-name">{student ? 'Smartboard' : 'Smartboard Studio'}</span>
         </Link>
         <div className="appbar-divider" />
 
@@ -215,7 +216,7 @@ export default function Home() {
                   <span className="crumb-cur">{selectedSubject!.title}</span>
                 </nav>
                 <h1 className="dash-title">Pick a chapter</h1>
-                <p className="dash-lead">Choose a chapter to see its topics and decks.</p>
+                <p className="dash-lead">{student ? 'Choose a chapter to start learning.' : 'Choose a chapter to see its topics and decks.'}</p>
               </div>
 
               {chapters.length === 0 ? (
@@ -235,7 +236,7 @@ export default function Home() {
                               ? 'In progress'
                               : 'Ready'
                         return (
-                          <Link key={ch.id} to={`/chapter/${ch.id}`} className="dchap live">
+                          <Link key={ch.id} to={`${chapterBase}/${ch.id}`} className="dchap live">
                             <div className="dchap-top">
                               <span className="dchap-no">{no}</span>
                               <span className="dchap-ico"><Icon name={ch.icon} size={20} /></span>

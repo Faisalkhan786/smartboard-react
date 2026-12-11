@@ -15,6 +15,7 @@ import {
 } from '../components/smartboard/imageStore'
 import { IMAGE_MANIFEST } from '../content/imageManifest'
 import { uploadImage, deleteImage } from '../lib/api'
+import { loadCloudImages, queueCloudPush } from '../components/smartboard/imageCloud'
 import Icon from '../components/icons/Icon'
 import OneShotDock from '../components/oneshot/OneShotDock'
 import './oneshot.css'
@@ -59,8 +60,8 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
 
   useEffect(() => {
     let on = true
-    loadImages()
-      .then((s) => { if (on) setImages({ ...IMAGE_MANIFEST, ...s }) })
+    Promise.all([loadImages(), loadCloudImages()])
+      .then(([s, cloud]) => { if (on) setImages({ ...IMAGE_MANIFEST, ...cloud, ...s }) })
       .catch(() => {})
     return () => { on = false }
   }, [])
@@ -169,12 +170,14 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
   const writeImages = (next: Record<string, SlideImage>) => {
     setImages(next)
     void saveImages(next).catch(() => {})
+    queueCloudPush(next)
   }
 
   const onImageChange = (next: SlideImage) => {
     setImages((prev) => {
       const updated = { ...prev, [imgK]: next }
       void saveImages(updated).catch(() => {})
+      queueCloudPush(updated)
       return updated
     })
   }

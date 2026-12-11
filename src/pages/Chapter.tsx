@@ -10,8 +10,11 @@ import Icon from '../components/icons/Icon'
 import AppBar from '../components/AppBar'
 import './chapter.css'
 
-export default function Chapter() {
+export default function Chapter({ student = false }: { student?: boolean }) {
   const { chapterId } = useParams()
+  // student routes reuse this page but link into the view-only /learn tree
+  const home = student ? '/learn' : '/studio'
+  const deckBase = student ? '/learn/deck' : '/deck'
   const chapter = CHAPTERS.find((c) => c.id === chapterId)
   const topics = chapterId ? topicsInChapter(chapterId) : []
   const quizzes = chapterId ? quizzesInChapter(chapterId) : []
@@ -40,10 +43,10 @@ export default function Chapter() {
         <nav className="appbar-crumb" aria-label="Breadcrumb">
           <Link to="/" className="appbar-logo">
             <span className="mk"><Icon name="bolt" size={16} /></span>
-            <span className="appbar-logo-name">Smartboard Studio</span>
+            <span className="appbar-logo-name">{student ? 'Smartboard' : 'Smartboard Studio'}</span>
           </Link>
           <span className="appbar-sep appbar-mid">›</span>
-          <Link to="/studio" className="appbar-crumb-link appbar-mid">Chapters</Link>
+          <Link to={home} className="appbar-crumb-link appbar-mid">Chapters</Link>
           <span className="appbar-sep">›</span>
           <span className="appbar-cur">{chapter?.title ?? 'Chapter'}</span>
         </nav>
@@ -53,15 +56,15 @@ export default function Chapter() {
         {/* centered hero — matches studio "Pick a chapter" */}
         <header className="ch-hero">
           <nav className="ch-hero-crumb" aria-label="Breadcrumb">
-            <Link to="/studio" className="crumb-back" onClick={setStudioCtx} aria-label="Back to all chapters">
+            <Link to={home} className="crumb-back" onClick={setStudioCtx} aria-label="Back to all chapters">
               <span className="crumb-chev" aria-hidden="true">‹</span> Back
             </Link>
             <span className="crumb-sep crumb-dot">·</span>
             <Link to="/" className="crumb-home">Home</Link>
             <span className="crumb-sep">/</span>
-            <Link to="/studio" className="crumb-link" onClick={setStudioCtx}>{cls?.title ?? ''}</Link>
+            <Link to={home} className="crumb-link" onClick={setStudioCtx}>{cls?.title ?? ''}</Link>
             <span className="crumb-sep">/</span>
-            <Link to="/studio" className="crumb-link" onClick={setStudioCtx}>{subject?.title ?? 'Physics'}</Link>
+            <Link to={home} className="crumb-link" onClick={setStudioCtx}>{subject?.title ?? 'Physics'}</Link>
             <span className="crumb-sep">/</span>
             <span className="crumb-cur">{chapter?.title ?? 'Chapter'}</span>
           </nav>
@@ -111,7 +114,7 @@ export default function Chapter() {
                 </>
               )
               return ready ? (
-                <Link key={t.id} to={`/deck/${t.id}`} className="ch-card">{inner}</Link>
+                <Link key={t.id} to={`${deckBase}/${t.id}`} className="ch-card">{inner}</Link>
               ) : (
                 <div key={t.id} className="ch-card soon">{inner}</div>
               )
@@ -119,8 +122,8 @@ export default function Chapter() {
           </div>
         )}
 
-        {/* OneShot — whole chapter in one recording-ready deck */}
-        {topics.length > 0 && (
+        {/* OneShot — whole chapter in one recording-ready deck (teacher only) */}
+        {!student && topics.length > 0 && (
           <Link to={`/oneshot/${chapterId}`} className="ch-oneshot" aria-label={`${chapter?.title ?? 'Chapter'} — One Shot`}>
             <div className="ch-oneshot-ico">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
