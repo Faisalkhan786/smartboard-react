@@ -950,3 +950,131 @@ export const ParallelCircuit = () => (
     <text x="66" y="104" textAnchor="middle" fill="#facc15" fontSize="12" fontWeight="900">I</text>
   </svg>
 )
+
+/* A resistance coil glowing with heat as current passes through it —
+   the heating effect of electric current. */
+export const HeatingCoil = () => (
+  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="Current through a resistance coil produces heat — the heating effect of electric current">
+    {/* wires */}
+    <line x1="24" y1="92" x2="90" y2="92" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="209" y1="92" x2="276" y2="92" stroke="#64748b" strokeWidth="3.5" strokeLinecap="round" />
+    {/* heating coil (glowing) */}
+    <path d="M90 92 l7 -15 l15 30 l15 -30 l15 30 l15 -30 l15 30 l15 -30 l15 30 l7 -15" fill="none" stroke="#fb923c" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M90 92 l7 -15 l15 30 l15 -30 l15 30 l15 -30 l15 30 l15 -30 l15 30 l7 -15" fill="none" stroke="#fde047" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+    {/* heat waves */}
+    <path d="M120 66 q7 -11 0 -22 q-7 -11 0 -22" fill="none" stroke="#f87171" strokeWidth="2.5" strokeLinecap="round" opacity="0.75" />
+    <path d="M150 66 q7 -11 0 -22 q-7 -11 0 -22" fill="none" stroke="#f87171" strokeWidth="2.5" strokeLinecap="round" opacity="0.75" />
+    <path d="M180 66 q7 -11 0 -22 q-7 -11 0 -22" fill="none" stroke="#f87171" strokeWidth="2.5" strokeLinecap="round" opacity="0.75" />
+    {/* current */}
+    <path d="M54 86 L60 92 L54 98" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="44" y="84" textAnchor="middle" fill="#facc15" fontSize="12" fontWeight="900">I</text>
+    <text x="150" y="128" textAnchor="middle" fill="#fb923c" fontSize="11" fontWeight="900">current → HEAT</text>
+  </svg>
+)
+
+/* A glowing light bulb rated 60 W — electric power is the energy used per second. */
+export const PowerBulb = () => (
+  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="A glowing light bulb rated 60 watts — electric power is the energy used per second">
+    {/* glow rays */}
+    <g stroke="#fde047" strokeWidth="3" strokeLinecap="round" opacity="0.65">
+      <line x1="150" y1="18" x2="150" y2="4" />
+      <line x1="196" y1="34" x2="206" y2="24" />
+      <line x1="104" y1="34" x2="94" y2="24" />
+      <line x1="214" y1="66" x2="228" y2="66" />
+      <line x1="86" y1="66" x2="72" y2="66" />
+    </g>
+    {/* bulb glass */}
+    <circle cx="150" cy="66" r="34" fill="rgba(250,204,21,0.18)" stroke="#facc15" strokeWidth="4" />
+    {/* filament */}
+    <path d="M138 66 l5 -9 l8 18 l9 -18 l5 9" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    {/* base */}
+    <rect x="138" y="98" width="24" height="10" rx="2" fill="#94a3b8" />
+    <rect x="142" y="108" width="16" height="7" rx="2" fill="#64748b" />
+    {/* wattage */}
+    <text x="150" y="136" textAnchor="middle" fill="#facc15" fontSize="15" fontWeight="900">60 W</text>
+  </svg>
+)
+
+/* NCERT Table 11.1 (part 1): symbols for the power source and connections —
+   cell, battery, open/closed switch, wire joint, crossing wires. */
+export const SymbolsSourcesSwitches = () => (
+  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="Circuit symbols: cell, battery, open and closed switch, wire joint, crossing wires">
+    {/* Cell */}
+    <line x1="33" y1="42" x2="50" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <line x1="50" y1="32" x2="50" y2="52" stroke="#e2e8f0" strokeWidth="2.5" />
+    <line x1="60" y1="37" x2="60" y2="47" stroke="#e2e8f0" strokeWidth="6" />
+    <line x1="60" y1="42" x2="77" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="55" y="66" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Cell</text>
+    {/* Battery */}
+    <line x1="124" y1="42" x2="136" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <line x1="136" y1="33" x2="136" y2="51" stroke="#e2e8f0" strokeWidth="2.5" />
+    <line x1="143" y1="37" x2="143" y2="47" stroke="#e2e8f0" strokeWidth="6" />
+    <line x1="150" y1="33" x2="150" y2="51" stroke="#e2e8f0" strokeWidth="2.5" />
+    <line x1="157" y1="37" x2="157" y2="47" stroke="#e2e8f0" strokeWidth="6" />
+    <line x1="157" y1="42" x2="176" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="150" y="66" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Battery</text>
+    {/* Switch (open) */}
+    <line x1="221" y1="42" x2="236" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="236" cy="42" r="2.5" fill="#94a3b8" />
+    <line x1="236" y1="42" x2="252" y2="32" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="254" cy="42" r="2.5" fill="#94a3b8" />
+    <line x1="254" y1="42" x2="269" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="245" y="66" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Switch (open)</text>
+    {/* Switch (closed) */}
+    <line x1="31" y1="104" x2="46" y2="104" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="46" cy="104" r="2.5" fill="#94a3b8" />
+    <line x1="46" y1="104" x2="64" y2="104" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="64" cy="104" r="2.5" fill="#94a3b8" />
+    <line x1="64" y1="104" x2="79" y2="104" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="55" y="128" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Switch (closed)</text>
+    {/* Wire joint */}
+    <line x1="130" y1="100" x2="170" y2="100" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <line x1="150" y1="100" x2="150" y2="114" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="150" cy="100" r="3.5" fill="#38bdf8" />
+    <text x="150" y="128" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Wire joint</text>
+    {/* Wires crossing (no join) */}
+    <line x1="225" y1="100" x2="265" y2="100" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <line x1="245" y1="90" x2="245" y2="96" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M245 96 q5 4 0 8" fill="none" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <line x1="245" y1="104" x2="245" y2="112" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="245" y="128" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Crossing</text>
+  </svg>
+)
+
+/* NCERT Table 11.1 (part 2): symbols for the components and meters —
+   bulb, resistor, rheostat, ammeter, voltmeter. */
+export const SymbolsComponentsMeters = () => (
+  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="Circuit symbols: bulb, resistor, rheostat, ammeter, voltmeter">
+    {/* Bulb */}
+    <line x1="30" y1="42" x2="46" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="55" cy="42" r="9" fill="none" stroke="#facc15" strokeWidth="2.5" />
+    <line x1="49" y1="36" x2="61" y2="48" stroke="#facc15" strokeWidth="2" />
+    <line x1="61" y1="36" x2="49" y2="48" stroke="#facc15" strokeWidth="2" />
+    <line x1="64" y1="42" x2="80" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="55" y="66" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Bulb</text>
+    {/* Resistor */}
+    <line x1="120" y1="42" x2="130" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M130 42 l4 -7 l6 14 l6 -14 l6 14 l6 -14 l4 7" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <line x1="170" y1="42" x2="180" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="150" y="66" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Resistor (R)</text>
+    {/* Rheostat */}
+    <line x1="215" y1="42" x2="225" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M225 42 l4 -7 l6 14 l6 -14 l6 14 l6 -14 l4 7" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <line x1="265" y1="42" x2="275" y2="42" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M230 55 L258 29" stroke="#f472b6" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M251 29 L258 29 L258 36" fill="none" stroke="#f472b6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="245" y="66" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Rheostat</text>
+    {/* Ammeter */}
+    <line x1="64" y1="104" x2="88" y2="104" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="100" cy="104" r="12" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+    <text x="100" y="108.5" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="900">A</text>
+    <line x1="112" y1="104" x2="136" y2="104" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="100" y="130" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Ammeter</text>
+    {/* Voltmeter */}
+    <line x1="164" y1="104" x2="188" y2="104" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="200" cy="104" r="12" fill="none" stroke="#a78bfa" strokeWidth="2.5" />
+    <text x="200" y="108.5" textAnchor="middle" fill="#a78bfa" fontSize="12" fontWeight="900">V</text>
+    <line x1="212" y1="104" x2="236" y2="104" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
+    <text x="200" y="130" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Voltmeter</text>
+  </svg>
+)

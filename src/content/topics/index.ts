@@ -22,10 +22,13 @@ const LOADERS: Record<string, () => Promise<Topic>> = {
   'height-and-distance': () => import('./heightAndDistance').then((m) => m.heightAndDistance),
   'electric-current': () => import('./electricCurrent').then((m) => m.electricCurrent),
   'potential-difference': () => import('./potentialDifference').then((m) => m.potentialDifference),
+  'circuit-symbols': () => import('./circuitSymbols').then((m) => m.circuitSymbols),
   'ohms-law': () => import('./ohmsLaw').then((m) => m.ohmsLaw),
   'resistance': () => import('./resistance').then((m) => m.resistance),
   'series-resistors': () => import('./seriesResistors').then((m) => m.seriesResistors),
   'parallel-resistors': () => import('./parallelResistors').then((m) => m.parallelResistors),
+  'heating-effect': () => import('./heatingEffect').then((m) => m.heatingEffect),
+  'electric-power': () => import('./electricPower').then((m) => m.electricPower),
 }
 
 /** Fetch a topic's full content on demand (returns null if the id is unknown). */

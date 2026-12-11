@@ -38,8 +38,11 @@ export const TOPICS_META: TopicMeta[] = [
   // ---------------- Class 10 Physics · Electricity ----------------
   { id: 'electric-current', chapterId: 'electricity', title: 'Electric Current & Circuit', tagline: 'Flow of charge through a conductor', formula: 'I = Q/t', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#facc15', slideCount: 7 },
   { id: 'potential-difference', chapterId: 'electricity', title: 'Potential Difference', tagline: 'What makes charge flow', formula: 'V = W/Q', kicker: 'Class 10 Physics · Electricity', icon: 'force', accent: '#a78bfa', slideCount: 6 },
+  { id: 'circuit-symbols', chapterId: 'electricity', title: 'Circuit Symbols', tagline: 'Schematic diagram symbols', kicker: 'Class 10 Physics · Electricity', icon: 'grid', accent: '#94a3b8', slideCount: 3 },
   { id: 'ohms-law', chapterId: 'electricity', title: "Ohm's Law", tagline: 'Voltage, current & resistance', formula: 'V = IR', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#38bdf8', slideCount: 5 },
   { id: 'resistance', chapterId: 'electricity', title: 'Resistance & Resistivity', tagline: 'What resistance depends on', formula: 'R = ρl/A', kicker: 'Class 10 Physics · Electricity', icon: 'force', accent: '#fb7185', slideCount: 6 },
   { id: 'series-resistors', chapterId: 'electricity', title: 'Resistors in Series', tagline: 'End to end · same current', formula: 'Rₛ = R₁+R₂+R₃', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#38bdf8', slideCount: 5 },
   { id: 'parallel-resistors', chapterId: 'electricity', title: 'Resistors in Parallel', tagline: 'Same voltage · current splits', formula: '1/Rₚ = Σ 1/R', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#2dd4bf', slideCount: 6 },
+  { id: 'heating-effect', chapterId: 'electricity', title: 'Heating Effect of Current', tagline: "Joule's law of heating", formula: 'H = I²Rt', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#fb923c', slideCount: 6 },
+  { id: 'electric-power', chapterId: 'electricity', title: 'Electric Power', tagline: 'Rate of using energy', formula: 'P = VI', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#facc15', slideCount: 6 },
 ]
