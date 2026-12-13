@@ -33,14 +33,38 @@
 }
 
 /* Landscape fit tweaks — trim sizes so content sits comfortably in 540px height */
-.slide.landscape .board-title { font-size: 23px; }
+.slide.landscape .board-title { font-size: 25px; }
 .slide.landscape .lesson-hero { padding: 14px 16px 15px; }
 .slide.landscape .hero-copy { font-size: 17px; }
 .slide.landscape .compact-hero .hero-copy { font-size: 16px; }
 .slide.landscape .takeaway-copy { font-size: 15px; }
 .slide.landscape .takeaway-card { padding: 13px 15px; }
 .slide.landscape .definition-text { font-size: 14.5px; }
-.slide.landscape .formula-display { font-size: 26px; margin: 10px 0 8px; }
+/* Single-formula slides: the formula card FILLS + commands its landscape column
+   instead of floating small in dead space (systemic — every V=IR / R=ρl/A etc.) */
+/* Formula slides in landscape: the card fills its column (not a small float),
+   with a big prominent formula. The other column's card fills to match. */
+.slide.landscape .split-main > .formula-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.slide.landscape .formula-display { font-size: 44px; margin: 14px 0 12px; flex-wrap: wrap; }
+.slide.landscape .split-main > .formula-card .fraction { font-size: 29px; }
+.slide.landscape .split-aside > .worked-example {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* the reveal pad fills the bounded space left in the card — NO rigid 205px that
+   overflows the card and spills onto the footnote in 16:9 */
+.slide.landscape .worked-example .open-calc-pad { flex: 1 1 auto; min-height: 0; padding: 12px 16px; }
+.slide.landscape .given-row { font-size: 16px; padding: 5px 0; }
+.slide.landscape .calculation { font-size: 21px; }
 .slide.landscape .diagram-card { padding: 0; }
 
 /* ===== Practice-time divider slide (concept → numericals) ===== */
@@ -100,7 +124,8 @@
 .divider-number {
   font-family: var(--font-mono);
   font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -2px;
-  color: color-mix(in srgb, var(--accent-cyan) 80%, #ffffff);
+  color: color-mix(in srgb, var(--accent-cyan) 82%, #ffffff);
+  text-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
 }
 .divider-title {
   font-size: 56px; font-weight: 900; letter-spacing: -1.5px;
@@ -113,9 +138,10 @@
 .divider-formula {
   font-family: var(--font-mono);
   font-size: 22px; font-weight: 800; color: var(--accent-yellow);
-  background: color-mix(in srgb, var(--accent-yellow) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-yellow) 36%, transparent);
-  padding: 8px 20px; border-radius: 12px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-yellow) 16%, transparent), color-mix(in srgb, var(--accent-yellow) 7%, transparent));
+  border: 1px solid color-mix(in srgb, var(--accent-yellow) 40%, transparent);
+  padding: 9px 22px; border-radius: 12px;
+  box-shadow: 0 12px 28px -16px rgba(250, 204, 21, 0.5);
 }
 .divider-items {
   list-style: none; margin: 6px 0 0; padding: 0;
@@ -148,6 +174,19 @@
   text-transform: uppercase;
   color: #475569;
 }
+/* faint centred hint so an empty write-pad reads as "derive here", not a void */
+.write-pad-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #3b475d;
+  font-size: 13.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
 .slide.landscape .write-pad { flex: 1 1 auto; min-height: 90px; }
 .lever-derivation-pad { min-height: 430px; }
 .slide.landscape .lever-derivation-pad { min-height: 90px; }
@@ -164,8 +203,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1.5px solid rgba(51, 65, 85, 0.6);
-  padding-bottom: 10px;
+  border-bottom: 1.5px solid transparent;
+  border-image: linear-gradient(90deg, rgba(56, 189, 248, 0.45), rgba(51, 65, 85, 0.5) 45%, transparent) 1;
+  padding-bottom: 11px;
   flex: 0 0 auto;
 }
 .header-left { border-left: 5px solid var(--accent-cyan); padding-left: 12px; min-width: 0; }
@@ -204,7 +244,7 @@
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: var(--radius-card);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(12, 18, 34, 0.88));
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-card);
 }
 /* floating rounded accent bar — matches the definition cards */
 .lesson-hero::before {
@@ -234,11 +274,11 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 800;
-  background: rgba(56, 189, 248, 0.14);
+  background: color-mix(in srgb, var(--accent-cyan) 15%, transparent);
   color: var(--accent-cyan);
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  padding: 2px 8px;
-  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 42%, transparent);
+  padding: 3px 9px;
+  border-radius: 7px;
 }
 .sec-title {
   font-size: 13px;
@@ -267,7 +307,7 @@
 .compare-arrow { text-align: center; color: #64748b; font-size: 22px; font-weight: 900; }
 
 /* ===== Takeaway ===== */
-.takeaway-card { padding: 17px 18px; border: 1px solid rgba(52, 211, 153, 0.32); border-radius: var(--radius-card); background: rgba(6, 78, 59, 0.18); }
+.takeaway-card { position: relative; overflow: hidden; padding: 17px 18px; border: 1px solid rgba(52, 211, 153, 0.34); border-radius: var(--radius-card); background: linear-gradient(160deg, rgba(6, 78, 59, 0.3), rgba(6, 36, 30, 0.22)); box-shadow: var(--shadow-card); }
 .takeaway-title { color: var(--accent-emerald); font-size: 11px; font-weight: 900; letter-spacing: 0.8px; }
 .takeaway-copy { margin-top: 7px; color: #e2e8f0; font-size: 17px; font-weight: 750; line-height: 1.42; }
 .ma-takeaway { border-color: rgba(56, 189, 248, 0.32); background: rgba(8, 47, 73, 0.22); }
@@ -286,7 +326,7 @@
 /* ===== Diagram card ===== */
 /* Authored diagram card = SAME bare 16:9 box as an uploaded image → no jump.
    The SVG fills the box (absolute); the caption overlays a clean bottom strip. */
-.diagram-card { position: relative; flex: 0 0 auto; aspect-ratio: var(--diagram-ratio); padding: 0; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); display: flex; flex-direction: column; }
+.diagram-card { position: relative; flex: 0 0 auto; aspect-ratio: var(--diagram-ratio); padding: 0; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-grad); box-shadow: var(--shadow-card); display: flex; flex-direction: column; }
 /* The diagram box is a column: the SVG fills the top and auto-centres
    (preserveAspectRatio), the caption takes its OWN row below. This guarantees
    every diagram — in any topic — stays centred and never overlaps its caption,
@@ -361,7 +401,7 @@
 .class-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .slide.landscape .class-grid { grid-template-columns: repeat(3, 1fr); align-items: start; }
 /* portrait: compact horizontal card (diagram left, text right) so all 3 fit the 9:16 frame */
-.class-card { display: flex; align-items: center; gap: 13px; padding: 11px 13px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); }
+.class-card { display: flex; align-items: center; gap: 13px; padding: 11px 13px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-grad); box-shadow: var(--shadow-card); }
 .class-diagram { flex: 0 0 188px; background: rgba(2, 6, 16, 0.4); border: 1px solid var(--border-subtle); border-radius: var(--radius-inner); padding: 6px 8px; }
 .class-body { flex: 1 1 auto; min-width: 0; }
 .class-svg { display: block; width: 100%; height: auto; }
@@ -371,7 +411,7 @@
 .slide.landscape .class-card { display: block; }
 .slide.landscape .class-diagram { flex: none; margin-bottom: 11px; }
 .slide.landscape .class-desc { font-size: 13px; }
-.definition-card { position: relative; padding: 13px 15px 13px 19px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); }
+.definition-card { position: relative; padding: 13px 15px 13px 19px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-grad); box-shadow: var(--shadow-card); }
 /* floating rounded accent bar — inset from top/bottom so it reads as "designed", not an alert stripe */
 .definition-card::before {
   content: '';
@@ -391,7 +431,24 @@
 .definition-unit b { color: var(--text-white); font-size: 12px; }
 
 /* ===== Formula ===== */
-.formula-card { padding: 21px 18px 18px; border: 1px solid rgba(56, 189, 248, 0.33); border-radius: var(--radius-card); text-align: center; background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(10, 18, 34, 0.92)); }
+.formula-card { position: relative; overflow: hidden; padding: 21px 18px 18px; border: 1px solid rgba(56, 189, 248, 0.33); border-radius: var(--radius-card); text-align: center; background: linear-gradient(145deg, rgba(17, 26, 46, 0.97), rgba(10, 18, 34, 0.94)); box-shadow: var(--shadow-card); }
+/* premium top hairline — the accent for STANDALONE cards (formula / worked /
+   takeaway / diagram). List cards (definition, hero) use a LEFT accent bar
+   instead. Every card already shares the depth + luminous gradient base. */
+.formula-card::before,
+.worked-example::before,
+.takeaway-card::before,
+.diagram-card::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  opacity: 0.55;
+  z-index: 1;
+  pointer-events: none;
+}
+.takeaway-card::before { background: linear-gradient(90deg, transparent, var(--accent-emerald), transparent); }
 .formula-display { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 15px 0 12px; color: #fff; font-size: 30px; font-weight: 900; }
 .fraction { display: inline-flex; flex-direction: column; font-size: 20px; line-height: 1.25; }
 .fraction span:first-child { padding: 0 9px 5px; border-bottom: 2px solid var(--accent-cyan); }
@@ -399,15 +456,16 @@
 .formula-note { color: var(--text-muted); font-size: 12px; font-weight: 700; }
 
 /* ===== Worked example / reveal ===== */
-.worked-example { padding: 20px 22px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--card-glass); }
+.worked-example { position: relative; overflow: hidden; padding: 20px 22px; border: 1px solid rgba(56, 189, 248, 0.22); border-radius: var(--radius-card); background: var(--card-grad); box-shadow: var(--shadow-card); }
 .given-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 18px; font-weight: 850; }
 .worked-divider { height: 1px; margin: 11px 0; background: #334155; }
 .calculation { text-align: center; color: var(--text-white); font-size: 28px; font-weight: 900; }
 .open-calc-pad {
+  position: relative;
   min-height: 205px;
-  border-left: 3.5px solid var(--accent-cyan);
-  background: rgba(6, 9, 17, 0.55);
-  border-radius: 0 10px 10px 0;
+  border: 1.5px dashed color-mix(in srgb, var(--accent-cyan) 40%, transparent);
+  background: rgba(6, 9, 17, 0.5);
+  border-radius: var(--radius-inner);
   padding: 14px 18px;
   margin-top: 11px;
   display: flex;
@@ -415,5 +473,37 @@
   justify-content: center;
   gap: 10px;
 }
-.calc-solution { opacity: 0; transition: opacity 0.25s ease; }
+/* once revealed, the inviting dashed outline becomes a clean solid frame */
+.slide.solved .open-calc-pad {
+  border-style: solid;
+  border-color: var(--border-subtle);
+}
+/* hidden state → an inviting "tap to reveal" prompt instead of an empty void */
+.calc-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+.slide.solved .calc-hint { opacity: 0; pointer-events: none; }
+.calc-hint-spark { font-size: 26px; line-height: 1; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45)); }
+.calc-hint-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; color: var(--accent-cyan); }
+.calc-hint-sub { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: #5b6880; }
+.calc-solution { opacity: 0; transition: opacity 0.25s ease; display: flex; flex-direction: column; gap: 10px; }
 .slide.solved .calc-solution { opacity: 1; }
+/* the final answer reads instantly — an emerald pill, not just green text */
+.calc-solution .kw-emerald {
+  display: inline-flex;
+  align-items: center;
+  color: #052e1b;
+  background: linear-gradient(135deg, var(--accent-emerald), #10b981);
+  padding: 4px 17px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 12px 26px -13px rgba(16, 185, 129, 0.7);
+}

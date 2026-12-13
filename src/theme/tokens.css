@@ -23,6 +23,10 @@
   --radius-inner: 10px;  /* nested box inside a card (image, mini-diagram) */
   --radius-pill: 999px;  /* pills / chips */
 
+  /* ---- Depth — one premium card treatment (soft float + top hairline) ---- */
+  --shadow-card: 0 16px 38px -20px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --card-grad: linear-gradient(160deg, rgba(24, 35, 58, 0.9), rgba(11, 18, 32, 0.92));
+
   /* Diagram / image box aspect ratio — 16:9 (compact, fits stacked content on
      9:16 Shorts, matches the diagram drawings). Change here to retune everywhere. */
   --diagram-ratio: 16 / 9;

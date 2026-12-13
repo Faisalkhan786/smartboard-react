@@ -72,6 +72,7 @@ export const WritePad = ({
 }) => (
   <div className={`write-pad${className ? ` ${className}` : ''}`} style={minHeight === undefined ? undefined : { minHeight }}>
     <span className="write-pad-label">{label}</span>
+    <span className="write-pad-hint" aria-hidden="true">✎ derive it step by step</span>
   </div>
 )
 
@@ -199,6 +200,11 @@ export const Calculation = ({ children }: { children: ReactNode }) => (
 /** Content inside appears only when the deck's "Reveal Solution" is on (.solved on the slide). */
 export const RevealPad = ({ children }: { children: ReactNode }) => (
   <div className="open-calc-pad">
+    <div className="calc-hint" aria-hidden="true">
+      <span className="calc-hint-spark">✨</span>
+      <span className="calc-hint-title">Reveal Solution</span>
+      <span className="calc-hint-sub">tap ✨ to see the steps</span>
+    </div>
     <div className="calc-solution">{children}</div>
   </div>
 )
