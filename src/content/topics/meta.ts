@@ -45,4 +45,10 @@ export const TOPICS_META: TopicMeta[] = [
   { id: 'parallel-resistors', chapterId: 'electricity', title: 'Resistors in Parallel', tagline: 'Same voltage · current splits', formula: '1/Rₚ = Σ 1/R', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#2dd4bf', slideCount: 6 },
   { id: 'heating-effect', chapterId: 'electricity', title: 'Heating Effect of Current', tagline: "Joule's law of heating", formula: 'H = I²Rt', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#fb923c', slideCount: 6 },
   { id: 'electric-power', chapterId: 'electricity', title: 'Electric Power', tagline: 'Rate of using energy', formula: 'P = VI', kicker: 'Class 10 Physics · Electricity', icon: 'bolt', accent: '#facc15', slideCount: 6 },
+  // ---------------- Class 10 Physics · Magnetic Effects ----------------
+  { id: 'magnetic-field', chapterId: 'magnetic-effects', title: 'Magnetic Field & Field Lines', tagline: 'Current makes magnetism', kicker: 'Class 10 Physics · Magnetic Effects', icon: 'force', accent: '#a78bfa', slideCount: 5 },
+  { id: 'straight-wire-field', chapterId: 'magnetic-effects', title: 'Field due to a Straight Wire', tagline: 'Concentric circles & right-hand rule', formula: 'B ∝ I , 1/r', kicker: 'Class 10 Physics · Magnetic Effects', icon: 'force', accent: '#38bdf8', slideCount: 6 },
+  { id: 'circular-loop', chapterId: 'magnetic-effects', title: 'Field due to a Circular Loop', tagline: 'Loop & coil · n turns add up', formula: 'n turns → n× field', kicker: 'Class 10 Physics · Magnetic Effects', icon: 'force', accent: '#2dd4bf', slideCount: 6 },
+  { id: 'solenoid', chapterId: 'magnetic-effects', title: 'Solenoid & Electromagnet', tagline: 'Uniform field · soft iron core', formula: 'uniform field inside', kicker: 'Class 10 Physics · Magnetic Effects', icon: 'force', accent: '#818cf8', slideCount: 6 },
+  { id: 'force-on-conductor', chapterId: 'magnetic-effects', title: 'Force on a Conductor', tagline: 'Current + field → force · Fleming', formula: "Fleming's left hand", kicker: 'Class 10 Physics · Magnetic Effects', icon: 'force', accent: '#34d399', slideCount: 6 },
 ]

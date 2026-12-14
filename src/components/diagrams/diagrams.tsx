@@ -1078,3 +1078,326 @@ export const SymbolsComponentsMeters = () => (
     <text x="200" y="130" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">Voltmeter</text>
   </svg>
 )
+
+/* Oersted's experiment: a compass needle deflects when current flows through a
+   nearby wire (driven by a cell) — current produces a magnetic effect. */
+export const OerstedExperiment = () => (
+  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="A compass needle deflects when current flows through a nearby wire driven by a cell">
+    {/* wire with a cell on the left */}
+    <line x1="30" y1="46" x2="86" y2="46" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    <line x1="90" y1="38" x2="90" y2="54" stroke="#e2e8f0" strokeWidth="2.5" />
+    <line x1="100" y1="42" x2="100" y2="50" stroke="#e2e8f0" strokeWidth="7" />
+    <line x1="104" y1="46" x2="270" y2="46" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    {/* current arrow */}
+    <path d="M185 40 L198 46 L185 52" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="191" y="28" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">current I</text>
+    {/* compass */}
+    <circle cx="150" cy="102" r="28" fill="#0f172a" stroke="#64748b" strokeWidth="2.5" />
+    {/* original N-S (faint dashed) */}
+    <line x1="150" y1="78" x2="150" y2="126" stroke="#475569" strokeWidth="1.5" strokeDasharray="3 3" />
+    {/* deflected needle */}
+    <line x1="134" y1="112" x2="150" y2="102" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
+    <line x1="150" y1="102" x2="167" y2="91" stroke="#fb7185" strokeWidth="5" strokeLinecap="round" />
+    <circle cx="150" cy="102" r="2.5" fill="#e2e8f0" />
+    <text x="177" y="88" textAnchor="middle" fill="#fb7185" fontSize="10" fontWeight="900">N</text>
+    {/* curved deflection arrow */}
+    <path d="M150 80 A22 22 0 0 1 169 90" fill="none" stroke="#fb923c" strokeWidth="2" strokeLinecap="round" />
+    <path d="M165 85 L170 91 L163 92" fill="none" stroke="#fb923c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="146" textAnchor="middle" fill="#fb923c" fontSize="10.5" fontWeight="900">needle deflects</text>
+  </svg>
+)
+
+/* A long bar magnet with iron filings arranged as short dashes along its field. */
+export const BarMagnetField = () => {
+  // iron filings: short dashes [cx, cy, angleDeg] tangent to the bar-magnet field
+  const filings: Array<[number, number, number]> = [
+    [160, 60, 0], [138, 64, -24], [182, 64, 24],
+    [116, 74, -52], [204, 74, 52],
+    [150, 44, -10], [170, 44, 10], [95, 92, -84], [225, 92, 84],
+    [160, 136, 0], [138, 132, 24], [182, 132, -24],
+    [116, 122, 52], [204, 122, -52],
+    [150, 152, 10], [170, 152, -10],
+  ]
+  const L = 12
+  return (
+    <svg className="labeled-pulley" style={{ height: 160 }} viewBox="0 0 320 185" role="img" aria-label="A long bar magnet with iron filings arranged along its magnetic field">
+      {filings.map(([x, y, a], i) => {
+        const r = (a * Math.PI) / 180
+        const dx = (L / 2) * Math.cos(r)
+        const dy = (L / 2) * Math.sin(r)
+        return <line key={i} x1={x - dx} y1={y - dy} x2={x + dx} y2={y + dy} stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" opacity="0.7" />
+      })}
+      {/* bar magnet (long) */}
+      <rect x="100" y="86" width="120" height="24" rx="3" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+      <rect x="102" y="88" width="58" height="20" fill="#fb7185" opacity="0.9" />
+      <rect x="160" y="88" width="58" height="20" fill="#38bdf8" opacity="0.9" />
+      <text x="131" y="103" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">N</text>
+      <text x="189" y="103" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">S</text>
+    </svg>
+  )
+}
+
+/* Magnetic field lines of a long bar magnet — nested arcs running N to S. */
+export const MagneticFieldLines = () => (
+  <svg className="labeled-pulley" style={{ height: 160 }} viewBox="0 0 320 185" role="img" aria-label="Magnetic field lines of a bar magnet running from the north pole to the south pole">
+    {/* top arcs (N -> S) */}
+    <path d="M145 86 Q160 56 175 86" fill="none" stroke="#38bdf8" strokeWidth="2" />
+    <path d="M128 86 Q160 38 192 86" fill="none" stroke="#38bdf8" strokeWidth="2" />
+    <path d="M108 88 Q160 20 212 88" fill="none" stroke="#38bdf8" strokeWidth="2" />
+    {/* bottom arcs */}
+    <path d="M145 110 Q160 140 175 110" fill="none" stroke="#38bdf8" strokeWidth="2" />
+    <path d="M128 110 Q160 158 192 110" fill="none" stroke="#38bdf8" strokeWidth="2" />
+    <path d="M108 108 Q160 176 212 108" fill="none" stroke="#38bdf8" strokeWidth="2" />
+    {/* direction arrows (left -> right at apexes = N to S) */}
+    <path d="M156 38 L166 41 L157 45" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M156 20 L166 23 L157 27" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M156 158 L166 155 L157 151" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    {/* bar magnet (long) */}
+    <rect x="100" y="86" width="120" height="24" rx="3" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+    <rect x="102" y="88" width="58" height="20" fill="#fb7185" />
+    <rect x="160" y="88" width="58" height="20" fill="#38bdf8" />
+    <text x="131" y="103" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">N</text>
+    <text x="189" y="103" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="900">S</text>
+  </svg>
+)
+
+/* A straight vertical current-carrying wire (clearly a wire) encircled by
+   magnetic field rings shown in perspective — the rings thread around the wire. */
+export const StraightWireField = () => {
+  const rings = [54, 96, 138] // vertical centre of each field ring
+  const rx = 46
+  const ry = 13
+  return (
+    <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 300 192" role="img" aria-label="A straight vertical current-carrying wire encircled by concentric magnetic field rings">
+      {/* back (far) half of each ring — drawn behind the wire */}
+      {rings.map((cy, i) => (
+        <path key={`b${i}`} d={`M ${150 - rx} ${cy} A ${rx} ${ry} 0 0 0 ${150 + rx} ${cy}`} fill="none" stroke="#38bdf8" strokeWidth="2" opacity="0.4" />
+      ))}
+      {/* the wire (copper) */}
+      <line x1="150" y1="14" x2="150" y2="178" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round" />
+      {/* current arrow up */}
+      <path d="M142 28 L150 16 L158 28" fill="none" stroke="#facc15" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* front (near) half of each ring — drawn on top of the wire */}
+      {rings.map((cy, i) => (
+        <path key={`f${i}`} d={`M ${150 - rx} ${cy} A ${rx} ${ry} 0 0 1 ${150 + rx} ${cy}`} fill="none" stroke="#38bdf8" strokeWidth="2.3" />
+      ))}
+      {/* field direction arrow on the front of each ring */}
+      {rings.map((cy, i) => (
+        <path key={`a${i}`} d={`M 165 ${cy + 7} L 174 ${cy + 11} L 165 ${cy + 15}`} fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      ))}
+      {/* labels */}
+      <text x="150" y="11" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">current I</text>
+      <text x="201" y="100" fill="#38bdf8" fontSize="10.5" fontWeight="900">field</text>
+      <text x="150" y="191" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="800">straight wire · circular field</text>
+    </svg>
+  )
+}
+
+/* A circular current loop seen edge-on (side view) — the loop is a ring, the
+   current goes out of the page on top (⊙) and into it below (⊗), and the field
+   runs through the centre and loops around like a tiny bar magnet (N right, S left). */
+export const CircularLoopField = () => (
+  <svg className="labeled-pulley" style={{ height: 185 }} viewBox="0 0 300 195" role="img" aria-label="A current loop seen edge-on behaves like a tiny bar magnet, the field running from its N face to its S face">
+    {/* external dipole field lines (N on right → S on left) */}
+    <path d="M176 76 Q150 32 124 76" fill="none" stroke="#38bdf8" strokeWidth="1.9" opacity="0.75" />
+    <path d="M176 116 Q150 160 124 116" fill="none" stroke="#38bdf8" strokeWidth="1.9" opacity="0.75" />
+    <path d="M186 72 Q150 14 114 72" fill="none" stroke="#38bdf8" strokeWidth="1.6" opacity="0.4" />
+    <path d="M186 120 Q150 178 114 120" fill="none" stroke="#38bdf8" strokeWidth="1.6" opacity="0.4" />
+    {/* field direction arrows (N → S, pointing left over top and bottom) */}
+    <path d="M150 32 L140 34 L147 41" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M150 160 L140 158 L147 151" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    {/* axis field through the centre (S → N, pointing right) */}
+    <line x1="126" y1="96" x2="182" y2="96" stroke="#38bdf8" strokeWidth="2.6" strokeLinecap="round" />
+    <path d="M175 89 L189 96 L175 103" fill="none" stroke="#38bdf8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    {/* the loop (copper ring) seen edge-on */}
+    <ellipse cx="150" cy="96" rx="26" ry="50" fill="none" stroke="#f59e0b" strokeWidth="4.5" />
+    {/* current cross-sections: top out of page (⊙), bottom into page (⊗) */}
+    <circle cx="150" cy="46" r="8" fill="#0b1220" stroke="#facc15" strokeWidth="2.2" />
+    <circle cx="150" cy="46" r="2.4" fill="#facc15" />
+    <circle cx="150" cy="146" r="8" fill="#0b1220" stroke="#facc15" strokeWidth="2.2" />
+    <path d="M145 141 L155 151 M155 141 L145 151" stroke="#facc15" strokeWidth="2" strokeLinecap="round" />
+    {/* labels */}
+    <text x="196" y="100" fill="#38bdf8" fontSize="12" fontWeight="900">N</text>
+    <text x="96" y="100" fill="#fb7185" fontSize="12" fontWeight="900">S</text>
+    <text x="150" y="191" textAnchor="middle" fill="#facc15" fontSize="10.5" fontWeight="900">loop = tiny bar magnet</text>
+  </svg>
+)
+
+/* A short circular coil of several turns seen from the side — its field runs
+   N → S on the OUTSIDE and S → N through the inside, like a bar magnet. */
+export const CircularCoilField = () => {
+  const turns = [124, 148, 172, 196] // x of each turn
+  const rx = 10
+  const ry = 32
+  const cy = 98
+  return (
+    <svg className="labeled-pulley" style={{ height: 185 }} viewBox="0 0 300 195" role="img" aria-label="A short circular coil of several turns seen from the side, its field running N to S outside like a bar magnet">
+      {/* external field lines: N (right) over the top and under the bottom to S (left) */}
+      <path d="M196 68 Q160 26 124 68" fill="none" stroke="#38bdf8" strokeWidth="1.9" opacity="0.75" />
+      <path d="M196 128 Q160 170 124 128" fill="none" stroke="#38bdf8" strokeWidth="1.9" opacity="0.75" />
+      <path d="M206 66 Q160 10 114 66" fill="none" stroke="#38bdf8" strokeWidth="1.6" opacity="0.4" />
+      <path d="M206 130 Q160 182 114 130" fill="none" stroke="#38bdf8" strokeWidth="1.6" opacity="0.4" />
+      {/* field direction arrows (N → S, pointing left over top and bottom) */}
+      <path d="M164 21 L156 26 L164 31" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M164 165 L156 170 L164 175" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      {/* axis field through the coil (S → N, pointing right) */}
+      <line x1="118" y1="98" x2="204" y2="98" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" opacity="0.9" />
+      <path d="M197 91 L211 98 L197 105" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      {/* coil turns (copper) */}
+      {turns.map((x, i) => (
+        <ellipse key={i} cx={x} cy={cy} rx={rx} ry={ry} fill="none" stroke="#f59e0b" strokeWidth="3.5" />
+      ))}
+      {/* leads */}
+      <line x1="124" y1="128" x2="112" y2="152" stroke="#f59e0b" strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="196" y1="128" x2="208" y2="152" stroke="#f59e0b" strokeWidth="3.5" strokeLinecap="round" />
+      {/* labels */}
+      <text x="226" y="102" fill="#38bdf8" fontSize="12" fontWeight="900">N</text>
+      <text x="62" y="102" fill="#fb7185" fontSize="12" fontWeight="900">S</text>
+      <text x="160" y="191" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">n turns → n× field</text>
+    </svg>
+  )
+}
+
+/* A current-carrying solenoid (long cylindrical coil) — uniform parallel field
+   inside, and a bar-magnet field (N → S) outside. */
+export const SolenoidField = () => {
+  const turns = [92, 112, 132, 152, 172, 192, 212, 232]
+  const rx = 8
+  const ry = 30
+  const cy = 98
+  return (
+    <svg className="labeled-pulley" style={{ height: 185 }} viewBox="0 0 320 195" role="img" aria-label="A current-carrying solenoid: uniform parallel field inside and a bar-magnet field N to S outside">
+      {/* external field lines: N (right) → S (left), over the top and under the bottom */}
+      <path d="M232 70 Q162 22 92 70" fill="none" stroke="#38bdf8" strokeWidth="1.8" opacity="0.7" />
+      <path d="M232 126 Q162 174 92 126" fill="none" stroke="#38bdf8" strokeWidth="1.8" opacity="0.7" />
+      <path d="M244 68 Q162 8 80 68" fill="none" stroke="#38bdf8" strokeWidth="1.5" opacity="0.38" />
+      <path d="M244 128 Q162 182 80 128" fill="none" stroke="#38bdf8" strokeWidth="1.5" opacity="0.38" />
+      {/* external direction arrows (N → S, pointing left) */}
+      <path d="M170 18 L162 23 L170 28" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M170 169 L162 174 L170 179" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      {/* coil turns (copper cylinder) */}
+      {turns.map((x, i) => (
+        <ellipse key={i} cx={x} cy={cy} rx={rx} ry={ry} fill="none" stroke="#f59e0b" strokeWidth="3" />
+      ))}
+      {/* leads */}
+      <line x1="92" y1="128" x2="80" y2="152" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
+      <line x1="232" y1="128" x2="244" y2="152" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
+      {/* uniform parallel field inside (S → N, pointing right) */}
+      <line x1="100" y1="88" x2="230" y2="88" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" />
+      <line x1="100" y1="98" x2="230" y2="98" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" />
+      <line x1="100" y1="108" x2="230" y2="108" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" />
+      <path d="M224 83 L234 88 L224 93" fill="none" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M224 93 L234 98 L224 103" fill="none" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M224 103 L234 108 L224 113" fill="none" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      {/* labels */}
+      <text x="258" y="102" fill="#38bdf8" fontSize="12" fontWeight="900">N</text>
+      <text x="56" y="102" fill="#fb7185" fontSize="12" fontWeight="900">S</text>
+      <text x="162" y="191" textAnchor="middle" fill="#7dd3fc" fontSize="10.5" fontWeight="900">uniform field inside</text>
+    </svg>
+  )
+}
+
+/* An electromagnet: a solenoid wound on a soft iron core, which becomes a strong
+   temporary magnet when current flows. */
+export const Electromagnet = () => {
+  const turns = [100, 122, 144, 166, 188, 210]
+  const rx = 8
+  const ry = 28
+  const cy = 96
+  return (
+    <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 320 190" role="img" aria-label="An electromagnet: a solenoid wound on a soft iron core, magnetised when current flows">
+      {/* faint field showing it is now magnetised (N → S) */}
+      <path d="M224 80 Q155 42 86 80" fill="none" stroke="#38bdf8" strokeWidth="1.5" opacity="0.4" />
+      {/* soft iron core */}
+      <rect x="66" y="86" width="178" height="20" rx="6" fill="#64748b" />
+      <text x="155" y="100" textAnchor="middle" fill="#0b1220" fontSize="9.5" fontWeight="900">soft iron core</text>
+      {/* N / S on the core ends */}
+      <text x="252" y="101" fill="#38bdf8" fontSize="12" fontWeight="900">N</text>
+      <text x="52" y="101" fill="#fb7185" fontSize="12" fontWeight="900">S</text>
+      {/* coil turns over the core */}
+      {turns.map((x, i) => (
+        <ellipse key={i} cx={x} cy={cy} rx={rx} ry={ry} fill="none" stroke="#f59e0b" strokeWidth="3" />
+      ))}
+      {/* leads down to the cell */}
+      <line x1="100" y1="123" x2="100" y2="158" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
+      <line x1="210" y1="123" x2="210" y2="158" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
+      <line x1="100" y1="158" x2="138" y2="158" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
+      <line x1="172" y1="158" x2="210" y2="158" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
+      {/* cell */}
+      <line x1="146" y1="148" x2="146" y2="168" stroke="#e2e8f0" strokeWidth="2.5" />
+      <line x1="158" y1="152" x2="158" y2="164" stroke="#e2e8f0" strokeWidth="7" />
+      {/* label */}
+      <text x="160" y="186" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">current ON → electromagnet</text>
+    </svg>
+  )
+}
+
+/* A current-carrying conductor placed in a magnetic field feels a force that is
+   perpendicular to both the current and the field. */
+export const ForceOnConductor = () => (
+  <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 300 185" role="img" aria-label="A current-carrying conductor in a magnetic field experiences a force perpendicular to both">
+    {/* magnet poles */}
+    <rect x="16" y="54" width="36" height="86" rx="4" fill="#fb7185" opacity="0.9" />
+    <rect x="248" y="54" width="36" height="86" rx="4" fill="#38bdf8" opacity="0.9" />
+    <text x="34" y="103" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="900">N</text>
+    <text x="266" y="103" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="900">S</text>
+    {/* field lines (N → S, pointing right) */}
+    <line x1="56" y1="72" x2="242" y2="72" stroke="#64748b" strokeWidth="1.8" />
+    <line x1="56" y1="120" x2="242" y2="120" stroke="#64748b" strokeWidth="1.8" />
+    <path d="M232 67 L242 72 L232 77" fill="none" stroke="#64748b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M232 115 L242 120 L232 125" fill="none" stroke="#64748b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="138" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="800">field N → S</text>
+    {/* conductor (current out of page) */}
+    <circle cx="150" cy="96" r="11" fill="#0b1220" stroke="#facc15" strokeWidth="2.5" />
+    <circle cx="150" cy="96" r="3" fill="#facc15" />
+    <text x="150" y="172" textAnchor="middle" fill="#facc15" fontSize="9.5" fontWeight="900">current ⊙ out of page</text>
+    {/* force arrow (up) */}
+    <line x1="150" y1="84" x2="150" y2="36" stroke="#34d399" strokeWidth="3.5" strokeLinecap="round" />
+    <path d="M142 48 L150 34 L158 48" fill="none" stroke="#34d399" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="172" y="42" fill="#34d399" fontSize="11" fontWeight="900">Force</text>
+  </svg>
+)
+
+/* Fleming's left-hand rule — thumb = force, first finger = field, second finger
+   = current, all mutually perpendicular. */
+export const FlemingLeftHand = () => (
+  <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 300 185" role="img" aria-label="Fleming's left-hand rule: thumb is force, first finger is field, second finger is current, mutually perpendicular">
+    {/* Force — thumb, up */}
+    <line x1="150" y1="100" x2="150" y2="44" stroke="#34d399" strokeWidth="4" strokeLinecap="round" />
+    <path d="M142 56 L150 42 L158 56" fill="none" stroke="#34d399" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="32" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="900">Force (thumb)</text>
+    {/* Field — first finger, left */}
+    <line x1="150" y1="100" x2="66" y2="100" stroke="#38bdf8" strokeWidth="4" strokeLinecap="round" />
+    <path d="M78 92 L64 100 L78 108" fill="none" stroke="#38bdf8" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="58" y="123" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">Field</text>
+    <text x="58" y="136" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="800">first finger</text>
+    {/* Current — second finger, down-right (toward viewer) */}
+    <line x1="150" y1="100" x2="222" y2="150" stroke="#facc15" strokeWidth="4" strokeLinecap="round" />
+    <path d="M206 143 L224 152 L210 158" fill="none" stroke="#facc15" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="232" y="155" fill="#facc15" fontSize="11" fontWeight="900">Current</text>
+    <text x="232" y="168" fill="#facc15" fontSize="8.5" fontWeight="800">middle finger</text>
+    {/* origin */}
+    <circle cx="150" cy="100" r="4" fill="#e2e8f0" />
+  </svg>
+)
+
+/* Right-hand thumb rule: thumb along the current, fingers curl in the field. */
+export const RightHandThumbRule = () => (
+  <svg className="labeled-pulley" style={{ height: 175 }} viewBox="0 0 300 185" role="img" aria-label="Right-hand thumb rule: the thumb points along the current while the fingers curl in the magnetic field direction">
+    {/* wire */}
+    <line x1="150" y1="16" x2="150" y2="172" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    {/* current arrow up */}
+    <path d="M142 30 L150 18 L158 30" fill="none" stroke="#facc15" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    {/* thumb (up, along current) */}
+    <rect x="159" y="50" width="10" height="38" rx="5" fill="#fbbf24" transform="rotate(-8 164 69)" />
+    {/* curling fingers = field (arcs wrapping over the front) */}
+    <path d="M198 104 Q150 82 102 104" fill="none" stroke="#fbbf24" strokeWidth="6.5" strokeLinecap="round" opacity="0.9" />
+    <path d="M200 118 Q150 96 100 118" fill="none" stroke="#fbbf24" strokeWidth="6.5" strokeLinecap="round" opacity="0.72" />
+    <path d="M202 132 Q150 110 98 132" fill="none" stroke="#fbbf24" strokeWidth="6.5" strokeLinecap="round" opacity="0.54" />
+    {/* field direction arrowhead at the fingertips */}
+    <path d="M110 98 L100 104 L111 109" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    {/* labels */}
+    <text x="150" y="12" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">current I · thumb</text>
+    <text x="150" y="182" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="900">fingers curl = field</text>
+  </svg>
+)

@@ -29,6 +29,11 @@ const LOADERS: Record<string, () => Promise<Topic>> = {
   'parallel-resistors': () => import('./parallelResistors').then((m) => m.parallelResistors),
   'heating-effect': () => import('./heatingEffect').then((m) => m.heatingEffect),
   'electric-power': () => import('./electricPower').then((m) => m.electricPower),
+  'magnetic-field': () => import('./magneticField').then((m) => m.magneticField),
+  'straight-wire-field': () => import('./straightWireField').then((m) => m.straightWireField),
+  'circular-loop': () => import('./circularLoop').then((m) => m.circularLoop),
+  'solenoid': () => import('./solenoid').then((m) => m.solenoid),
+  'force-on-conductor': () => import('./forceOnConductor').then((m) => m.forceOnConductor),
 }
 
 /** Fetch a topic's full content on demand (returns null if the id is unknown). */

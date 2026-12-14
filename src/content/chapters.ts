@@ -75,6 +75,16 @@ export const CHAPTERS: Chapter[] = [
     icon: 'bolt',
     accent: '#facc15',
   },
+  {
+    id: 'magnetic-effects',
+    classId: 'class-10',
+    subjectId: 'physics',
+    title: 'Magnetic Effects of Current',
+    subtitle: 'Magnetic fields, field lines, force & domestic circuits',
+    kicker: 'Class 10 Physics',
+    icon: 'force',
+    accent: '#a78bfa',
+  },
 ]
 
 export const chaptersInClass = (classId: string, subjectId?: string) =>
