@@ -158,6 +158,7 @@ const ICONS: Record<string, ReactNode> = {
     </>
   ),
   check: <path d="M20 6 L9 17 l-5 -5" />,
+  'chevron-left': <path d="M14.5 5 L8.5 12 L14.5 19" />,
   atom: (
     <>
       <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />

@@ -36,7 +36,7 @@ export const forceOnConductor: Topic = {
           part="PART 01"
           diagram={<ForceOnConductor />}
           caption={<><Kw c="yellow">current</Kw> + <Kw c="cyan">field</Kw><Dot /><Kw c="emerald">force</Kw></>}
-          footnote="A current wire makes a field; so a magnet pushes back on a current-carrying wire"
+          footnote="Current, field and force are mutually perpendicular — reverse any one and the force flips"
         >
           <Hero eyebrow="MAGNETISM PUSHES BACK" compact>
             Place a <Kw c="yellow">current-carrying wire</Kw> in a <Kw c="cyan">magnetic field</Kw> and

@@ -195,8 +195,11 @@ function DeckView({ topic }: { topic: Topic }) {
   useEffect(() => {
     if (!topic) return
     const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
       if (e.key === 'ArrowRight') setSlide((s) => Math.min(slideCount - 1, s + 1))
       if (e.key === 'ArrowLeft') setSlide((s) => Math.max(0, s - 1))
+      if (e.key === ' ' || e.key.toLowerCase() === 'r') { e.preventDefault(); setSolved((v) => !v) }
       if (e.key.toLowerCase() === 'z') engine.undo()
       if (e.key.toLowerCase() === 't') toggleTools()
       if (e.key === '[') setSize((v) => Math.max(2, v - 0.5))
@@ -496,6 +499,7 @@ function DeckView({ topic }: { topic: Topic }) {
         format={format}
         scale={scale}
         solved={solved}
+        onToggleSolved={() => setSolved((v) => !v)}
         safeZoneOn={safeZoneOn}
         boardRef={boardRef}
         inkRef={inkRef}

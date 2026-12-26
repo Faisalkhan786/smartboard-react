@@ -206,7 +206,7 @@ export default function Home({ student = false }: { student?: boolean }) {
               <div className="dash-head">
                 <nav className="dash-crumb" aria-label="Breadcrumb">
                   <Link to="/" className="crumb-back" aria-label="Back to home">
-                    <span className="crumb-chev" aria-hidden="true">‹</span> Back
+                    <Icon name="chevron-left" size={17} /> Back
                   </Link>
                   <span className="crumb-sep crumb-dot">·</span>
                   <Link to="/" className="crumb-home">Home</Link>

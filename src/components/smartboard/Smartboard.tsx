@@ -12,6 +12,8 @@ interface Props {
   format: Format
   scale: number
   solved: boolean
+  /** toggle the reveal state from inside a slide (self-contained reveal buttons) */
+  onToggleSolved?: () => void
   safeZoneOn: boolean
   children: ReactNode
   boardRef: RefObject<HTMLDivElement>
@@ -35,6 +37,7 @@ export default function Smartboard({
   format,
   scale,
   solved,
+  onToggleSolved,
   safeZoneOn,
   children,
   boardRef,
@@ -122,7 +125,7 @@ export default function Smartboard({
           style={{ width: boardW, height: boardH, transform: `scale(${scale})` }}
         >
           <div className="slides-root">
-            <SlideProvider value={{ solved, image, imageSlot, uploading }}>
+            <SlideProvider value={{ solved, toggleSolved: onToggleSolved, image, imageSlot, uploading }}>
               <div
                 key={slideKey}
                 className={'slide active' + (solved ? ' solved' : '') + (landscape ? ' landscape' : '')}

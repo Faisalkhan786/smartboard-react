@@ -37,12 +37,16 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
   const [uploading, setUploading] = useState(false)
   const [isFull, setIsFull] = useState(false)
   const [idle, setIdle] = useState(false)
+  const [solved, setSolved] = useState(false)
 
   // pen tools
   const [penOn, setPenOn] = useState(false)
   const [mode, setMode] = useState<PenMode>('pen')
   const [color, setColor] = useState('#facc15')
   const [size] = useState(2)
+
+  // topic jump menu
+  const [menuOpen, setMenuOpen] = useState(false)
 
   const boardRef = useRef<HTMLDivElement>(null)
   const inkRef = useRef<HTMLCanvasElement>(null)
@@ -57,6 +61,12 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
   const safe = Math.min(slide, Math.max(0, count - 1))
   const active = deck.slides[safe]
   const activeKey = active?.key ?? 'os-intro'
+
+  // topic sections (for the jump menu) — one per `os-sec-*` divider
+  const topics = deck.slides
+    .map((s, i) => ({ key: s.key, title: s.navTitle, i }))
+    .filter((s) => s.key.startsWith('os-sec-'))
+  const currentTopic = topics.filter((t) => t.i <= safe).pop()
 
   useEffect(() => {
     let on = true
@@ -87,6 +97,7 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
   }, [format])
 
   useEffect(() => { engine.setActiveSlide(activeKey) }, [activeKey, engine])
+  useEffect(() => { setSolved(false) }, [activeKey])
 
   // Track real fullscreen state (Esc / F11 can change it too)
   useEffect(() => {
@@ -136,9 +147,19 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase()
+      const target = e.target
+      const isEditable = target instanceof HTMLElement && (
+        target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+      )
+      if (e.code === 'Space' && !isEditable && !(target instanceof HTMLButtonElement)) {
+        e.preventDefault()
+        setSolved((v) => !v)
+        return
+      }
       if (e.key === 'ArrowRight') { setSlide((s) => Math.min(count - 1, s + 1)); return }
       if (e.key === 'ArrowLeft') { setSlide((s) => Math.max(0, s - 1)); return }
       if (k === 'p') togglePen()
+      else if (k === 'r') setSolved((v) => !v)
       else if (k === 'e') pickEraser()
       else if (k === 'c') engine.clear()
       else if (k === 'f') toggleFull()
@@ -236,11 +257,32 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" /></svg>
         )}
       </button>
+      <button className="os-icon-btn os-topics-btn" onClick={() => setMenuOpen((v) => !v)} aria-label="Jump to topic" data-tip="Topics" aria-expanded={menuOpen}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
+      </button>
+      {menuOpen && (
+        <>
+          <div className="os-menu-backdrop" onClick={() => setMenuOpen(false)} />
+          <nav className="os-topics-menu" aria-label="Topics">
+            <div className="os-topics-head">Jump to topic</div>
+            {topics.map((t) => (
+              <button
+                key={t.i}
+                className={'os-topic-row' + (currentTopic?.i === t.i ? ' current' : '')}
+                onClick={() => { setSlide(t.i); setMenuOpen(false) }}
+              >
+                {t.title}
+              </button>
+            ))}
+          </nav>
+        </>
+      )}
 
       <Smartboard
         format={format}
         scale={scale}
-        solved={false}
+        solved={solved}
+        onToggleSolved={() => setSolved((v) => !v)}
         safeZoneOn={false}
         boardRef={boardRef}
         inkRef={inkRef}

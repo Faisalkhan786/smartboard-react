@@ -2,15 +2,14 @@ import type { Topic } from '../types'
 import {
   Hero,
   SectionHead,
-  PracticeMarker,
   Dot,
-  TakeawayCard,
   FormulaCard,
   WorkedExample,
   GivenRow,
   Divider,
   Calculation,
   RevealPad,
+  DerivationBox,
   DefinitionStack,
   DefinitionCard,
   Kw,
@@ -62,9 +61,20 @@ export const heatingEffect: Topic = {
           title="JOULE'S LAW"
           part="PART 02"
           main={
-            <FormulaCard note="Heat produced in a resistor">
-              H = I² R t
-            </FormulaCard>
+            <DerivationBox
+              goal="H = I² R t"
+              givens={[
+                { label: <Kw c="cyan">Potential diff</Kw>, value: 'V = W / Q' },
+                { label: <Kw c="coral">Charge</Kw>, value: 'Q = I·t' },
+                { label: <Kw c="yellow">Ohm's law</Kw>, value: 'V = I·R' },
+              ]}
+            >
+              <Calculation>W = V·Q   (from V = W/Q)</Calculation>
+              <Calculation>= (I·R)(I·t)</Calculation>
+              <Calculation>
+                H = W = <Kw c="emerald">I² R t</Kw>
+              </Calculation>
+            </DerivationBox>
           }
           aside={
             <>
@@ -82,78 +92,8 @@ export const heatingEffect: Topic = {
               </DefinitionStack>
             </>
           }
-          footnote="H = VIt and V = IR  →  H = I² R t"
+          footnote="Tap ✨ Reveal derivation · H = VIt with V = IR gives H = I²Rt"
         />
-      ),
-    },
-    {
-      navTitle: 'What Heat Depends On',
-      render: () => (
-        <SplitSlide
-          kicker="Class 10 Physics · Electricity"
-          title="WHAT HEAT DEPENDS ON"
-          part="PART 03"
-          main={
-            <FormulaCard note="Current matters most — it is squared">
-              H ∝ I²
-            </FormulaCard>
-          }
-          aside={
-            <>
-              <SectionHead num="01" title="Joule's Law Says" />
-              <TakeawayCard title="HEAT H IS PROPORTIONAL TO">
-                <div>
-                  <Kw c="yellow">I²</Kw> — double the current → <b>4× the heat</b>
-                </div>
-                <div>
-                  <Kw c="cyan">R</Kw> — bigger resistance → more heat (same current)
-                </div>
-                <div>
-                  <Kw c="emerald">t</Kw> — longer time → more heat
-                </div>
-              </TakeawayCard>
-            </>
-          }
-          footnote="Because current is squared, a small rise in current gives a big rise in heat"
-        />
-      ),
-    },
-    {
-      navTitle: 'Applications',
-      render: () => (
-        <SplitSlide
-          kicker="Class 10 Physics · Everyday Use"
-          title="WHERE IT'S USED"
-          part="PART 04"
-          main={
-            <FormulaCard note="Joule heating at work">
-              heat → warmth, light, safety
-            </FormulaCard>
-          }
-          aside={
-            <>
-              <SectionHead num="01" title="Real Devices" />
-              <TakeawayCard title="APPLICATIONS">
-                <div>
-                  <Kw c="coral">Heating</Kw> — iron, toaster, oven, kettle, room heater
-                </div>
-                <div>
-                  <Kw c="yellow">Bulb</Kw> — tungsten filament glows white-hot → light
-                </div>
-                <div>
-                  <Kw c="cyan">Fuse</Kw> — melts on high current → breaks the circuit (safety)
-                </div>
-              </TakeawayCard>
-            </>
-          }
-          footnote="A fuse is connected in series · tungsten is chosen for its very high melting point"
-        />
-      ),
-    },
-    {
-      navTitle: '— Practice Time —',
-      render: () => (
-        <PracticeMarker sub="Concept done — now let's use H = I² R t." />
       ),
     },
     {
@@ -162,7 +102,7 @@ export const heatingEffect: Topic = {
         <SplitSlide
           kicker="Class 10 Physics · Solve It"
           title="NUMERICAL"
-          part="PART 05"
+          part="PART 03"
           main={
             <FormulaCard note="Joule's law of heating">
               H = I² R t

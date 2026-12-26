@@ -17,7 +17,7 @@ import {
   Kw,
 } from '../../components/slide/primitives'
 import { DiagramSlide, SplitSlide } from '../../components/slide/templates'
-import { ElectricCircuit } from '../../components/diagrams/diagrams'
+import { ChargeFlowCircuit, ElectricCircuit } from '../../components/diagrams/diagrams'
 
 export const electricCurrent: Topic = {
   id: 'electric-current',
@@ -36,7 +36,7 @@ export const electricCurrent: Topic = {
           kicker="Class 10 Physics · Electricity"
           title="ELECTRIC CURRENT"
           part="PART 01"
-          diagram={<ElectricCircuit />}
+          diagram={<ChargeFlowCircuit />}
           caption={<><Kw c="cyan">charge flows</Kw><Dot /><Kw c="yellow">through a conductor</Kw></>}
           footnote="Just like flowing water makes a water current — flowing charge makes an electric current"
         >

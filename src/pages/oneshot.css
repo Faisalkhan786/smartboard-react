@@ -11,6 +11,23 @@
     #060910;
 }
 
+/* Keep worked solutions balanced inside the One Shot landscape card. */
+.oneshot-shell .slide.landscape .worked-example .open-calc-pad {
+  padding: 10px 14px;
+  overflow: hidden;
+}
+.oneshot-shell .slide.landscape .calc-solution {
+  overflow: hidden;
+  gap: 7px;
+}
+.oneshot-shell .slide.landscape .calc-solution .calculation {
+  font-size: 16px;
+  line-height: 1.2;
+}
+.oneshot-shell .slide.landscape .calc-solution .kw-emerald {
+  padding: 3px 11px;
+}
+
 /* top-left icon buttons: exit + fullscreen */
 .os-icon-btn {
   position: fixed;
@@ -31,6 +48,59 @@
 .os-icon-btn:hover { color: #fff; border-color: var(--accent-cyan); }
 .os-exit { left: 16px; }
 .os-full { left: 64px; }
+.os-topics-btn { left: 112px; }
+
+/* ---- topic jump menu ---- */
+.os-menu-backdrop { position: fixed; inset: 0; z-index: 140; }
+.os-topics-menu {
+  position: fixed;
+  top: 60px;
+  left: 16px;
+  z-index: 150;
+  width: 288px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: 8px;
+  background: rgba(10, 15, 26, 0.97);
+  border: 1px solid #263552;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: osMenuIn 0.15s ease;
+}
+@keyframes osMenuIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.os-topics-head {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 6px 10px 8px;
+}
+.os-topic-row {
+  text-align: left;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  color: #cbd5e1;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.os-topic-row:hover { background: #162033; color: #fff; }
+.os-topic-row.current {
+  background: color-mix(in srgb, var(--accent-cyan) 16%, transparent);
+  color: #fff;
+}
 
 /* prev / next */
 .os-arrow {

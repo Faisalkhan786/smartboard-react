@@ -172,9 +172,9 @@
   margin-bottom: 12px;
 }
 .deck-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  display: block;
+  min-width: 0;
+  flex: 0 1 auto;
   background: #162033;
   border: 1px solid #263552;
   color: #cbd5e1;
@@ -184,11 +184,13 @@
   padding: 5px 10px;
   border-radius: 9px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: all 0.15s ease;
 }
 .deck-back:hover { color: #fff; border-color: var(--topic-accent, var(--accent-cyan)); }
 
-.deck-nav-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.deck-nav-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1 1 auto; }
 .deck-home {
   display: inline-flex; align-items: center; justify-content: center;
   width: 28px; height: 26px; flex: none;

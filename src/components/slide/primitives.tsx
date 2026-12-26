@@ -156,9 +156,9 @@ export const TakeawayCard = ({
   </div>
 )
 
-export const Footnote = ({ children }: { children: ReactNode }) => (
-  <div className="slide-footnote">{children}</div>
-)
+export const Footnote = ({ children }: { children: ReactNode }) => {
+  return <div className="slide-footnote">{children}</div>
+}
 
 export const FormulaCard = ({
   label = 'FORMULA',
@@ -198,16 +198,58 @@ export const Calculation = ({ children }: { children: ReactNode }) => (
 )
 
 /** Content inside appears only when the deck's "Reveal Solution" is on (.solved on the slide). */
-export const RevealPad = ({ children }: { children: ReactNode }) => (
-  <div className="open-calc-pad">
-    <div className="calc-hint" aria-hidden="true">
-      <span className="calc-hint-spark">✨</span>
-      <span className="calc-hint-title">Reveal Solution</span>
-      <span className="calc-hint-sub">tap ✨ to see the steps</span>
+export const RevealPad = ({ children }: { children: ReactNode }) => {
+  const { solved, toggleSolved } = useSlide()
+  return (
+    <div className="open-calc-pad">
+      <div className="calc-solution" aria-hidden={!solved}>
+        {children}
+      </div>
+      <button type="button" className="calc-reveal-btn" onClick={toggleSolved} aria-pressed={solved}>
+        <span className="calc-reveal-ico" aria-hidden="true">✨</span>
+        {solved ? 'Hide Solution' : 'Reveal Solution'}
+      </button>
     </div>
-    <div className="calc-solution">{children}</div>
-  </div>
-)
+  )
+}
+
+/**
+ * A self-contained derivation card: shows the known relations (givens), then a
+ * button that reveals the step-by-step derivation IN THE SAME box. The reveal is
+ * driven by the slide's shared `solved` state (toolbar / dock / keyboard all
+ * toggle it too), so it works in every deck — studio, one-shot and student.
+ */
+export const DerivationBox = ({
+  goal,
+  givens,
+  children,
+}: {
+  goal?: ReactNode
+  givens: { label: ReactNode; value: ReactNode }[]
+  children: ReactNode
+}) => {
+  const { solved, toggleSolved } = useSlide()
+  return (
+    <div className={'derivation-box' + (solved ? ' revealed' : '')}>
+      {goal && <div className="deriv-goal">{goal}</div>}
+      <div className="deriv-givens">
+        {givens.map((g, i) => (
+          <div className="deriv-given" key={i}>
+            <span className="deriv-g-label">{g.label}</span>
+            <span className="deriv-g-value">{g.value}</span>
+          </div>
+        ))}
+      </div>
+      <div className="deriv-steps" aria-hidden={!solved}>
+        {children}
+      </div>
+      <button type="button" className="deriv-btn" onClick={toggleSolved} aria-pressed={solved}>
+        <span className="deriv-btn-ico" aria-hidden="true">✨</span>
+        {solved ? 'Hide derivation' : 'Reveal derivation'}
+      </button>
+    </div>
+  )
+}
 
 export const DefinitionStack = ({ children }: { children: ReactNode }) => (
   <div className="definition-stack">{children}</div>

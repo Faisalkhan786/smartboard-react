@@ -771,6 +771,105 @@ export const ElectricCircuit = () => (
   </svg>
 )
 
+/* Intro circuit with moving electrons, sized to the same diagram slot as
+   ElectricCircuit so the first slide keeps its existing layout. */
+export const ChargeFlowCircuit = () => (
+  <svg className="labeled-pulley" style={{ height: 165 }} viewBox="0 8 300 148" role="img" aria-label="A closed circuit with a cell, bulb and closed switch; electrons move from the negative terminal through the wire and bulb to the positive terminal">
+    <defs>
+      <linearGradient id="charge-wire-horizontal" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="55">
+        <stop offset="0" stopColor="#a9bad0" />
+        <stop offset="0.42" stopColor="#647b98" />
+        <stop offset="1" stopColor="#34445e" />
+      </linearGradient>
+      <linearGradient id="charge-wire-vertical" gradientUnits="userSpaceOnUse" x1="45" y1="0" x2="55" y2="0">
+        <stop offset="0" stopColor="#a9bad0" />
+        <stop offset="0.42" stopColor="#647b98" />
+        <stop offset="1" stopColor="#34445e" />
+      </linearGradient>
+      <linearGradient id="charge-wire-bottom" gradientUnits="userSpaceOnUse" x1="0" y1="125" x2="0" y2="135">
+        <stop offset="0" stopColor="#a9bad0" />
+        <stop offset="0.42" stopColor="#647b98" />
+        <stop offset="1" stopColor="#34445e" />
+      </linearGradient>
+      <linearGradient id="charge-wire-right" gradientUnits="userSpaceOnUse" x1="245" y1="0" x2="255" y2="0">
+        <stop offset="0" stopColor="#a9bad0" />
+        <stop offset="0.42" stopColor="#647b98" />
+        <stop offset="1" stopColor="#34445e" />
+      </linearGradient>
+      <radialGradient id="charge-bulb-glass" cx="36%" cy="30%" r="75%">
+        <stop offset="0" stopColor="#fff8cf" />
+        <stop offset="0.28" stopColor="#facc15" />
+        <stop offset="1" stopColor="#a85c08" />
+      </radialGradient>
+      <radialGradient id="charge-marker-glow" cx="32%" cy="28%" r="75%">
+        <stop offset="0" stopColor="#e0f2fe" />
+        <stop offset="0.38" stopColor="#38bdf8" />
+        <stop offset="1" stopColor="#0369a1" />
+      </radialGradient>
+      <linearGradient id="charge-cell-metal" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="132" y2="0">
+        <stop offset="0" stopColor="#64748b" />
+        <stop offset="0.48" stopColor="#f8fafc" />
+        <stop offset="1" stopColor="#94a3b8" />
+      </linearGradient>
+      <filter id="charge-soft-shadow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
+        <feOffset dy="2" result="offset" />
+        <feComponentTransfer><feFuncA type="linear" slope="0.45" /></feComponentTransfer>
+        <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+      <filter id="charge-soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+    {/* closed wire loop, with a gap for the bulb and cell */}
+    <g strokeWidth="5" strokeLinecap="round" filter="url(#charge-soft-shadow)">
+      <line x1="50" y1="50" x2="128" y2="50" stroke="url(#charge-wire-horizontal)" />
+      <line x1="172" y1="50" x2="250" y2="50" stroke="url(#charge-wire-horizontal)" />
+      <line x1="50" y1="50" x2="50" y2="130" stroke="url(#charge-wire-vertical)" />
+      <line x1="250" y1="50" x2="250" y2="130" stroke="url(#charge-wire-right)" />
+      <line x1="250" y1="130" x2="212" y2="130" stroke="url(#charge-wire-bottom)" />
+      <line x1="180" y1="130" x2="126" y2="130" stroke="url(#charge-wire-bottom)" />
+      <line x1="114" y1="130" x2="50" y2="130" stroke="url(#charge-wire-bottom)" />
+    </g>
+
+    {/* bulb in series */}
+    <circle cx="150" cy="50" r="22" fill="#facc15" opacity="0.12" filter="url(#charge-soft-glow)" />
+    <circle cx="150" cy="50" r="16" fill="url(#charge-bulb-glass)" stroke="#fde68a" strokeWidth="3" filter="url(#charge-soft-shadow)" />
+    <path d="M142 50 L147 42 L153 58 L158 50" fill="none" stroke="#fff7c2" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="28" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">BULB</text>
+
+    {/* cell: long plate is positive, short plate is negative */}
+    <rect x="112" y="118" width="4" height="24" rx="1" fill="#f8fafc" />
+    <rect x="122" y="124" width="9" height="12" rx="1" fill="#cbd5e1" />
+    <text x="106" y="116" textAnchor="middle" fill="#94a3b8" fontSize="12" fontWeight="900">+</text>
+    <text x="135" y="117" textAnchor="middle" fill="#94a3b8" fontSize="13" fontWeight="900">−</text>
+
+    {/* closed switch (plug key) */}
+    <circle cx="188" cy="130" r="4" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
+    <circle cx="204" cy="130" r="4" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
+    <line x1="188" y1="130" x2="204" y2="130" stroke="#e2e8f0" strokeWidth="3" strokeLinecap="round" />
+
+    {/* electron direction in a metal wire: negative terminal to positive */}
+    <path d="M188 124 L200 130 L188 136" fill="none" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M244 94 L250 82 L256 94" fill="none" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M112 44 L100 50 L112 56" fill="none" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M44 88 L50 100 L56 88" fill="none" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+
+    {/* moving charge carriers */}
+    <circle r="5" fill="url(#charge-marker-glow)" stroke="#bae6fd" strokeWidth="1.2" filter="url(#charge-soft-glow)">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M126 130 L250 130 L250 50 L172 50 L128 50 L50 50 L50 130 L114 130" />
+    </circle>
+    <circle r="5" fill="url(#charge-marker-glow)" stroke="#bae6fd" strokeWidth="1.2" filter="url(#charge-soft-glow)">
+      <animateMotion dur="4s" begin="-1.3s" repeatCount="indefinite" path="M126 130 L250 130 L250 50 L172 50 L128 50 L50 50 L50 130 L114 130" />
+    </circle>
+    <circle r="5" fill="url(#charge-marker-glow)" stroke="#bae6fd" strokeWidth="1.2" filter="url(#charge-soft-glow)">
+      <animateMotion dur="4s" begin="-2.6s" repeatCount="indefinite" path="M126 130 L250 130 L250 50 L172 50 L128 50 L50 50 L50 130 L114 130" />
+    </circle>
+    <text x="150" y="105" textAnchor="middle" fill="#38bdf8" fontSize="10" fontWeight="900">e⁻ FLOW</text>
+  </svg>
+)
+
 /* Water analogy: water flows from a HIGH level to a LOW level through a pipe,
    just as charge is driven by a potential difference. */
 export const WaterAnalogy = () => (
@@ -1332,31 +1431,37 @@ export const Electromagnet = () => {
   )
 }
 
-/* A current-carrying conductor placed in a magnetic field feels a force that is
-   perpendicular to both the current and the field. */
-export const ForceOnConductor = () => (
-  <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 300 185" role="img" aria-label="A current-carrying conductor in a magnetic field experiences a force perpendicular to both">
-    {/* magnet poles */}
-    <rect x="16" y="54" width="36" height="86" rx="4" fill="#fb7185" opacity="0.9" />
-    <rect x="248" y="54" width="36" height="86" rx="4" fill="#38bdf8" opacity="0.9" />
-    <text x="34" y="103" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="900">N</text>
-    <text x="266" y="103" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="900">S</text>
-    {/* field lines (N → S, pointing right) */}
-    <line x1="56" y1="72" x2="242" y2="72" stroke="#64748b" strokeWidth="1.8" />
-    <line x1="56" y1="120" x2="242" y2="120" stroke="#64748b" strokeWidth="1.8" />
-    <path d="M232 67 L242 72 L232 77" fill="none" stroke="#64748b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M232 115 L242 120 L232 125" fill="none" stroke="#64748b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    <text x="150" y="138" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="800">field N → S</text>
-    {/* conductor (current out of page) */}
-    <circle cx="150" cy="96" r="11" fill="#0b1220" stroke="#facc15" strokeWidth="2.5" />
-    <circle cx="150" cy="96" r="3" fill="#facc15" />
-    <text x="150" y="172" textAnchor="middle" fill="#facc15" fontSize="9.5" fontWeight="900">current ⊙ out of page</text>
-    {/* force arrow (up) */}
-    <line x1="150" y1="84" x2="150" y2="36" stroke="#34d399" strokeWidth="3.5" strokeLinecap="round" />
-    <path d="M142 48 L150 34 L158 48" fill="none" stroke="#34d399" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-    <text x="172" y="42" fill="#34d399" fontSize="11" fontWeight="900">Force</text>
-  </svg>
-)
+/* The clean textbook picture: a straight wire carries current to the right
+   through a field that points into the page (⊗) — it feels an upward force.
+   Current, field and force are mutually perpendicular. */
+export const ForceOnConductor = () => {
+  const xs = [42, 80, 118, 182, 220, 258]
+  const ys = [50, 72, 122, 144]
+  const field: Array<[number, number]> = []
+  for (const y of ys) for (const x of xs) field.push([x, y])
+  return (
+    <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 300 185" role="img" aria-label="A straight wire carrying current to the right in a magnetic field pointing into the page feels an upward force">
+      {/* magnetic field into the page (⊗ grid) */}
+      {field.map(([x, y], i) => (
+        <g key={i} stroke="#60a5fa" strokeWidth="1.4" opacity="0.6">
+          <circle cx={x} cy={y} r="5.5" fill="none" />
+          <line x1={x - 3.8} y1={y - 3.8} x2={x + 3.8} y2={y + 3.8} />
+          <line x1={x + 3.8} y1={y - 3.8} x2={x - 3.8} y2={y + 3.8} />
+        </g>
+      ))}
+      {/* the wire carrying current to the right */}
+      <line x1="24" y1="97" x2="262" y2="97" stroke="#f59e0b" strokeWidth="4.5" strokeLinecap="round" />
+      <path d="M252 90 L268 97 L252 104" fill="none" stroke="#facc15" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="60" y="114" fill="#facc15" fontSize="10.5" fontWeight="900">current I →</text>
+      {/* force (up) */}
+      <line x1="150" y1="90" x2="150" y2="36" stroke="#34d399" strokeWidth="4" strokeLinecap="round" />
+      <path d="M141 50 L150 34 L159 50" fill="none" stroke="#34d399" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="162" y="44" fill="#34d399" fontSize="12" fontWeight="900">Force</text>
+      {/* field label */}
+      <text x="150" y="178" textAnchor="middle" fill="#60a5fa" fontSize="10" fontWeight="900">⊗ field into the page</text>
+    </svg>
+  )
+}
 
 /* Fleming's left-hand rule — thumb = force, first finger = field, second finger
    = current, all mutually perpendicular. */
@@ -1378,6 +1483,113 @@ export const FlemingLeftHand = () => (
     <text x="232" y="168" fill="#facc15" fontSize="8.5" fontWeight="800">middle finger</text>
     {/* origin */}
     <circle cx="150" cy="100" r="4" fill="#e2e8f0" />
+  </svg>
+)
+
+/* A domestic circuit: live, neutral and earth wires, a fuse on the live wire,
+   and appliances connected in parallel across live and neutral. */
+export const DomesticCircuit = () => (
+  <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 320 190" role="img" aria-label="A domestic circuit with live, neutral and earth wires and appliances connected in parallel">
+    {/* live wire (red) with a fuse */}
+    <line x1="58" y1="48" x2="296" y2="48" stroke="#fb7185" strokeWidth="3.5" strokeLinecap="round" />
+    <rect x="70" y="42" width="26" height="12" rx="2" fill="#0b1220" stroke="#facc15" strokeWidth="2" />
+    <text x="83" y="34" textAnchor="middle" fill="#facc15" fontSize="8.5" fontWeight="800">fuse</text>
+    <text x="52" y="52" textAnchor="end" fill="#fb7185" fontSize="10" fontWeight="900">Live</text>
+    {/* neutral wire (grey) */}
+    <line x1="58" y1="128" x2="296" y2="128" stroke="#cbd5e1" strokeWidth="3.5" strokeLinecap="round" />
+    <text x="52" y="132" textAnchor="end" fill="#cbd5e1" fontSize="10" fontWeight="900">Neutral</text>
+    {/* appliances in parallel */}
+    <line x1="150" y1="48" x2="150" y2="72" stroke="#e2e8f0" strokeWidth="2" />
+    <circle cx="150" cy="88" r="16" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+    <path d="M143 83 L157 93 M157 83 L143 93" stroke="#38bdf8" strokeWidth="1.8" />
+    <line x1="150" y1="104" x2="150" y2="128" stroke="#e2e8f0" strokeWidth="2" />
+    <line x1="230" y1="48" x2="230" y2="72" stroke="#e2e8f0" strokeWidth="2" />
+    <circle cx="230" cy="88" r="16" fill="none" stroke="#34d399" strokeWidth="2.5" />
+    <path d="M223 83 L237 93 M237 83 L223 93" stroke="#34d399" strokeWidth="1.8" />
+    <line x1="230" y1="104" x2="230" y2="128" stroke="#e2e8f0" strokeWidth="2" />
+    {/* supply label */}
+    <text x="214" y="36" textAnchor="middle" fill="#facc15" fontSize="10" fontWeight="900">220 V · 50 Hz AC</text>
+    {/* earth wire (green) to ground */}
+    <line x1="58" y1="158" x2="266" y2="158" stroke="#34d399" strokeWidth="3" strokeLinecap="round" />
+    <text x="52" y="162" textAnchor="end" fill="#34d399" fontSize="10" fontWeight="900">Earth</text>
+    <line x1="266" y1="152" x2="266" y2="166" stroke="#34d399" strokeWidth="2" />
+    <line x1="257" y1="166" x2="275" y2="166" stroke="#34d399" strokeWidth="2" />
+    <line x1="260" y1="171" x2="272" y2="171" stroke="#34d399" strokeWidth="2" />
+    <line x1="263" y1="176" x2="269" y2="176" stroke="#34d399" strokeWidth="2" />
+    <text x="150" y="186" textAnchor="middle" fill="#94a3b8" fontSize="9" fontWeight="800">appliances in parallel</text>
+  </svg>
+)
+
+/* Earthing: the metal body of an appliance is joined to the earth wire, which
+   runs to a plate deep in the ground — leakage current escapes safely. */
+export const Earthing = () => (
+  <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 300 185" role="img" aria-label="An appliance metal body connected to the earth wire running to a plate in the ground for safety">
+    {/* live & neutral into the appliance */}
+    <line x1="120" y1="22" x2="120" y2="54" stroke="#fb7185" strokeWidth="3" strokeLinecap="round" />
+    <line x1="150" y1="22" x2="150" y2="54" stroke="#cbd5e1" strokeWidth="3" strokeLinecap="round" />
+    <text x="120" y="16" textAnchor="middle" fill="#fb7185" fontSize="8.5" fontWeight="800">Live</text>
+    <text x="150" y="16" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="800">Neutral</text>
+    {/* appliance metal body */}
+    <rect x="86" y="54" width="128" height="56" rx="6" fill="#64748b" stroke="#94a3b8" strokeWidth="2" />
+    <text x="150" y="86" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontWeight="900">metal body</text>
+    {/* earth wire from body to ground */}
+    <line x1="200" y1="110" x2="200" y2="150" stroke="#34d399" strokeWidth="3" strokeLinecap="round" />
+    <text x="236" y="134" fill="#34d399" fontSize="9.5" fontWeight="900">earth wire</text>
+    {/* ground plate symbol */}
+    <line x1="178" y1="150" x2="222" y2="150" stroke="#34d399" strokeWidth="2.5" />
+    <line x1="184" y1="157" x2="216" y2="157" stroke="#34d399" strokeWidth="2.5" />
+    <line x1="190" y1="164" x2="210" y2="164" stroke="#34d399" strokeWidth="2.5" />
+    <line x1="196" y1="171" x2="204" y2="171" stroke="#34d399" strokeWidth="2.5" />
+    {/* label */}
+    <text x="150" y="182" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="800">leakage current → earth → no shock</text>
+  </svg>
+)
+
+/* A three-pin plug — earth pin on top (bigger), live and neutral below, each in
+   its wire colour: live red, neutral black/grey, earth green. */
+export const ThreePinPlug = () => (
+  <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 300 185" role="img" aria-label="A three-pin plug: earth pin on top, live and neutral pins below, each in its wire colour">
+    {/* pins (drawn before the body so the body covers their base) */}
+    <rect x="141" y="18" width="18" height="36" rx="3" fill="#34d399" />
+    <rect x="106" y="30" width="15" height="28" rx="3" fill="#fb7185" />
+    <rect x="179" y="30" width="15" height="28" rx="3" fill="#cbd5e1" />
+    {/* plug body */}
+    <rect x="88" y="52" width="124" height="84" rx="18" fill="#1f2937" stroke="#64748b" strokeWidth="2.5" />
+    {/* cable out the bottom */}
+    <rect x="138" y="134" width="24" height="26" rx="6" fill="#334155" />
+    <line x1="150" y1="160" x2="150" y2="176" stroke="#334155" strokeWidth="14" strokeLinecap="round" />
+    {/* labels */}
+    <text x="150" y="12" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="900">Earth</text>
+    <text x="92" y="28" textAnchor="middle" fill="#fb7185" fontSize="9.5" fontWeight="900">Live</text>
+    <text x="208" y="28" textAnchor="middle" fill="#cbd5e1" fontSize="9.5" fontWeight="900">Neutral</text>
+    <text x="150" y="100" textAnchor="middle" fill="#94a3b8" fontSize="11" fontWeight="800">3-pin plug</text>
+  </svg>
+)
+
+/* A fuse — a thin wire that stays intact at normal current but melts and breaks
+   the circuit when the current is too high (overload / short-circuit). */
+export const FuseDiagram = () => (
+  <svg className="labeled-pulley" style={{ height: 180 }} viewBox="0 0 300 185" role="img" aria-label="A fuse: its thin wire stays intact at normal current but melts and breaks when the current is too high">
+    {/* Fuse 1 — normal */}
+    <rect x="70" y="48" width="160" height="26" rx="6" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />
+    <rect x="62" y="52" width="16" height="18" rx="3" fill="#94a3b8" />
+    <rect x="222" y="52" width="16" height="18" rx="3" fill="#94a3b8" />
+    <line x1="78" y1="61" x2="222" y2="61" stroke="#facc15" strokeWidth="2" />
+    <text x="150" y="40" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="900">normal → wire intact</text>
+    {/* Fuse 2 — blown */}
+    <rect x="70" y="118" width="160" height="26" rx="6" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />
+    <rect x="62" y="122" width="16" height="18" rx="3" fill="#94a3b8" />
+    <rect x="222" y="122" width="16" height="18" rx="3" fill="#94a3b8" />
+    {/* broken wire with a gap + melt blobs */}
+    <line x1="78" y1="131" x2="138" y2="131" stroke="#fb7185" strokeWidth="2" />
+    <line x1="162" y1="131" x2="222" y2="131" stroke="#fb7185" strokeWidth="2" />
+    <circle cx="140" cy="131" r="2.6" fill="#fb7185" />
+    <circle cx="160" cy="131" r="2.6" fill="#fb7185" />
+    {/* spark */}
+    <path d="M147 123 L151 131 L145 133 L153 141" fill="none" stroke="#facc15" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="150" y="110" textAnchor="middle" fill="#fb7185" fontSize="10" fontWeight="900">overload → wire melts & breaks</text>
+    {/* bottom label */}
+    <text x="150" y="172" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="800">the fuse breaks the circuit to protect it</text>
   </svg>
 )
 

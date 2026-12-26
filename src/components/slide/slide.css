@@ -60,9 +60,8 @@
   display: flex;
   flex-direction: column;
 }
-/* the reveal pad fills the bounded space left in the card — NO rigid 205px that
-   overflows the card and spills onto the footnote in 16:9 */
-.slide.landscape .worked-example .open-calc-pad { flex: 1 1 auto; min-height: 0; padding: 12px 16px; }
+/* In landscape, the reveal pad uses the space already bounded by its card. */
+.slide.landscape .worked-example .open-calc-pad { flex: 1 1 auto; height: auto; min-height: 0; padding: 12px 16px; justify-content: center; }
 .slide.landscape .given-row { font-size: 16px; padding: 5px 0; }
 .slide.landscape .calculation { font-size: 21px; }
 .slide.landscape .diagram-card { padding: 0; }
@@ -460,9 +459,13 @@
 .given-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 18px; font-weight: 850; }
 .worked-divider { height: 1px; margin: 11px 0; background: #334155; }
 .calculation { text-align: center; color: var(--text-white); font-size: 28px; font-weight: 900; }
+/* Reveal box — compact when hidden (just a button, no empty void), expands the
+   solution IN PLACE on reveal. Matches the DerivationBox feel. */
 .open-calc-pad {
   position: relative;
-  min-height: 205px;
+  box-sizing: border-box;
+  height: 205px;
+  flex: 0 0 205px;
   border: 1.5px dashed color-mix(in srgb, var(--accent-cyan) 40%, transparent);
   background: rgba(6, 9, 17, 0.5);
   border-radius: var(--radius-inner);
@@ -471,6 +474,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  overflow: hidden;
   gap: 10px;
 }
 /* once revealed, the inviting dashed outline becomes a clean solid frame */
@@ -478,25 +483,48 @@
   border-style: solid;
   border-color: var(--border-subtle);
 }
-/* hidden state → an inviting "tap to reveal" prompt instead of an empty void */
-.calc-hint {
-  position: absolute;
-  inset: 0;
+.calc-solution {
+  align-self: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 6px;
-  text-align: center;
-  opacity: 1;
-  transition: opacity 0.25s ease;
+  gap: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
 }
-.slide.solved .calc-hint { opacity: 0; pointer-events: none; }
-.calc-hint-spark { font-size: 26px; line-height: 1; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45)); }
-.calc-hint-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; color: var(--accent-cyan); }
-.calc-hint-sub { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: #5b6880; }
-.calc-solution { opacity: 0; transition: opacity 0.25s ease; display: flex; flex-direction: column; gap: 10px; }
-.slide.solved .calc-solution { opacity: 1; }
+.slide.solved .calc-solution {
+  max-height: 100%;
+  opacity: 1;
+}
+.calc-solution .calculation { font-size: 18px; line-height: 1.2; }
+.calc-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #061018;
+  background: linear-gradient(135deg, var(--accent-cyan), #22d3ee);
+  border: none;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--accent-cyan) 80%, transparent);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.calc-reveal-btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
+.calc-reveal-ico { font-size: 13px; }
+.slide.solved .calc-reveal-btn {
+  color: #cbd5e1;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
 /* the final answer reads instantly — an emerald pill, not just green text */
 .calc-solution .kw-emerald {
   display: inline-flex;
@@ -506,4 +534,134 @@
   padding: 4px 17px;
   border-radius: var(--radius-pill);
   box-shadow: 0 12px 26px -13px rgba(16, 185, 129, 0.7);
+}
+
+/* ===================== Derivation box ===================== */
+/* Givens are always shown; the step-by-step derivation reveals IN PLACE below
+   them when the button (or any reveal control) is tapped. */
+.derivation-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--card-grad);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.derivation-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  opacity: 0.55;
+  z-index: 1;
+  pointer-events: none;
+}
+.deriv-goal {
+  text-align: center;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  padding: 2px 0 8px;
+}
+.deriv-givens {
+  display: flex;
+  flex-direction: column;
+}
+.deriv-given {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 2px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--border-subtle) 75%, transparent);
+}
+.deriv-given:last-child {
+  border-bottom: none;
+}
+.deriv-g-label {
+  font-weight: 800;
+  font-size: 14.5px;
+  color: #cbd5e1;
+}
+.deriv-g-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 17px;
+  color: #f1f5f9;
+}
+/* steps — collapsed until revealed, then slide open in place */
+.deriv-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease, margin 0.3s ease;
+}
+.derivation-box.revealed .deriv-steps {
+  max-height: 340px;
+  opacity: 1;
+  margin-top: 4px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border-subtle);
+}
+.deriv-steps .calculation {
+  font-size: 20px;
+}
+.deriv-btn {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #061018;
+  background: linear-gradient(135deg, var(--accent-cyan), #22d3ee);
+  border: none;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--accent-cyan) 80%, transparent);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.deriv-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+.deriv-btn:active {
+  transform: translateY(0);
+}
+.deriv-btn-ico {
+  font-size: 13px;
+}
+.derivation-box.revealed .deriv-btn {
+  color: #cbd5e1;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+/* landscape: fill the main column and centre the content */
+.slide.landscape .split-main > .derivation-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  justify-content: center;
+}
+.slide.landscape .deriv-goal {
+  font-size: 34px;
+}
+.slide.landscape .deriv-g-value {
+  font-size: 18px;
+}
+.slide.landscape .deriv-steps .calculation {
+  font-size: 21px;
 }

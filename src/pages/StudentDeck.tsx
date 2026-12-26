@@ -115,6 +115,7 @@ function StudentDeckView({ topic }: { topic: Topic }) {
           format={format}
           scale={scale}
           solved={solved}
+          onToggleSolved={() => setSolved((v) => !v)}
           safeZoneOn={false}
           boardRef={boardRef}
           inkRef={inkRef}

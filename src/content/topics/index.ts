@@ -34,6 +34,7 @@ const LOADERS: Record<string, () => Promise<Topic>> = {
   'circular-loop': () => import('./circularLoop').then((m) => m.circularLoop),
   'solenoid': () => import('./solenoid').then((m) => m.solenoid),
   'force-on-conductor': () => import('./forceOnConductor').then((m) => m.forceOnConductor),
+  'domestic-circuits': () => import('./domesticCircuits').then((m) => m.domesticCircuits),
 }
 
 /** Fetch a topic's full content on demand (returns null if the id is unknown). */

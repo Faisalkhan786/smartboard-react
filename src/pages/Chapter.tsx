@@ -57,7 +57,7 @@ export default function Chapter({ student = false }: { student?: boolean }) {
         <header className="ch-hero">
           <nav className="ch-hero-crumb" aria-label="Breadcrumb">
             <Link to={home} className="crumb-back" onClick={setStudioCtx} aria-label="Back to all chapters">
-              <span className="crumb-chev" aria-hidden="true">‹</span> Back
+              <Icon name="chevron-left" size={17} /> Back
             </Link>
             <span className="crumb-sep crumb-dot">·</span>
             <Link to="/" className="crumb-home">Home</Link>
