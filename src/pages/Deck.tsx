@@ -9,6 +9,7 @@ import { CHAPTERS } from '../content/chapters'
 import { CLASSES } from '../content/classes'
 import { FORMATS, DEFAULT_FORMAT, type FormatId } from '../config/formats'
 import Smartboard from '../components/smartboard/Smartboard'
+import { hidePreviousExplanation, revealNextExplanation } from '../components/slide/explanationReveal'
 import Toolbar, { type ToolbarProps } from './Toolbar'
 import { useTooltips } from './useTooltips'
 import { usePenEngine, type PenMode, type PenSettings } from '../components/smartboard/usePenEngine'
@@ -197,8 +198,8 @@ function DeckView({ topic }: { topic: Topic }) {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
-      if (e.key === 'ArrowRight') setSlide((s) => Math.min(slideCount - 1, s + 1))
-      if (e.key === 'ArrowLeft') setSlide((s) => Math.max(0, s - 1))
+      if (e.key === 'ArrowRight' && !revealNextExplanation(boardRef.current)) setSlide((s) => Math.min(slideCount - 1, s + 1))
+      if (e.key === 'ArrowLeft' && !hidePreviousExplanation(boardRef.current)) setSlide((s) => Math.max(0, s - 1))
       if (e.key === ' ' || e.key.toLowerCase() === 'r') { e.preventDefault(); setSolved((v) => !v) }
       if (e.key.toLowerCase() === 'z') engine.undo()
       if (e.key.toLowerCase() === 't') toggleTools()

@@ -131,13 +131,13 @@ export const electricCurrent: Topic = {
               <SectionHead num="01" title="The Units" />
               <TakeawayCard title="REMEMBER THESE">
                 <div>
-                  <Kw c="cyan">Charge</Kw> → coulomb (C) · <Kw c="yellow">Current</Kw> → ampere (A)
+                  <Kw c="cyan">Charge</Kw> is measured in coulombs (C); <Kw c="yellow">current</Kw> is measured in amperes (A).
                 </div>
                 <div>
-                  <Kw c="emerald">1 C</Kw> = charge of about <b>6 × 10¹⁸ electrons</b>
+                  A charge of <Kw c="emerald">1 C</Kw> corresponds to about <b>6.25 × 10¹⁸ electrons</b>.
                 </div>
                 <div>
-                  Small currents: <b>1 mA = 10⁻³ A</b>, <b>1 µA = 10⁻⁶ A</b>
+                  Small current units: <b>1 mA = 10⁻³ A</b> · <b>1 µA = 10⁻⁶ A</b>
                 </div>
               </TakeawayCard>
             </>

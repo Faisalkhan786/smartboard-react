@@ -4,6 +4,7 @@ import { loadTopic } from '../content/topics'
 import type { Topic } from '../content/types'
 import { FORMATS } from '../config/formats'
 import Smartboard from '../components/smartboard/Smartboard'
+import { hidePreviousExplanation, revealNextExplanation } from '../components/slide/explanationReveal'
 import { loadImages, imgKey, type SlideImage } from '../components/smartboard/imageStore'
 import { loadCloudImages } from '../components/smartboard/imageCloud'
 import { IMAGE_MANIFEST } from '../content/imageManifest'
@@ -74,12 +75,15 @@ function StudentDeckView({ topic }: { topic: Topic }) {
   // Reset the reveal when the slide changes
   useEffect(() => { setSolved(false) }, [activeKey])
 
-  const go = (dir: -1 | 1) => setSlide((s) => Math.min(count - 1, Math.max(0, s + dir)))
+  const go = (dir: -1 | 1) => {
+    if (dir === 1 && revealNextExplanation(boardRef.current)) return
+    setSlide((s) => Math.min(count - 1, Math.max(0, s + dir)))
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') setSlide((s) => Math.min(count - 1, s + 1))
-      if (e.key === 'ArrowLeft') setSlide((s) => Math.max(0, s - 1))
+      if (e.key === 'ArrowRight') go(1)
+      if (e.key === 'ArrowLeft' && !hidePreviousExplanation(boardRef.current)) setSlide((s) => Math.max(0, s - 1))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -136,7 +140,7 @@ function StudentDeckView({ topic }: { topic: Topic }) {
       <button className="sd-arrow sd-prev" onClick={() => go(-1)} disabled={safe === 0} aria-label="Previous slide">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
       </button>
-      <button className="sd-arrow sd-next" onClick={() => go(1)} disabled={safe >= count - 1} aria-label="Next slide">
+      <button className="sd-arrow sd-next" onClick={() => setSlide((s) => Math.min(count - 1, s + 1))} disabled={safe >= count - 1} aria-label="Next slide">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
       </button>
 

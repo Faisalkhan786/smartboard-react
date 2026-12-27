@@ -1,6 +1,7 @@
-import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
 import type { Format } from '../../config/formats'
 import { SlideProvider } from '../slide/SlideContext'
+import { resetExplanationReveal } from '../slide/explanationReveal'
 import SafeZone from './SafeZone'
 import ImageLayer from './ImageLayer'
 import UploadingOverlay from '../slide/UploadingOverlay'
@@ -56,6 +57,11 @@ export default function Smartboard({
   const { boardW, boardH, safe } = format
   const landscape = format.id === 'landscape'
   const cursorRef = useRef<HTMLDivElement>(null)
+
+  // Explanation steps restart with the slide and reserve their authored space.
+  useLayoutEffect(() => {
+    resetExplanationReveal(boardRef.current)
+  }, [boardRef, slideKey])
 
   // Pen-tip cursor — follows the pointer over the board (replaces the system arrow)
   useEffect(() => {

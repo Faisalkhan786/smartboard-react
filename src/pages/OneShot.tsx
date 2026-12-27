@@ -3,6 +3,7 @@ import { useParams, Navigate, Link, useNavigate } from 'react-router-dom'
 import { loadOneShot, type OneShotDeck } from '../content/oneshot'
 import { FORMATS } from '../config/formats'
 import Smartboard from '../components/smartboard/Smartboard'
+import { hidePreviousExplanation, revealNextExplanation } from '../components/slide/explanationReveal'
 import { usePenEngine, type PenSettings, type PenMode } from '../components/smartboard/usePenEngine'
 import {
   loadImages,
@@ -128,7 +129,10 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
     }
   }, [])
 
-  const go = (dir: -1 | 1) => setSlide((s) => Math.min(count - 1, Math.max(0, s + dir)))
+  const go = (dir: -1 | 1) => {
+    if (dir === 1 && revealNextExplanation(boardRef.current)) return
+    setSlide((s) => Math.min(count - 1, Math.max(0, s + dir)))
+  }
 
   const toggleFull = () => {
     if (document.fullscreenElement) void document.exitFullscreen?.()
@@ -156,8 +160,11 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
         setSolved((v) => !v)
         return
       }
-      if (e.key === 'ArrowRight') { setSlide((s) => Math.min(count - 1, s + 1)); return }
-      if (e.key === 'ArrowLeft') { setSlide((s) => Math.max(0, s - 1)); return }
+      if (e.key === 'ArrowRight') { go(1); return }
+      if (e.key === 'ArrowLeft') {
+        if (!hidePreviousExplanation(boardRef.current)) setSlide((s) => Math.max(0, s - 1))
+        return
+      }
       if (k === 'p') togglePen()
       else if (k === 'r') setSolved((v) => !v)
       else if (k === 'e') pickEraser()
@@ -303,7 +310,7 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
       <button className="os-arrow os-prev" onClick={() => go(-1)} disabled={safe === 0} aria-label="Previous slide">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
       </button>
-      <button className="os-arrow os-next" onClick={() => go(1)} disabled={safe >= count - 1} aria-label="Next slide">
+      <button className="os-arrow os-next" onClick={() => setSlide((s) => Math.min(count - 1, s + 1))} disabled={safe >= count - 1} aria-label="Next slide">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
       </button>
 

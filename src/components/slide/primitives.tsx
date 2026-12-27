@@ -37,7 +37,7 @@ export const Hero = ({
   compact?: boolean
   children: ReactNode
 }) => (
-  <div className={'lesson-hero' + (compact ? ' compact-hero' : '')}>
+  <div className={'lesson-hero' + (compact ? ' compact-hero' : '')} data-explanation-reveal>
     <div className="eyebrow">{eyebrow}</div>
     <div className="hero-copy">{children}</div>
   </div>
@@ -150,7 +150,7 @@ export const TakeawayCard = ({
   variant?: 'ma'
   children: ReactNode
 }) => (
-  <div className={'takeaway-card' + (variant === 'ma' ? ' ma-takeaway' : '')}>
+  <div className={'takeaway-card' + (variant === 'ma' ? ' ma-takeaway' : '')} data-explanation-reveal>
     <div className="takeaway-title">{title}</div>
     <div className="takeaway-copy">{children}</div>
   </div>
@@ -297,7 +297,7 @@ export const DefinitionCard = ({
   unit?: ReactNode
   children: ReactNode
 }) => (
-  <div className={'definition-card ' + (variant === 'load' ? 'load-definition' : 'effort-definition')}>
+  <div className={'definition-card ' + (variant === 'load' ? 'load-definition' : 'effort-definition')} data-explanation-reveal>
     <div className="definition-heading">
       <span className="definition-index">{index}</span>
       {title}

@@ -309,8 +309,28 @@
 .takeaway-card { position: relative; overflow: hidden; padding: 17px 18px; border: 1px solid rgba(52, 211, 153, 0.34); border-radius: var(--radius-card); background: linear-gradient(160deg, rgba(6, 78, 59, 0.3), rgba(6, 36, 30, 0.22)); box-shadow: var(--shadow-card); }
 .takeaway-title { color: var(--accent-emerald); font-size: 11px; font-weight: 900; letter-spacing: 0.8px; }
 .takeaway-copy { margin-top: 7px; color: #e2e8f0; font-size: 17px; font-weight: 750; line-height: 1.42; }
+.slide.landscape .takeaway-card { box-sizing: border-box; min-height: 132px; padding: 15px 18px; display: flex; flex-direction: column; justify-content: center; }
+.slide.landscape .takeaway-copy { display: grid; gap: 6px; margin-top: 9px; line-height: 1.44; }
 .ma-takeaway { border-color: rgba(56, 189, 248, 0.32); background: rgba(8, 47, 73, 0.22); }
 .ma-takeaway .takeaway-title { color: var(--accent-cyan); }
+
+/* Multi-box explanations reveal in teaching order. Hidden boxes keep their space. */
+.split-aside [data-explanation-visible="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+.split-aside [data-explanation-visible="true"] {
+  animation: explanation-reveal-in 220ms ease-out both;
+}
+@keyframes explanation-reveal-in {
+  from { opacity: 0.35; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .split-aside [data-explanation-visible="true"] { animation: none; }
+}
 
 /* ===== Footnote ===== */
 .slide-footnote {
