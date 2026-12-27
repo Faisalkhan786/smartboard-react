@@ -873,52 +873,109 @@ export const ChargeFlowCircuit = () => (
 /* Water analogy: water flows from a HIGH level to a LOW level through a pipe,
    just as charge is driven by a potential difference. */
 export const WaterAnalogy = () => (
-  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 145" role="img" aria-label="Water flows from a high tank to a low tank through a pipe — like charge driven by a potential difference">
-    {/* left tank — high water level */}
-    <rect x="42" y="24" width="54" height="96" rx="3" fill="none" stroke="#64748b" strokeWidth="3" />
-    <rect x="45" y="42" width="48" height="75" fill="#38bdf8" opacity="0.4" />
-    <text x="69" y="16" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">HIGH</text>
-    {/* right tank — low water level */}
-    <rect x="204" y="70" width="54" height="50" rx="3" fill="none" stroke="#64748b" strokeWidth="3" />
-    <rect x="207" y="98" width="48" height="19" fill="#38bdf8" opacity="0.4" />
-    <text x="231" y="62" textAnchor="middle" fill="#64748b" fontSize="11" fontWeight="900">LOW</text>
-    {/* connecting pipe */}
-    <rect x="93" y="108" width="111" height="13" fill="#1e293b" stroke="#64748b" strokeWidth="2.5" />
-    {/* flow arrow */}
-    <path d="M135 114.5 L166 114.5 M158 108 L168 114.5 L158 121" fill="none" stroke="#facc15" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-    <text x="150" y="100" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">FLOW</text>
+  <svg className="labeled-pulley" viewBox="0 0 600 300" role="img" aria-label="Water flows from a high tank to a low tank through a pipe — like charge driven by a potential difference">
+    <defs>
+      <linearGradient id="water-analogy-water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#38bdf8" stopOpacity="0.72" />
+        <stop offset="1" stopColor="#0284c7" stopOpacity="0.9" />
+      </linearGradient>
+      <linearGradient id="water-analogy-glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#e0f2fe" stopOpacity="0.16" />
+        <stop offset="1" stopColor="#94a3b8" stopOpacity="0.04" />
+      </linearGradient>
+      <linearGradient id="water-analogy-pipe" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#334155" />
+        <stop offset="1" stopColor="#0f172a" />
+      </linearGradient>
+      <clipPath id="water-analogy-left-clip"><rect x="81" y="62" width="150" height="164" rx="3" /></clipPath>
+      <clipPath id="water-analogy-right-clip"><rect x="370" y="146" width="150" height="80" rx="3" /></clipPath>
+    </defs>
+
+    {/* Tank walls and shaded water make the height difference easy to read. */}
+    <rect x="72" y="48" width="168" height="192" rx="10" fill="url(#water-analogy-glass)" stroke="#94a3b8" strokeWidth="8" />
+    <g clipPath="url(#water-analogy-left-clip)">
+      <rect x="81" y="91" width="150" height="135" fill="url(#water-analogy-water)" />
+      <path d="M81 91 Q100 84 119 91 T157 91 T195 91 T233 91" fill="none" stroke="#bae6fd" strokeWidth="4" opacity="0.9" />
+      <path d="M100 112 L100 218" stroke="#e0f2fe" strokeWidth="3" opacity="0.18" />
+    </g>
+    <rect x="361" y="132" width="168" height="108" rx="10" fill="url(#water-analogy-glass)" stroke="#94a3b8" strokeWidth="8" />
+    <g clipPath="url(#water-analogy-right-clip)">
+      <rect x="370" y="179" width="150" height="47" fill="url(#water-analogy-water)" />
+      <path d="M370 179 Q389 172 408 179 T446 179 T484 179 T522 179" fill="none" stroke="#bae6fd" strokeWidth="4" opacity="0.9" />
+      <path d="M390 194 L390 220" stroke="#e0f2fe" strokeWidth="3" opacity="0.18" />
+    </g>
+
+    {/* A connected pipe and visible moving markers show the direction of flow. */}
+    <path d="M232 204 H369" fill="none" stroke="#94a3b8" strokeWidth="32" strokeLinejoin="round" />
+    <path d="M232 204 H369" fill="none" stroke="url(#water-analogy-pipe)" strokeWidth="20" strokeLinejoin="round" />
+    <path d="M244 204 H356" fill="none" stroke="#38bdf8" strokeWidth="8" strokeLinecap="round" opacity="0.7" />
+    <circle r="5" cy="204" fill="#e0f2fe">
+      <animate attributeName="cx" values="248;350" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <circle r="4" cy="204" fill="#7dd3fc" opacity="0.9">
+      <animate attributeName="cx" values="248;350" dur="2.2s" begin="-0.75s" repeatCount="indefinite" />
+    </circle>
+    <circle r="4" cy="204" fill="#bae6fd" opacity="0.85">
+      <animate attributeName="cx" values="248;350" dur="2.2s" begin="-1.5s" repeatCount="indefinite" />
+    </circle>
+    <path d="M299 204 H330 M321 194 L334 204 L321 214" fill="none" stroke="#facc15" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+
+    <text x="156" y="35" textAnchor="middle" fill="#38bdf8" fontSize="23" fontWeight="900">HIGH</text>
+    <text x="445" y="115" textAnchor="middle" fill="#cbd5e1" fontSize="23" fontWeight="900">LOW</text>
+    <text x="300" y="164" textAnchor="middle" fill="#facc15" fontSize="22" fontWeight="900">FLOW</text>
   </svg>
 )
 
 /* A voltmeter (V) connected in PARALLEL across the bulb, to measure the
    potential difference. (An ammeter, by contrast, goes in series.) */
 export const CircuitVoltmeter = () => (
-  <svg className="labeled-pulley" style={{ height: 160 }} viewBox="0 0 300 158" role="img" aria-label="A voltmeter connected in parallel across a bulb to measure the potential difference">
-    {/* main loop */}
-    <line x1="50" y1="42" x2="120" y2="42" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
-    <line x1="180" y1="42" x2="250" y2="42" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
-    <line x1="50" y1="42" x2="50" y2="132" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
-    <line x1="250" y1="42" x2="250" y2="132" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
-    <line x1="250" y1="132" x2="168" y2="132" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
-    <line x1="132" y1="132" x2="50" y2="132" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+  <svg className="labeled-pulley" viewBox="0 0 600 340" role="img" aria-label="A voltmeter connected in parallel across a glowing bulb to measure the potential difference">
+    <defs>
+      <linearGradient id="voltmeter-case" x1="0" y1="0" x2="0.9" y2="1">
+        <stop offset="0" stopColor="#475569" />
+        <stop offset="1" stopColor="#1e293b" />
+      </linearGradient>
+      <linearGradient id="voltmeter-face" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#f8fafc" />
+        <stop offset="1" stopColor="#cbd5e1" />
+      </linearGradient>
+      <radialGradient id="voltmeter-bulb-glow">
+        <stop offset="0" stopColor="#fef3c7" stopOpacity="0.95" />
+        <stop offset="0.58" stopColor="#facc15" stopOpacity="0.5" />
+        <stop offset="1" stopColor="#facc15" stopOpacity="0" />
+      </radialGradient>
+    </defs>
 
-    {/* bulb (top centre) */}
-    <circle cx="150" cy="42" r="16" fill="#0f172a" stroke="#facc15" strokeWidth="4" />
-    <path d="M142 42 L147 34 L153 50 L158 42" fill="none" stroke="#facc15" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <text x="150" y="20" textAnchor="middle" fill="#facc15" fontSize="11" fontWeight="900">BULB</text>
+    {/* Main circuit: the cell and bulb share one loop. */}
+    <path d="M105 76 H254 M346 76 H495 V278 H451 M415 278 H105 V76" fill="none" stroke="#64748b" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M105 76 H254 M346 76 H495 V278 H451 M415 278 H105 V76" fill="none" stroke="#cbd5e1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
 
-    {/* cell (bottom centre) */}
-    <line x1="144" y1="120" x2="144" y2="144" stroke="#e2e8f0" strokeWidth="3" />
-    <line x1="156" y1="126" x2="156" y2="138" stroke="#e2e8f0" strokeWidth="8" />
+    {/* Bulb with a glass envelope and a visible glowing filament. */}
+    <circle cx="300" cy="76" r="55" fill="url(#voltmeter-bulb-glow)" />
+    <path d="M276 48 C276 25 324 25 324 48 C324 59 317 65 315 75 L315 88 H285 V75 C283 65 276 59 276 48Z" fill="#fef3c7" fillOpacity="0.16" stroke="#facc15" strokeWidth="5" />
+    <path d="M286 87 H314 M288 94 H312 M290 101 H310" stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />
+    <path d="M288 76 L294 68 L300 83 L306 68 L312 76" fill="none" stroke="#fde68a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="300" y="20" textAnchor="middle" fill="#facc15" fontSize="21" fontWeight="900">BULB</text>
 
-    {/* voltmeter branch — tapped in parallel across the bulb */}
-    <line x1="120" y1="42" x2="120" y2="100" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
-    <line x1="180" y1="42" x2="180" y2="100" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
-    <line x1="120" y1="100" x2="136" y2="100" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
-    <line x1="164" y1="100" x2="180" y2="100" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" />
-    <circle cx="150" cy="100" r="14" fill="#0f172a" stroke="#a78bfa" strokeWidth="4" />
-    <text x="150" y="105" textAnchor="middle" fill="#a78bfa" fontSize="14" fontWeight="900">V</text>
-    <text x="210" y="104" textAnchor="middle" fill="#a78bfa" fontSize="10" fontWeight="900">parallel</text>
+    {/* Cell is placed on the lower wire, well clear of the voltmeter branch. */}
+    <line x1="415" y1="265" x2="415" y2="291" stroke="#f8fafc" strokeWidth="5" strokeLinecap="round" />
+    <line x1="451" y1="258" x2="451" y2="298" stroke="#f8fafc" strokeWidth="11" strokeLinecap="round" />
+    <text x="415" y="317" textAnchor="middle" fill="#cbd5e1" fontSize="17" fontWeight="900">−</text>
+    <text x="451" y="317" textAnchor="middle" fill="#cbd5e1" fontSize="17" fontWeight="900">+</text>
+
+    {/* Voltmeter leads connect to both bulb terminals: this branch is parallel. */}
+    <path d="M254 76 V151 H264 M346 76 V151 H336" fill="none" stroke="#a78bfa" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M254 76 V151 H264 M346 76 V151 H336" fill="none" stroke="#ddd6fe" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
+    <circle cx="254" cy="76" r="7" fill="#c4b5fd" stroke="#1e293b" strokeWidth="3" />
+    <circle cx="346" cy="76" r="7" fill="#c4b5fd" stroke="#1e293b" strokeWidth="3" />
+    <rect x="254" y="151" width="92" height="70" rx="15" fill="url(#voltmeter-case)" stroke="#a78bfa" strokeWidth="5" />
+    <rect x="266" y="158" width="68" height="47" rx="10" fill="url(#voltmeter-face)" stroke="#c4b5fd" strokeWidth="2" />
+    <path d="M278 188 A22 22 0 0 1 322 188" fill="none" stroke="#475569" strokeWidth="3" strokeLinecap="round" />
+    <path d="M282 184 L279 181 M290 172 L288 168 M300 168 V164 M310 172 L312 168 M318 184 L321 181" stroke="#64748b" strokeWidth="2" strokeLinecap="round" />
+    <path d="M300 185 L312 173" stroke="#7c3aed" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="300" cy="185" r="4" fill="#7c3aed" />
+    <text x="300" y="200" textAnchor="middle" fill="#4c1d95" fontSize="17" fontWeight="900">V</text>
+    <text x="300" y="249" textAnchor="middle" fill="#c4b5fd" fontSize="19" fontWeight="900">VOLTMETER · PARALLEL</text>
   </svg>
 )
 
