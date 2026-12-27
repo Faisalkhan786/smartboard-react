@@ -62,6 +62,7 @@ export const heatingEffect: Topic = {
           part="PART 02"
           main={
             <DerivationBox
+              alwaysVisible
               goal="H = I² R t"
               givens={[
                 { label: <Kw c="cyan">Potential diff</Kw>, value: 'V = W / Q' },
@@ -69,11 +70,9 @@ export const heatingEffect: Topic = {
                 { label: <Kw c="yellow">Ohm's law</Kw>, value: 'V = I·R' },
               ]}
             >
-              <Calculation>W = V·Q   (from V = W/Q)</Calculation>
-              <Calculation>= (I·R)(I·t)</Calculation>
-              <Calculation>
-                H = W = <Kw c="emerald">I² R t</Kw>
-              </Calculation>
+              <Calculation>H = W = V·Q   (from V = W/Q)</Calculation>
+              <Calculation>Q = I·t  →  H = V·I·t</Calculation>
+              <Calculation>V = I·R  →  H = (I·R)(I·t) = <Kw c="emerald">I²·R·t</Kw></Calculation>
             </DerivationBox>
           }
           aside={
@@ -92,7 +91,7 @@ export const heatingEffect: Topic = {
               </DefinitionStack>
             </>
           }
-          footnote="Tap ✨ Reveal derivation · H = VIt with V = IR gives H = I²Rt"
+          footnote="H = W = VQ; substituting Q = It and V = IR gives H = I²Rt"
         />
       ),
     },

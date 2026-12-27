@@ -38,6 +38,7 @@ export async function loadOneShot(chapterId: string): Promise<OneShotDeck | null
   slides.push({
     key: 'os-intro',
     navTitle: 'Intro',
+    imageSlot: 'full',
     render: () => (
       <DividerSlide
         kind="intro"

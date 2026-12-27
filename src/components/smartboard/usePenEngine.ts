@@ -51,14 +51,27 @@ export function usePenEngine(
     if (!ink || !laser) return
     const inkCtx = ink.getContext('2d')!
     const laserCtx = laser.getContext('2d')!
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5)
+    const inkLogicalWidth = ink.clientWidth || ink.width
+    const inkLogicalHeight = ink.clientHeight || ink.height
+    const laserLogicalWidth = laser.clientWidth || laser.width
+    const laserLogicalHeight = laser.clientHeight || laser.height
+    ink.width = Math.round(inkLogicalWidth * pixelRatio)
+    ink.height = Math.round(inkLogicalHeight * pixelRatio)
+    laser.width = Math.round(laserLogicalWidth * pixelRatio)
+    laser.height = Math.round(laserLogicalHeight * pixelRatio)
+    inkCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+    laserCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+    inkCtx.imageSmoothingEnabled = true
+    laserCtx.imageSmoothingEnabled = true
 
     const slideBucket = (k: string) => (strokes.current[k] ??= [])
 
     function coords(e: PointerEvent): Pt {
       const r = ink!.getBoundingClientRect()
       return {
-        x: (e.clientX - r.left) * (ink!.width / r.width),
-        y: (e.clientY - r.top) * (ink!.height / r.height),
+        x: (e.clientX - r.left) * (inkLogicalWidth / r.width),
+        y: (e.clientY - r.top) * (inkLogicalHeight / r.height),
         pressure: e.pressure && e.pressure > 0 ? e.pressure : 0.5,
         time: performance.now(),
       }
@@ -106,41 +119,19 @@ export function usePenEngine(
         ctx.globalAlpha = 1
         if (pts.length < 3) {
           ctx.beginPath()
-          ctx.arc(pts[0].x, pts[0].y, stroke.size * 0.55, 0, Math.PI * 2)
+          ctx.arc(pts[0].x, pts[0].y, stroke.size * 0.45, 0, Math.PI * 2)
           ctx.fill()
         } else {
-          for (let i = 1; i < pts.length; i++) {
-            const p0 = pts[i - 1]
-            const p1 = pts[i]
-            const dist = Math.hypot(p1.x - p0.x, p1.y - p0.y)
-            const dt = Math.max(1, p1.time - p0.time)
-            const velocity = dist / dt
-            const pressureFactor =
-              p1.pressure !== 0.5
-                ? 0.65 + p1.pressure * 0.75
-                : Math.max(0.68, Math.min(1.22, 1.15 - velocity * 0.18))
-            ctx.beginPath()
-            ctx.lineWidth = stroke.size * pressureFactor
-            const midX = (p0.x + p1.x) / 2
-            const midY = (p0.y + p1.y) / 2
-            if (i === 1) {
-              ctx.moveTo(p0.x, p0.y)
-              ctx.lineTo(midX, midY)
-            } else {
-              const prevMidX = (pts[i - 2].x + p0.x) / 2
-              const prevMidY = (pts[i - 2].y + p0.y) / 2
-              ctx.moveTo(prevMidX, prevMidY)
-              ctx.quadraticCurveTo(p0.x, p0.y, midX, midY)
-            }
-            ctx.stroke()
-          }
+          ctx.lineWidth = stroke.size * 0.88
+          drawSmoothPath(ctx, pts)
+          ctx.stroke()
         }
       }
       ctx.restore()
     }
 
     function renderAll() {
-      inkCtx.clearRect(0, 0, ink!.width, ink!.height)
+      inkCtx.clearRect(0, 0, inkLogicalWidth, inkLogicalHeight)
       slideBucket(activeSlide.current).forEach((s) => drawStroke(inkCtx, s))
     }
 
@@ -168,13 +159,13 @@ export function usePenEngine(
 
     function onMove(e: PointerEvent) {
       if (!drawing.current) return
-      const pt = coords(e)
+      const samples = e.getCoalescedEvents?.() ?? [e]
       if (settingsRef.current.mode === 'laser') {
-        laserPoints.current.push(pt)
+        laserPoints.current.push(...samples.map(coords))
         return
       }
       if (activeStroke.current) {
-        activeStroke.current.points.push(pt)
+        activeStroke.current.points.push(...samples.map(coords))
         renderAll()
         drawStroke(inkCtx, activeStroke.current)
       }
@@ -192,7 +183,7 @@ export function usePenEngine(
 
     let raf = 0
     function animateLaser() {
-      laserCtx.clearRect(0, 0, laser!.width, laser!.height)
+      laserCtx.clearRect(0, 0, laserLogicalWidth, laserLogicalHeight)
       const now = performance.now()
       laserPoints.current = laserPoints.current.filter((p) => now - p.time < 420)
       const lp = laserPoints.current

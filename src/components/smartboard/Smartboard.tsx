@@ -4,6 +4,7 @@ import { SlideProvider } from '../slide/SlideContext'
 import { resetExplanationReveal } from '../slide/explanationReveal'
 import SafeZone from './SafeZone'
 import ImageLayer from './ImageLayer'
+import SlideMedia from '../slide/SlideMedia'
 import UploadingOverlay from '../slide/UploadingOverlay'
 import type { SlideImage } from './imageStore'
 import type { PenSettings } from './usePenEngine'
@@ -146,6 +147,20 @@ export default function Smartboard({
               </div>
             </SlideProvider>
           </div>
+
+          {/* Full-slot media sits above slide content and covers the complete board area. */}
+          {imageSlot === 'full' && (
+            <div className="smartboard-full-image" aria-hidden="true">
+              {image?.src && !image.deleted && (
+                <SlideMedia
+                  className="smartboard-full-image-media"
+                  src={image.src}
+                  style={{ objectFit: 'cover', objectPosition: `${image.cropX ?? 50}% ${image.cropY ?? 50}%` }}
+                />
+              )}
+              {uploading && <UploadingOverlay />}
+            </div>
+          )}
 
           {/* Free overlay — only when the image is NOT bound to a layout slot
               (slot images are rendered inside their frame instead). */}

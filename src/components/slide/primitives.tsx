@@ -222,15 +222,18 @@ export const RevealPad = ({ children }: { children: ReactNode }) => {
 export const DerivationBox = ({
   goal,
   givens,
+  alwaysVisible = false,
   children,
 }: {
   goal?: ReactNode
   givens: { label: ReactNode; value: ReactNode }[]
+  alwaysVisible?: boolean
   children: ReactNode
 }) => {
   const { solved, toggleSolved } = useSlide()
+  const revealed = alwaysVisible || solved
   return (
-    <div className={'derivation-box' + (solved ? ' revealed' : '')}>
+    <div className={'derivation-box' + (revealed ? ' revealed always-visible' : '')}>
       {goal && <div className="deriv-goal">{goal}</div>}
       <div className="deriv-givens">
         {givens.map((g, i) => (
@@ -240,7 +243,7 @@ export const DerivationBox = ({
           </div>
         ))}
       </div>
-      <div className="deriv-steps" aria-hidden={!solved}>
+      <div className="deriv-steps" aria-hidden={!revealed}>
         {children}
       </div>
       <button type="button" className="deriv-btn" onClick={toggleSolved} aria-pressed={solved}>

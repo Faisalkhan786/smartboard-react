@@ -670,6 +670,7 @@
   border: 1px solid var(--border-subtle);
   box-shadow: none;
 }
+.derivation-box.always-visible .deriv-btn { display: none; }
 /* landscape: fill the main column and centre the content */
 .slide.landscape .split-main > .derivation-box {
   flex: 1 1 auto;
@@ -685,3 +686,12 @@
 .slide.landscape .deriv-steps .calculation {
   font-size: 21px;
 }
+.derivation-box.always-visible { gap: 6px; padding: 13px 18px 12px; }
+.derivation-box.always-visible .deriv-goal { padding: 0 0 4px; font-size: 27px; }
+.derivation-box.always-visible .deriv-given { padding: 4px 2px; }
+.derivation-box.always-visible .deriv-steps { gap: 4px; }
+.derivation-box.always-visible.revealed .deriv-steps { max-height: 190px; margin-top: 1px; padding-top: 7px; }
+.derivation-box.always-visible .deriv-steps .calculation { font-size: 16px; line-height: 1.35; }
+.slide.landscape .derivation-box.always-visible .deriv-goal { font-size: 29px; }
+.slide.landscape .derivation-box.always-visible .deriv-g-value { font-size: 16px; }
+.slide.landscape .derivation-box.always-visible .deriv-steps .calculation { font-size: 18px; }

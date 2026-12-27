@@ -133,6 +133,7 @@ export const electricCurrent: Topic = {
                 <div>
                   <Kw c="cyan">Charge</Kw> is measured in coulombs (C); <Kw c="yellow">current</Kw> is measured in amperes (A).
                 </div>
+                <div><b>1 electron carries 1.6 × 10⁻¹⁹ C.</b></div>
                 <div>
                   A charge of <Kw c="emerald">1 C</Kw> corresponds to about <b>6.25 × 10¹⁸ electrons</b>.
                 </div>

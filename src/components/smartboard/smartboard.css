@@ -88,6 +88,14 @@
 }
 
 /* ===================== USER IMAGE ===================== */
+.smartboard-full-image {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.smartboard-full-image-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .user-image {
   position: absolute;
   z-index: 3;
