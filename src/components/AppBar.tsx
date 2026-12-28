@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import SaveImagesIndicator from './SaveImagesIndicator'
 import './AppBar.css'
 
 /**
@@ -12,6 +13,7 @@ export default function AppBar({ children }: { children: ReactNode }) {
       <div className="appbar-inner">
         {children}
         <div className="appbar-spacer" />
+        <SaveImagesIndicator />
       </div>
     </header>
   )

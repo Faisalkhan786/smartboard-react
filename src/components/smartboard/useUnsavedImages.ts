@@ -9,32 +9,66 @@ function placement(img: SlideImage): string {
   return JSON.stringify(rest)
 }
 
+/** A data: URL's raw bytes (to compare against a committed /decks/ file). */
+function dataUrlBytes(dataUrl: string): Uint8Array {
+  const bin = atob(dataUrl.slice(dataUrl.indexOf(',') + 1))
+  const bytes = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+  return bytes
+}
+
+/**
+ * Is a local data: image byte-identical to the committed /decks/ file? If so the
+ * local copy is just a leftover (e.g. the SAME image already saved from another
+ * browser) — NOT real unsaved work. Only compares same-origin /decks/ paths;
+ * anything else (e.g. an S3 URL) is treated conservatively (returns false).
+ */
+async function bytesAlreadyInRepo(dataUrl: string, committedSrc: string): Promise<boolean> {
+  if (!committedSrc.startsWith('/decks/')) return false
+  try {
+    const local = dataUrlBytes(dataUrl)
+    const res = await fetch(committedSrc)
+    if (!res.ok) return false
+    const repo = new Uint8Array(await res.arrayBuffer())
+    if (local.length !== repo.length) return false
+    for (let i = 0; i < local.length; i++) if (local[i] !== repo[i]) return false
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** Is this one slide's image unsaved relative to the committed repo manifest? */
+async function isUnsaved(key: string, local: SlideImage): Promise<boolean> {
+  const committed = IMAGE_MANIFEST[key]
+  if (local.deleted) return Boolean(committed) // deletion of a committed image, not yet saved
+  if (/^https?:/.test(local.src)) return false // cloud-hosted (S3) — already persistent
+  if (!committed) return true // never committed
+  if (local.src.startsWith('data:')) {
+    // Raw bytes held locally. Unsaved UNLESS they're byte-identical to the
+    // committed /decks/ file AND placed the same — i.e. a redundant copy of an
+    // image another browser already saved (the parallel-browser case).
+    if (placement(local) !== placement(committed)) return true // moved/cropped since save
+    return !(await bytesAlreadyInRepo(local.src, committed.src))
+  }
+  return placement(local) !== placement(committed) // /decks/ src → only moved/cropped counts
+}
+
 /**
  * How many centre images are not yet committed to the repo?
  *
- * "unsaved" = a local (IndexedDB) image that has no committed manifest entry
- * yet (a fresh upload), still holds raw `data:` bytes not yet written to
- * /decks/ (a fresh upload OR a replacement over an existing slot — e.g. a new
- * GIF swapped onto a slide that already had a committed image), or whose
- * placement/crop differs from the committed one (moved/cropped since saved).
- * A saved image has its local src rewritten to `/decks/…`, so a lingering
- * `data:` src always means there are bytes the repo doesn't have yet.
+ * "unsaved" = a local (IndexedDB) image with no committed manifest entry (a
+ * fresh upload), raw `data:` bytes the repo doesn't already have (a new or
+ * replaced image), or a placement/crop that differs from the committed one.
+ * A data: copy whose bytes already match the committed /decks/ file is treated
+ * as saved — so a leftover copy from another browser no longer shows a false
+ * "unsaved" count after the real author has saved + committed.
  */
-function countUnsaved(store: Record<string, SlideImage>): number {
-  let n = 0
-  for (const key of Object.keys(store)) {
-    const local = store[key]
-    const committed = IMAGE_MANIFEST[key]
-    if (local.deleted) {
-      if (committed) n++ // a committed image was deleted — deletion not saved yet
-    } else if (/^https?:/.test(local.src)) {
-      // cloud-hosted (S3) image — already persistent, no repo save / git push needed
-      continue
-    } else if (!committed) n++ // never committed
-    else if (local.src.startsWith('data:')) n++ // raw bytes not yet in /decks/ (new or replaced)
-    else if (placement(local) !== placement(committed)) n++ // moved/cropped
-  }
-  return n
+async function countUnsaved(store: Record<string, SlideImage>): Promise<number> {
+  const flags = await Promise.all(
+    Object.entries(store).map(([key, local]) => isUnsaved(key, local)),
+  )
+  return flags.filter(Boolean).length
 }
 
 /** Shared across Home, Chapter and the deck toolbar — stays in sync via an event. */
@@ -44,7 +78,7 @@ export function useUnsavedImages() {
 
   const refresh = useCallback(async () => {
     try {
-      setCount(countUnsaved(await loadImages()))
+      setCount(await countUnsaved(await loadImages()))
     } catch {
       /* ignore — storage unavailable */
     }

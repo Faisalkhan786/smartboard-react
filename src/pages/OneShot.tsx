@@ -191,7 +191,9 @@ function OneShotView({ deck }: { deck: OneShotDeck }) {
     touchX.current = null
   }
 
-  const imgK = imgKey(deck.id, activeKey)
+  // Topic-sourced slides carry the topic's own image key → image is shared with
+  // the topic deck. Divider slides fall back to the one-shot deck key.
+  const imgK = active?.imageKey ?? imgKey(deck.id, activeKey)
   const rawImage = images[imgK]
   const currentImage = rawImage && !rawImage.deleted ? rawImage : undefined
 

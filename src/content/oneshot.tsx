@@ -3,11 +3,20 @@ import { CHAPTERS } from './chapters'
 import { TOPICS_META } from './topics/meta'
 import { loadTopic } from './topics'
 import { DividerSlide } from '../components/slide/templates'
+import { imgKey } from '../components/smartboard/imageStore'
+import { staticKey } from '../components/smartboard/deckStore'
 
 export interface OneShotSlide {
   key: string
   navTitle: string
   imageSlot?: 'diagram' | 'top' | 'full'
+  /**
+   * Image key to use for this slide's centre image. Topic-sourced slides point
+   * at the TOPIC's own key (`topicId:s<i>`) so an image uploaded here shows in
+   * the topic deck too (and vice versa). Divider slides leave this undefined and
+   * fall back to the one-shot deck key.
+   */
+  imageKey?: string
   render: () => ReactNode
 }
 
@@ -76,6 +85,8 @@ export async function loadOneShot(chapterId: string): Promise<OneShotDeck | null
         key: `os-${m.id}-${i}`,
         navTitle: sd.navTitle,
         imageSlot: sd.imageSlot,
+        // share the centre image with the topic deck (same key)
+        imageKey: imgKey(m.id, staticKey(i)),
         render: sd.render,
       })
     })
