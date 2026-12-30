@@ -1,5 +1,6 @@
 /* Reusable SVG diagrams. Each takes no props yet but is a component so it
    can later accept load/effort values and be reused across decks. */
+import './diagrams.css'
 
 export const PulleyIllustration = () => (
   <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 168" role="img" aria-label="A pulley: a grooved wheel on a support with a rope lifting a load">
@@ -1238,24 +1239,44 @@ export const SymbolsComponentsMeters = () => (
 /* Oersted's experiment: a compass needle deflects when current flows through a
    nearby wire (driven by a cell) — current produces a magnetic effect. */
 export const OerstedExperiment = () => (
-  <svg className="labeled-pulley" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="A compass needle deflects when current flows through a nearby wire driven by a cell">
-    {/* wire with a cell on the left */}
+  <svg className="labeled-pulley oersted" style={{ height: 150 }} viewBox="0 0 300 150" role="img" aria-label="A compass needle deflects when current flows through a nearby wire driven by a cell">
+    <defs>
+      {/* subtle domed compass face for a touch of depth */}
+      <radialGradient id="oe-face" cx="50%" cy="36%" r="72%">
+        <stop offset="0%" stopColor="#1e293b" />
+        <stop offset="100%" stopColor="#0b1220" />
+      </radialGradient>
+    </defs>
+
+    {/* magnetic effect radiating from the wire (soft pulsing rings, behind) */}
+    <circle className="oe-ring" cx="150" cy="46" r="26" fill="none" stroke="#38bdf8" strokeWidth="1.5" />
+    <circle className="oe-ring r2" cx="150" cy="46" r="26" fill="none" stroke="#38bdf8" strokeWidth="1.5" />
+
+    {/* wire with a cell inline — long thin plate = + (right), short thick = − (left),
+        so conventional current exits the + terminal and flows right through the wire */}
     <line x1="30" y1="46" x2="86" y2="46" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
-    <line x1="90" y1="38" x2="90" y2="54" stroke="#e2e8f0" strokeWidth="2.5" />
-    <line x1="100" y1="42" x2="100" y2="50" stroke="#e2e8f0" strokeWidth="7" />
+    <line x1="90" y1="42" x2="90" y2="50" stroke="#e2e8f0" strokeWidth="7" />
+    <line x1="100" y1="38" x2="100" y2="54" stroke="#e2e8f0" strokeWidth="2.5" />
+    <text x="84" y="34" textAnchor="middle" fill="#94a3b8" fontSize="12" fontWeight="900">−</text>
+    <text x="106" y="34" textAnchor="middle" fill="#94a3b8" fontSize="12" fontWeight="900">+</text>
     <line x1="104" y1="46" x2="270" y2="46" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+    {/* flowing current (marching dashes) over the wire */}
+    <line className="oe-current" x1="104" y1="46" x2="268" y2="46" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" />
     {/* current arrow */}
     <path d="M185 40 L198 46 L185 52" fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
     <text x="191" y="28" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="900">current I</text>
+
     {/* compass */}
-    <circle cx="150" cy="102" r="28" fill="#0f172a" stroke="#64748b" strokeWidth="2.5" />
+    <circle cx="150" cy="102" r="28" fill="url(#oe-face)" stroke="#64748b" strokeWidth="2.5" />
     {/* original N-S (faint dashed) */}
     <line x1="150" y1="78" x2="150" y2="126" stroke="#475569" strokeWidth="1.5" strokeDasharray="3 3" />
-    {/* deflected needle */}
-    <line x1="134" y1="112" x2="150" y2="102" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
-    <line x1="150" y1="102" x2="167" y2="91" stroke="#fb7185" strokeWidth="5" strokeLinecap="round" />
-    <circle cx="150" cy="102" r="2.5" fill="#e2e8f0" />
-    <text x="177" y="88" textAnchor="middle" fill="#fb7185" fontSize="10" fontWeight="900">N</text>
+    {/* needle — swings from the N-S line to its deflected position */}
+    <g className="oe-needle">
+      <line x1="134" y1="112" x2="150" y2="102" stroke="#94a3b8" strokeWidth="5" strokeLinecap="round" />
+      <line x1="150" y1="102" x2="167" y2="91" stroke="#fb7185" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="150" cy="102" r="2.5" fill="#e2e8f0" />
+      <text x="177" y="88" textAnchor="middle" fill="#fb7185" fontSize="10" fontWeight="900">N</text>
+    </g>
     {/* curved deflection arrow */}
     <path d="M150 80 A22 22 0 0 1 169 90" fill="none" stroke="#fb923c" strokeWidth="2" strokeLinecap="round" />
     <path d="M165 85 L170 91 L163 92" fill="none" stroke="#fb923c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

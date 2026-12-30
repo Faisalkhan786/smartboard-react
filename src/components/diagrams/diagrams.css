@@ -1,0 +1,50 @@
+/* ===== Diagram animations =====
+   Lightweight SVG/CSS motion for teaching diagrams. Kept subtle so the live
+   view feels alive during recording while PNG export still captures a clean,
+   sensible frame (no WebGL/3D that html2canvas can't render). */
+
+/* --- Oersted's experiment: current flow + field pulse + needle deflection --- */
+
+/* current flowing along the wire (marching dashes, + terminal → right) */
+.oersted .oe-current {
+  stroke-dasharray: 3 12;
+  animation: oe-flow 0.7s linear infinite;
+}
+@keyframes oe-flow {
+  to { stroke-dashoffset: -15; }
+}
+
+/* magnetic effect radiating from the wire (soft expanding rings) */
+.oersted .oe-ring {
+  transform-box: view-box;
+  transform-origin: 150px 46px;
+  animation: oe-pulse 2.2s ease-out infinite;
+}
+.oersted .oe-ring.r2 { animation-delay: 1.1s; }
+@keyframes oe-pulse {
+  0%   { transform: scale(0.35); opacity: 0; }
+  25%  { opacity: 0.35; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* the needle visibly swings from the N–S line to its deflected position and back
+   — a clear, fast "it's deflecting" cue, pivoting about the compass centre */
+.oersted .oe-needle {
+  transform-box: view-box;
+  transform-origin: 150px 102px;
+  animation: oe-deflect 1.8s ease-in-out infinite;
+}
+@keyframes oe-deflect {
+  0%, 15%  { transform: rotate(-57deg); } /* rest: aligned with the N–S line */
+  38%      { transform: rotate(6deg); }   /* snap past (overshoot) */
+  48%      { transform: rotate(-4deg); }  /* bounce back */
+  56%, 78% { transform: rotate(0deg); }   /* settle at the deflected angle */
+  100%     { transform: rotate(-57deg); } /* relax to rest for a seamless loop */
+}
+
+/* Respect users who prefer no motion (and keeps exports deterministic). */
+@media (prefers-reduced-motion: reduce) {
+  .oersted .oe-current,
+  .oersted .oe-ring,
+  .oersted .oe-needle { animation: none; }
+}

@@ -1,7 +1,6 @@
 import type { Topic } from '../types'
 import {
   Hero,
-  SectionHead,
   Dot,
   TakeawayCard,
   DefinitionStack,
@@ -103,14 +102,19 @@ export const magneticField: Topic = {
     },
     {
       navTitle: 'Properties of Field Lines',
+      imageSlot: 'diagram',
       render: () => (
-        <FullStackSlide
+        <DiagramSlide
           kicker="Class 10 Physics · Magnetic Effects"
           title="PROPERTIES OF FIELD LINES"
           part="PART 04"
+          diagram={<MagneticFieldLines />}
+          caption={<><Kw c="cyan">closer = stronger</Kw><Dot /><Kw c="coral">never cross</Kw></>}
           footnote="Magnetic field is a vector — it has both a direction and a magnitude"
         >
-          <SectionHead num="01" title="Three Rules That Always Hold" />
+          <Hero eyebrow="THREE RULES THAT ALWAYS HOLD" compact>
+            Every magnetic field line obeys the same three rules — no exceptions.
+          </Hero>
           <TakeawayCard title="FIELD LINES ALWAYS">
             <div>
               <Kw c="cyan">Closer lines = stronger field</Kw> (crowded → more force)
@@ -122,7 +126,7 @@ export const magneticField: Topic = {
               <Kw c="yellow">Closed curves</Kw> — N → S outside, S → N inside the magnet
             </div>
           </TakeawayCard>
-        </FullStackSlide>
+        </DiagramSlide>
       ),
     },
     {
